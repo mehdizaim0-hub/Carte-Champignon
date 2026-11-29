@@ -1,0 +1,26 @@
+name: Mesure du chargement (vraie page)
+on:
+  push:
+    branches: [perf-mesure]
+    paths: [tests/perf.py, .github/workflows/perf.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --break-system-packages playwright && python3 -m playwright install --with-deps chromium
+      - name: Mesure
+        shell: bash
+        run: python3 -u tests/perf.py "https://mehdizaim0-hub.github.io/Carte-Champignon/" 2>&1 | tee research/perf-loading.txt
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ -e research/perf-loading.txt ]; then git add -f research/perf-loading.txt; fi
+          git commit -q -m "mesure du chargement" || echo "rien"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break || sleep 5; done
