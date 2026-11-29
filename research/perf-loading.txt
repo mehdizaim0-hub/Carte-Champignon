@@ -1,0 +1,114 @@
+Mesure du chargement : https://mehdizaim0-hub.github.io/Carte-Champignon/
+Date : 2026-11-29 15:47 UTC
+
+=== connexion rapide ===
+
+-- premier chargement (sans cache) --
+  DOMContentLoaded 663 ms | premier affichage utile (météo réelle) 1004 ms | données fines complètes 1328 ms
+  transféré : site 1985 Ko | tiers (tuiles, polices, bibliothèques) 525 Ko | total 2510 Ko
+  fichiers du site :
+    data.json                       712.5 Ko  gzip  statut 200 
+    sol.json                        374.7 Ko  gzip  statut 200 
+    relief.json                     350.0 Ko  gzip  statut 200 
+    routes.json                     292.6 Ko  gzip  statut 200 
+    forets.json                      94.9 Ko  gzip  statut 200 
+    urbain.json                      56.4 Ko  gzip  statut 200 
+    app.js                           52.6 Ko  gzip  statut 200 
+    gbif.json                        20.0 Ko  gzip  statut 200 
+    terrain.json                     10.7 Ko  gzip  statut 200 
+    species.js                        9.2 Ko  gzip  statut 200 
+    style.css                         7.2 Ko  gzip  statut 200 
+    (page)                            4.6 Ko  gzip  statut 200 
+  tiers :
+    tile.openstreetmap.org          219.8 Ko  -     statut 200   x8
+    thumb.wikimedia.org             134.3 Ko  -     statut 200   x2
+    fonts.gstatic.com               106.8 Ko  -     statut 200   x2
+    unpkg.com                        47.4 Ko  gzip  statut 200   x3
+    fr.wikipedia.org                  8.5 Ko  gzip  statut 200   x3
+    commons.wikimedia.org             6.9 Ko  gzip  statut 200   x3
+    fonts.googleapis.com              1.1 Ko  gzip  statut 200 
+                                      0.0 Ko  -     statut 200   (cache)
+  JSON {"profil": "connexion rapide", "etape": "premier chargement (sans cache)", "dcl_ms": 663, "live_ms": 1004, "fine_ms": 1328, "site_ko": 1985, "tiers_ko": 525}
+
+-- visite suivante (cache actif) --
+  DOMContentLoaded 124 ms | premier affichage utile (météo réelle) 271 ms | données fines complètes 405 ms
+  transféré : site 0 Ko | tiers (tuiles, polices, bibliothèques) 0 Ko | total 0 Ko
+  fichiers du site :
+    (page)                            0.0 Ko  gzip  statut 200 
+    style.css                         0.0 Ko  gzip  statut 200 
+    species.js                        0.0 Ko  gzip  statut 200 
+    app.js                            0.0 Ko  gzip  statut 200 
+    data.json                         0.0 Ko  gzip  statut 200 
+    terrain.json                      0.0 Ko  gzip  statut 200 
+    urbain.json                       0.0 Ko  gzip  statut 200 
+    gbif.json                         0.0 Ko  gzip  statut 200 
+    routes.json                       0.0 Ko  gzip  statut 200 
+    sol.json                          0.0 Ko  gzip  statut 200 
+    forets.json                       0.0 Ko  gzip  statut 200 
+    relief.json                       0.0 Ko  gzip  statut 200 
+  tiers :
+    unpkg.com                         0.0 Ko  gzip  statut 200   x3
+    fonts.googleapis.com              0.0 Ko  gzip  statut 200 
+    fonts.gstatic.com                 0.0 Ko  -     statut 200   x2
+                                      0.0 Ko  -     statut 200   (cache)
+    tile.openstreetmap.org            0.0 Ko  -     statut 200   x8
+    fr.wikipedia.org                  0.0 Ko  gzip  statut 200   x2
+    commons.wikimedia.org             0.0 Ko  gzip  statut 200   x2
+    thumb.wikimedia.org               0.0 Ko  -     statut 200   (cache)
+  JSON {"profil": "connexion rapide", "etape": "visite suivante (cache actif)", "dcl_ms": 124, "live_ms": 271, "fine_ms": 405, "site_ko": 0, "tiers_ko": 0}
+
+=== 4G lente (1,6 Mbit/s, 150 ms) ===
+
+-- premier chargement (sans cache) --
+  DOMContentLoaded 1323 ms | premier affichage utile (météo réelle) 7241 ms | données fines complètes 7682 ms
+  transféré : site 786 Ko | tiers (tuiles, polices, bibliothèques) 653 Ko | total 1439 Ko
+  fichiers du site :
+    data.json                       712.5 Ko  gzip  statut 200 
+    app.js                           52.6 Ko  gzip  statut 200 
+    species.js                        9.2 Ko  gzip  statut 200 
+    style.css                         7.2 Ko  gzip  statut 200 
+    (page)                            4.6 Ko  gzip  statut 200 
+    terrain.json                      0.0 Ko  gzip  statut 200 
+    relief.json                       0.0 Ko  gzip  statut 200 
+    sol.json                          0.0 Ko  gzip  statut 200 
+    forets.json                       0.0 Ko  gzip  statut 200 
+    routes.json                       0.0 Ko  gzip  statut 200 
+    gbif.json                         0.0 Ko  gzip  statut 200 
+    urbain.json                       0.0 Ko  gzip  statut 200 
+  tiers :
+    thumb.wikimedia.org             261.5 Ko  -     statut 200   x3
+    tile.openstreetmap.org          219.9 Ko  -     statut 200   x8
+    fonts.gstatic.com               113.0 Ko  -     statut 200   x2
+    unpkg.com                        47.3 Ko  gzip  statut 200   x3
+    fr.wikipedia.org                  5.7 Ko  gzip  statut 200   x2
+    commons.wikimedia.org             4.7 Ko  gzip  statut 200   x2
+    fonts.googleapis.com              1.2 Ko  gzip  statut 200 
+                                      0.0 Ko  -     statut 200   (cache)
+  JSON {"profil": "4G lente (1,6 Mbit/s, 150 ms)", "etape": "premier chargement (sans cache)", "dcl_ms": 1323, "live_ms": 7241, "fine_ms": 7682, "site_ko": 786, "tiers_ko": 653}
+
+-- visite suivante (cache actif) --
+  DOMContentLoaded 129 ms | premier affichage utile (météo réelle) 258 ms | données fines complètes 411 ms
+  transféré : site 0 Ko | tiers (tuiles, polices, bibliothèques) 0 Ko | total 0 Ko
+  fichiers du site :
+    (page)                            0.0 Ko  gzip  statut 200 
+    style.css                         0.0 Ko  gzip  statut 200 
+    species.js                        0.0 Ko  gzip  statut 200 
+    app.js                            0.0 Ko  gzip  statut 200 
+    data.json                         0.0 Ko  gzip  statut 200 
+    terrain.json                      0.0 Ko  gzip  statut 200 
+    urbain.json                       0.0 Ko  gzip  statut 200 
+    forets.json                       0.0 Ko  gzip  statut 200 
+    routes.json                       0.0 Ko  gzip  statut 200 
+    gbif.json                         0.0 Ko  gzip  statut 200 
+    relief.json                       0.0 Ko  gzip  statut 200 
+    sol.json                          0.0 Ko  gzip  statut 200 
+  tiers :
+    unpkg.com                         0.0 Ko  gzip  statut 200   x3
+    fonts.googleapis.com              0.0 Ko  gzip  statut 200 
+                                      0.0 Ko  -     statut 200   (cache)
+    fonts.gstatic.com                 0.0 Ko  -     statut 200   x2
+    tile.openstreetmap.org            0.0 Ko  -     statut 200   x8
+    fr.wikipedia.org                  0.0 Ko  gzip  statut 200   x2
+    commons.wikimedia.org             0.0 Ko  gzip  statut 200   x2
+    thumb.wikimedia.org               0.0 Ko  -     statut 200   (cache)
+  JSON {"profil": "4G lente (1,6 Mbit/s, 150 ms)", "etape": "visite suivante (cache actif)", "dcl_ms": 129, "live_ms": 258, "fine_ms": 411, "site_ko": 0, "tiers_ko": 0}
