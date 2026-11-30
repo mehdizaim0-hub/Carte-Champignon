@@ -27,7 +27,7 @@
 
 ---
 
-### Tâche 1 : couche de données
+### Task 1: couche de données
 
 **Fichiers :** modifier `app.js` (`recordFind` ~l.1481, `calibSummary` ~l.1558, `spotsImport` ~l.1587) ; tests : `tests/page.test.js`.
 
@@ -71,7 +71,7 @@ w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
 
 - [ ] **Étape 6 : commit** — `git add app.js tests/page.test.js && git commit -m "Sorties sans trouvaille : données, bilan et import"`.
 
-### Tâche 2 : affichage du bilan et du compteur
+### Task 2: affichage du bilan et du compteur
 
 **Fichiers :** modifier `app.js` (`renderFinds` ~l.1567, ligne du compteur de `renderMySpots` ~l.1621) ; tests : `tests/page.test.js`.
 
@@ -99,7 +99,7 @@ check('sans sortie vide : aucun paragraphe « Sorties » (comportement d\'avant)
 
 - [ ] **Étape 5 : commit** — `git commit -am "Sorties sans trouvaille : bilan et compteur"`.
 
-### Tâche 3 : boutons « Rien trouvé »
+### Task 3: boutons « Rien trouvé »
 
 **Fichiers :** modifier `index.html` (bloc `fq-btns` ~l.88), `app.js` (gestionnaire `fqOk` ~l.692, formulaire `finform` dans `renderMySpots` ~l.1625), `CLAUDE.md` (section Interface) ; tests : `tests/page.test.js`.
 
@@ -127,7 +127,7 @@ check('« Rien trouvé » depuis la carte : entrée z (Girolle, sans quantité),
 
 - [ ] **Étape 4 : `node --check` ; tests ; attendu `EXIT=0`** puis commit — `git add -A && git commit -m "Sorties sans trouvaille : boutons et documentation"` et `git push` (branche `sortie-sans-trouvaille`).
 
-### Tâche 4 : validation en CI et fusion
+### Task 4: validation en CI et fusion
 
 **Fichiers :** créer (branche jetable `ci-run`) une copie de `.github/workflows/ci.yml` déclenchée sur cette branche.
 
