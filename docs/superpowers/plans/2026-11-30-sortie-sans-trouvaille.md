@@ -77,7 +77,7 @@ w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
 
 **Interfaces :** consomme `sortiesSummary` et `z` (Tâche 1). Produit : aucun nouveau nom.
 
-- [ ] **Étape 1 : tests qui échouent**, à la suite de ceux de la Tâche 1 (avant le nettoyage final de ce bloc) :
+- [ ] **Étape 1 : tests qui échouent**, juste après ceux de la Tâche 1 (donc après leur nettoyage ; `ent` et `jeu` sont dans la portée), en terminant par `w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();` :
 ```js
 const synth = f => w.localStorage.setItem('cm:spots:v1', JSON.stringify([{ lat: 47, lon: 4, name: 'Synth', ts: 1, finds: f.map(e => ({ ...e, sp: CB, q: '' })) }]));
 const ouvre = () => { $('myspots').open = true; $('myspots').dispatchEvent(new w.Event('toggle')); w.renderMySpots(); };
@@ -119,11 +119,11 @@ await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]')[0].f
 const sv3 = JSON.parse(w.localStorage.getItem('cm:spots:v1'));
 check('« Rien trouvé » depuis la carte : entrée z (Girolle, sans quantité), fenêtre fermée, même spot', $('findq').hidden && sv3.length === 1 && sv3[0].finds.filter(f => f.z === 1).length === 1 && sv3[0].finds.find(f => f.z === 1).sp === 'Girolle' && sv3[0].finds.find(f => f.z === 1).q === '');
 ```
-(c) Sans point : poser `st.pt = null` (même accès que les tests existants à `st`), `$('findq').hidden = false; $('fqNone').click();` puis vérifier `$('findq').hidden` et que le nombre d'entrées du spot est inchangé.
+(c) Sans point : poser `w.__st.pt = null; w.__st.ptZ = null;` (comme le test existant),  `$('findq').hidden = false; $('fqNone').click();` puis vérifier `$('findq').hidden` et que le nombre d'entrées du spot est inchangé.
 
 - [ ] **Étape 2 : lancer, constater l'échec.** Attendu : les 3 groupes échouent (`fqNone` absent).
 
-- [ ] **Étape 3 : implémenter.** `index.html` : `<button type="button" class="btn" id="fqNone">Rien trouvé</button>` entre `fqOk` et `fqNo`. `app.js` : gestionnaire `$("fqNone").onclick` sur le modèle de `fqOk` (`if(!st.pt)return closeFindQ();` puis `recordFind(st.pt.lat,st.pt.lon,$("fqSp").value,$("fqDate").value,"",true)`, `closeFindQ()`, `spotSay("Sortie sans trouvaille enregistrée"+(r.find.m?" · modèle : "+r.find.m.sc+"/100":""))`) ; dans `renderMySpots`, bouton `btn` « Rien trouvé » ajouté dans `form.append(...)` après « Ajouter », qui appelle `recordFind(s.lat,s.lon,sel.value,dt.value,"",true)` (même garde `spotNear` que « Ajouter »). `CLAUDE.md` : trois lignes dans « Interface » (entrées `z:1` dans `spot.finds`, filtre obligatoire des lectures de `finds`, bilan `sortiesSummary` et son seuil) et une ligne rappelant d'exporter régulièrement (données dans le `localStorage`).
+- [ ] **Étape 3 : implémenter.** `index.html` : `<button type="button" class="btn" id="fqNone">Rien trouvé</button>` entre `fqOk` et `fqNo`. `app.js` : gestionnaire `$("fqNone").onclick` sur le modèle de `fqOk` (`if(!st.pt)return closeFindQ();` puis `recordFind(st.pt.lat,st.pt.lon,$("fqSp").value,$("fqDate").value,"",true)`, `closeFindQ()`, `spotSay("Sortie sans trouvaille enregistrée"+(r.find.m?" · modèle : "+r.find.m.sc+"/100":""))`) ; dans `renderMySpots`, bouton `nb` (`type="button"`, classe `btn`, texte « Rien trouvé ») ajouté par `form.append(sel,dt,q,ad,nb)`, qui appelle `recordFind(s.lat,s.lon,sel.value,dt.value,"",true)` (même garde `spotNear` que « Ajouter »). `CLAUDE.md` : trois lignes dans « Interface » (entrées `z:1` dans `spot.finds`, filtre obligatoire des lectures de `finds`, bilan `sortiesSummary` et son seuil) et une ligne rappelant d'exporter régulièrement (données dans le `localStorage`).
 
 - [ ] **Étape 4 : `node --check` ; tests ; attendu `EXIT=0`** puis commit — `git add -A && git commit -m "Sorties sans trouvaille : boutons et documentation"` et `git push` (branche `sortie-sans-trouvaille`).
 
