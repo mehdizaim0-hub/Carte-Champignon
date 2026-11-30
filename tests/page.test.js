@@ -407,6 +407,27 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   const imp = JSON.parse(w.localStorage.getItem('cm:spots:v1')).find(x => x.name === 'Imp').finds;
   check('import : date invalide remplacée, score invalide ignoré, score valide arrondi et conservé', /^\d{4}-\d{2}-\d{2}$/.test(imp[0].d) && !imp[0].m && imp[1].d === '2023-11-14' && imp[1].m.sc === 61 && imp[1].m.pct === 80, JSON.stringify(imp));
   w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
+  const ent = (sc, z, i) => ({ ts: Date.now() - i * 864e5, d: iso(i % 4), m: { sc }, ...(z ? { z: 1 } : {}) });
+  const jeu = [...[70, 80, 60, 40].map((s, i) => ent(s, 0, i)), ...[65, 30, 20, 10].map((s, i) => ent(s, 1, i))];
+  const sm1 = w.sortiesSummary(jeu);
+  check('sorties : taux par niveau exacts (3/4 à 55+, 1/4 en dessous), verdict mesuré', sm1.n === 8 && sm1.nf === 4 && sm1.nz === 4 && sm1.hiN === 4 && sm1.hiF === 3 && sm1.loN === 4 && sm1.loF === 1 && sm1.verdict === 'mesure', JSON.stringify(sm1));
+  check('sorties : verdict insuffisant sous 8 évaluées, sous 3 vides, ou sur 2 jours ; entrée sans score ignorée',
+    w.sortiesSummary(jeu.slice(0, 6)).verdict === 'insuffisant' &&
+    w.sortiesSummary([...[70, 80, 60, 40, 75, 55].map((s, i) => ent(s, 0, i)), ...[30, 20].map((s, i) => ent(s, 1, i))]).verdict === 'insuffisant' &&
+    w.sortiesSummary(jeu.map((e, i) => ({ ...e, d: iso(i % 2) }))).verdict === 'insuffisant' &&
+    w.sortiesSummary([...jeu, { ts: Date.now(), d: iso(0), z: 1 }]).n === 8);
+  const csum = w.calibSummary([...mk([60, 70, 80, 65, 72, 58, 90, 61]), ...[10, 5, 20].map(sc => ({ ts: Date.now(), d: iso(0), z: 1, m: { sc } }))]);
+  check('bilan des trouvailles : les sorties sans trouvaille ne sont pas comptées', csum.n === 8 && csum.verdict === 'coherent', JSON.stringify(csum));
+  w.localStorage.removeItem('cm:spots:v1');
+  const rz = w.recordFind(47.0, 4.0, CB, iso(0), '2 kg', true), rg = w.recordFind(47.0, 4.0, 'Girolle', iso(0), '', false);
+  check('sortie vide : z=1, quantité vide, score conservé ; trouvaille sans z ; deux espèces, même spot et jour = deux entrées', rz.find.z === 1 && rz.find.q === '' && Number.isFinite(rz.find.m.sc) && rg.find.z === undefined && JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length === 2);
+  const rold = w.recordFind(47.0, 4.0, CB, iso(80), '', true);
+  check('sortie vide trop ancienne : enregistrée sans score, exclue des taux', rold.find.z === 1 && !rold.find.m && w.sortiesSummary([rold.find]).n === 0);
+  w.spotsImport(new w.File([JSON.stringify({ v: 1, spots: [{ lat: 44, lon: 3, name: 'Imz', ts: 1, finds: [{ ts: 1700000000000, d: '2023-11-14', sp: CB, q: '', z: 1, m: { sc: 30 } }, { ts: 1700000000000, d: '2023-11-14', sp: CB, q: 'y', z: 'oui', m: { sc: 61 } }, { ts: 1700000000000, d: '2023-11-14', sp: CB, q: 'z' }] }] })], 'z.json'));
+  await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]').some(x => x.name === 'Imz'));
+  const imz = JSON.parse(w.localStorage.getItem('cm:spots:v1')).find(x => x.name === 'Imz').finds;
+  check('import : z conservé seulement s\'il vaut 1 ; anciennes entrées sans z', imz[0].z === 1 && imz[1].z === undefined && imz[2].z === undefined, JSON.stringify(imz));
+  w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
 
   console.log('Tiroir mobile et actions rapides');
   w.__mq.matches = false; w.applyBounds(); const bDesk = w.__map().options.maxBounds ? w.__map().options.maxBounds.getSouth() : null;

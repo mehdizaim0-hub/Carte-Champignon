@@ -1478,14 +1478,14 @@ function toggleSpotAtPoint(){
   spotsSave(a);renderMySpots();renderDetail();
 }
 // Enregistre une trouvaille ; crée le spot s'il n'existe pas encore à cet endroit (un seul geste depuis la carte).
-function recordFind(lat,lon,spName,iso,q){
+function recordFind(lat,lon,spName,iso,q,empty){
   const a=spotsLoad();let i=spotNear(a,lat,lon);
   if(i<0){
     const z=st.ptZ&&st.pt&&Math.abs(st.pt.lat-lat)<.001&&Math.abs(st.pt.lon-lon)<.001?st.ptZ:null;
     a.unshift({lat:+(+lat).toFixed(5),lon:+(+lon).toFixed(5),name:(z&&z.near)?nearT(z.near):"Point "+fmtCoord(lat,lon),ts:Date.now()});i=0;
   }
-  const day=(iso&&iso<=isoDay(Date.now()))?iso:isoDay(Date.now()),o={ts:new Date(day+"T12:00:00").getTime(),d:day,sp:spName,q:String(q||"").trim().slice(0,40)},m=findSnapshot(a[i],spName,day);
-  if(m)o.m=m;
+  const day=(iso&&iso<=isoDay(Date.now()))?iso:isoDay(Date.now()),o={ts:new Date(day+"T12:00:00").getTime(),d:day,sp:spName,q:empty?"":String(q||"").trim().slice(0,40)},m=findSnapshot(a[i],spName,day);
+  if(m)o.m=m;if(empty)o.z=1;
   a[i].finds=[o].concat(a[i].finds||[]).sort((x,y)=>y.ts-x.ts).slice(0,100);
   spotsSave(a);renderMySpots();renderDetail();return{spot:a[i],find:o};
 }
@@ -1556,13 +1556,20 @@ function findSnapshot(spot,spName,iso){
 }
 // Bilan : AUCUN ajustement du modèle sous 8 trouvailles évaluées réparties sur au moins 3 jours (trop peu pour distinguer le modèle du hasard).
 function calibSummary(finds){
-  const ms=finds.filter(f=>f&&f.m&&isFinite(f.m.sc)),n=ms.length,days=new Set(ms.map(f=>f.d||isoDay(f.ts))).size;
+  const ms=finds.filter(f=>f&&f.m&&isFinite(f.m.sc)&&!f.z),n=ms.length,days=new Set(ms.map(f=>f.d||isoDay(f.ts))).size;
   const sc=ms.map(f=>f.m.sc).sort((x,y)=>x-y),med=n?(n%2?sc[(n-1)/2]:(sc[n/2-1]+sc[n/2])/2):null;
   const pc=ms.map(f=>f.m.pct).filter(v=>v!=null).sort((x,y)=>x-y),pmed=pc.length?pc[Math.floor(pc.length/2)]:null;
   const hi=ms.filter(f=>f.m.sc>=55).length;
   let verdict="insuffisant";
   if(n>=8&&days>=3)verdict=med>=55?"coherent":med>=35?"prudent":"tresprudent";
   return{n,days,med,pmed,hi,verdict};
+}
+// Sorties (avec ou sans trouvaille) : taux de trouvaille par niveau du modèle (seuil 55).
+function sortiesSummary(finds){
+  const ms=finds.filter(f=>f&&f.m&&isFinite(f.m.sc)),n=ms.length,nz=ms.filter(f=>f.z).length,nf=n-nz,
+    hi=ms.filter(f=>f.m.sc>=55),lo=ms.filter(f=>f.m.sc<55),days=new Set(ms.map(f=>f.d||isoDay(f.ts))).size;
+  return{n,nf,nz,days,hiN:hi.length,hiF:hi.filter(f=>!f.z).length,loN:lo.length,loF:lo.filter(f=>!f.z).length,
+    verdict:(n>=8&&nf>=3&&nz>=3&&days>=3)?"mesure":"insuffisant"};
 }
 function renderFinds(a){
   const box=$("myfinds");if(!box)return;box.textContent="";
@@ -1590,7 +1597,7 @@ function spotsImport(file){
     const j=JSON.parse(r.result),inc=(Array.isArray(j)?j:j.spots)||[],a=spotsLoad();let n=0;
     inc.forEach(x=>{if(x&&isFinite(x.lat)&&isFinite(x.lon)&&spotNear(a,+x.lat,+x.lon)<0){
       a.push({lat:+x.lat,lon:+x.lon,name:String(x.name||"Spot").slice(0,60),ts:+x.ts||Date.now(),
-        finds:(Array.isArray(x.finds)?x.finds:[]).slice(0,100).map(f=>{const ts=+f.ts||Date.now(),o={ts,d:/^\d{4}-\d{2}-\d{2}$/.test(f.d||"")?f.d:isoDay(ts),sp:String(f.sp||"").slice(0,60),q:String(f.q||"").slice(0,40)};if(f.m&&isFinite(f.m.sc)&&f.m.sc>=0&&f.m.sc<=100)o.m={sc:Math.round(+f.m.sc),k:+f.m.k||0,n:+f.m.n||0,pct:isFinite(f.m.pct)?Math.round(+f.m.pct):null,part:!!f.m.part};return o})});n++}});
+        finds:(Array.isArray(x.finds)?x.finds:[]).slice(0,100).map(f=>{const ts=+f.ts||Date.now(),o={ts,d:/^\d{4}-\d{2}-\d{2}$/.test(f.d||"")?f.d:isoDay(ts),sp:String(f.sp||"").slice(0,60),q:String(f.q||"").slice(0,40)};if(f.m&&isFinite(f.m.sc)&&f.m.sc>=0&&f.m.sc<=100)o.m={sc:Math.round(+f.m.sc),k:+f.m.k||0,n:+f.m.n||0,pct:isFinite(f.m.pct)?Math.round(+f.m.pct):null,part:!!f.m.part};if(f.z===1)o.z=1;return o})});n++}});
     spotsSave(a);renderMySpots();spotSay(n+" spot"+(n>1?"s":"")+" importé"+(n>1?"s":""));
   }catch(e){spotSay("Fichier illisible : choisissez une sauvegarde exportée depuis cette carte.")}};
   r.readAsText(file);

@@ -49,8 +49,8 @@ check('sorties : verdict insuffisant sous 8 évaluées, sous 3 vides, ou sur 2 j
   w.sortiesSummary([...[70, 80, 60, 40, 75, 55].map((s, i) => ent(s, 0, i)), ...[30, 20].map((s, i) => ent(s, 1, i))]).verdict === 'insuffisant' &&
   w.sortiesSummary(jeu.map((e, i) => ({ ...e, d: iso(i % 2) }))).verdict === 'insuffisant' &&
   w.sortiesSummary([...jeu, { ts: Date.now(), d: iso(0), z: 1 }]).n === 8);
-const cs = w.calibSummary([...mk([60, 70, 80, 65, 72, 58, 90, 61]), ...[10, 5, 20].map(sc => ({ ts: Date.now(), d: iso(0), z: 1, m: { sc } }))]);
-check('bilan des trouvailles : les sorties sans trouvaille ne sont pas comptées', cs.n === 8 && cs.verdict === 'coherent', JSON.stringify(cs));
+const csum = w.calibSummary([...mk([60, 70, 80, 65, 72, 58, 90, 61]), ...[10, 5, 20].map(sc => ({ ts: Date.now(), d: iso(0), z: 1, m: { sc } }))]);
+check('bilan des trouvailles : les sorties sans trouvaille ne sont pas comptées', csum.n === 8 && csum.verdict === 'coherent', JSON.stringify(csum));
 w.localStorage.removeItem('cm:spots:v1');
 const rz = w.recordFind(47.0, 4.0, CB, iso(0), '2 kg', true), rg = w.recordFind(47.0, 4.0, 'Girolle', iso(0), '', false);
 check('sortie vide : z=1, quantité vide, score conservé ; trouvaille sans z ; deux espèces, même spot et jour = deux entrées', rz.find.z === 1 && rz.find.q === '' && Number.isFinite(rz.find.m.sc) && rg.find.z === undefined && JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length === 2);
