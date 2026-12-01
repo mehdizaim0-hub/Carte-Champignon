@@ -694,6 +694,11 @@ function build(){
     const r=recordFind(st.pt.lat,st.pt.lon,$("fqSp").value,$("fqDate").value,$("fqQty").value);closeFindQ();
     spotSay("Trouvaille enregistrée"+(r.find.m?" · modèle : "+r.find.m.sc+"/100":""));
   };
+  $("fqNone").onclick=()=>{
+    if(!st.pt)return closeFindQ();
+    const r=recordFind(st.pt.lat,st.pt.lon,$("fqSp").value,$("fqDate").value,"",true);closeFindQ();
+    spotSay("Sortie sans trouvaille enregistrée"+(r.find.m?" · modèle : "+r.find.m.sc+"/100":""));
+  };
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("findq").hidden)closeFindQ()});
   (function(){const g=$("grab");if(!g)return;
     let y0=0,h0=0,drag=false,moved=false,skip=false;
@@ -1478,14 +1483,14 @@ function toggleSpotAtPoint(){
   spotsSave(a);renderMySpots();renderDetail();
 }
 // Enregistre une trouvaille ; crée le spot s'il n'existe pas encore à cet endroit (un seul geste depuis la carte).
-function recordFind(lat,lon,spName,iso,q){
+function recordFind(lat,lon,spName,iso,q,empty){
   const a=spotsLoad();let i=spotNear(a,lat,lon);
   if(i<0){
     const z=st.ptZ&&st.pt&&Math.abs(st.pt.lat-lat)<.001&&Math.abs(st.pt.lon-lon)<.001?st.ptZ:null;
     a.unshift({lat:+(+lat).toFixed(5),lon:+(+lon).toFixed(5),name:(z&&z.near)?nearT(z.near):"Point "+fmtCoord(lat,lon),ts:Date.now()});i=0;
   }
-  const day=(iso&&iso<=isoDay(Date.now()))?iso:isoDay(Date.now()),o={ts:new Date(day+"T12:00:00").getTime(),d:day,sp:spName,q:String(q||"").trim().slice(0,40)},m=findSnapshot(a[i],spName,day);
-  if(m)o.m=m;
+  const day=(iso&&iso<=isoDay(Date.now()))?iso:isoDay(Date.now()),o={ts:new Date(day+"T12:00:00").getTime(),d:day,sp:spName,q:empty?"":String(q||"").trim().slice(0,40)},m=findSnapshot(a[i],spName,day);
+  if(m)o.m=m;if(empty)o.z=1;
   a[i].finds=[o].concat(a[i].finds||[]).sort((x,y)=>y.ts-x.ts).slice(0,100);
   spotsSave(a);renderMySpots();renderDetail();return{spot:a[i],find:o};
 }
@@ -1556,13 +1561,20 @@ function findSnapshot(spot,spName,iso){
 }
 // Bilan : AUCUN ajustement du modèle sous 8 trouvailles évaluées réparties sur au moins 3 jours (trop peu pour distinguer le modèle du hasard).
 function calibSummary(finds){
-  const ms=finds.filter(f=>f&&f.m&&isFinite(f.m.sc)),n=ms.length,days=new Set(ms.map(f=>f.d||isoDay(f.ts))).size;
+  const ms=finds.filter(f=>f&&f.m&&isFinite(f.m.sc)&&!f.z),n=ms.length,days=new Set(ms.map(f=>f.d||isoDay(f.ts))).size;
   const sc=ms.map(f=>f.m.sc).sort((x,y)=>x-y),med=n?(n%2?sc[(n-1)/2]:(sc[n/2-1]+sc[n/2])/2):null;
   const pc=ms.map(f=>f.m.pct).filter(v=>v!=null).sort((x,y)=>x-y),pmed=pc.length?pc[Math.floor(pc.length/2)]:null;
   const hi=ms.filter(f=>f.m.sc>=55).length;
   let verdict="insuffisant";
   if(n>=8&&days>=3)verdict=med>=55?"coherent":med>=35?"prudent":"tresprudent";
   return{n,days,med,pmed,hi,verdict};
+}
+// Sorties (avec ou sans trouvaille) : taux de trouvaille par niveau du modèle (seuil 55).
+function sortiesSummary(finds){
+  const ms=finds.filter(f=>f&&f.m&&isFinite(f.m.sc)),n=ms.length,nz=ms.filter(f=>f.z).length,nf=n-nz,
+    hi=ms.filter(f=>f.m.sc>=55),lo=ms.filter(f=>f.m.sc<55),days=new Set(ms.map(f=>f.d||isoDay(f.ts))).size;
+  return{n,nf,nz,days,hiN:hi.length,hiF:hi.filter(f=>!f.z).length,loN:lo.length,loF:lo.filter(f=>!f.z).length,
+    verdict:(n>=8&&nf>=3&&nz>=3&&days>=3)?"mesure":"insuffisant"};
 }
 function renderFinds(a){
   const box=$("myfinds");if(!box)return;box.textContent="";
@@ -1573,7 +1585,7 @@ function renderFinds(a){
   h.textContent="Trouvailles et modèle";ul.className="finl";
   all.slice(0,6).forEach(({s,f})=>{
     const li=document.createElement("li"),m=f.m,l1=document.createElement("div"),l2=document.createElement("div");
-    l1.textContent=fmtDay(f.ts)+" · "+f.sp+(f.q?" ("+f.q+")":"")+" · "+s.name;
+    l1.textContent=f.z?fmtDay(f.ts)+" · Rien trouvé · "+f.sp+" · "+s.name:fmtDay(f.ts)+" · "+f.sp+(f.q?" ("+f.q+")":"")+" · "+s.name;
     l2.className="fc";
     l2.textContent=m?"Modèle ce jour-là : "+m.sc+"/100 "+starsTxt(starsOf(m.sc))+(m.pct!=null?" · meilleur que "+m.pct+" % des 30 jours précédents":"")+(m.part?" (historique partiel)":""):"Modèle non évalué (trouvaille trop ancienne, espèce inconnue ou zone urbaine).";
     li.append(l1,l2);ul.appendChild(li);
@@ -1582,6 +1594,13 @@ function renderFinds(a){
   if(sm.verdict==="insuffisant")p.textContent="Bilan : "+sm.n+" trouvaille"+(sm.n>1?"s":"")+" évaluée"+(sm.n>1?"s":"")+" sur "+sm.days+" jour"+(sm.days>1?"s":"")+". Trop peu de trouvailles pour conclure : il en faut au moins 8, sur au moins 3 jours différents. Le modèle n'est pas modifié.";
   else p.textContent="Bilan sur "+sm.n+" trouvailles ("+sm.days+" jours) : score médian "+sm.med+"/100, "+sm.hi+" sur "+sm.n+" au niveau « propice » ou mieux"+(sm.pmed!=null?", rang médian "+sm.pmed+" %":"")+". "+
     (sm.verdict==="coherent"?"Le modèle est cohérent avec tes trouvailles.":sm.verdict==="prudent"?"Le modèle est plutôt prudent pour toi : tes trouvailles ont lieu à des scores moyens.":"Le modèle semble très prudent pour toi : tes trouvailles ont lieu à des scores bas. Cela justifierait un ajustement ; il n'est pas appliqué automatiquement.");
+  const sr=sortiesSummary(all.map(x=>x.f));
+  if(sr.nz>0){
+    const p2=document.createElement("p");p2.className="fc";
+    p2.textContent=sr.verdict==="mesure"?"Sorties : à 55 et plus, "+sr.hiF+" trouvaille"+(sr.hiF>1?"s":"")+" sur "+sr.hiN+" sortie"+(sr.hiN>1?"s":"")+" ; en dessous de 55, "+sr.loF+" sur "+sr.loN+". Tu choisis où aller avec la carte : ce bilan mesure la carte telle que tu l'utilises. Le modèle n'est pas modifié.":
+      "Sorties : "+sr.n+" évaluée"+(sr.n>1?"s":"")+" ("+sr.nf+" avec trouvaille, "+sr.nz+" sans). Il en faut au moins 8, dont 3 avec et 3 sans trouvaille, sur au moins 3 jours : pas encore de conclusion.";
+    box.append(h,ul,p,p2);return;
+  }
   box.append(h,ul,p);
 }
 function spotsImport(file){
@@ -1590,7 +1609,7 @@ function spotsImport(file){
     const j=JSON.parse(r.result),inc=(Array.isArray(j)?j:j.spots)||[],a=spotsLoad();let n=0;
     inc.forEach(x=>{if(x&&isFinite(x.lat)&&isFinite(x.lon)&&spotNear(a,+x.lat,+x.lon)<0){
       a.push({lat:+x.lat,lon:+x.lon,name:String(x.name||"Spot").slice(0,60),ts:+x.ts||Date.now(),
-        finds:(Array.isArray(x.finds)?x.finds:[]).slice(0,100).map(f=>{const ts=+f.ts||Date.now(),o={ts,d:/^\d{4}-\d{2}-\d{2}$/.test(f.d||"")?f.d:isoDay(ts),sp:String(f.sp||"").slice(0,60),q:String(f.q||"").slice(0,40)};if(f.m&&isFinite(f.m.sc)&&f.m.sc>=0&&f.m.sc<=100)o.m={sc:Math.round(+f.m.sc),k:+f.m.k||0,n:+f.m.n||0,pct:isFinite(f.m.pct)?Math.round(+f.m.pct):null,part:!!f.m.part};return o})});n++}});
+        finds:(Array.isArray(x.finds)?x.finds:[]).slice(0,100).map(f=>{const ts=+f.ts||Date.now(),o={ts,d:/^\d{4}-\d{2}-\d{2}$/.test(f.d||"")?f.d:isoDay(ts),sp:String(f.sp||"").slice(0,60),q:String(f.q||"").slice(0,40)};if(f.m&&isFinite(f.m.sc)&&f.m.sc>=0&&f.m.sc<=100)o.m={sc:Math.round(+f.m.sc),k:+f.m.k||0,n:+f.m.n||0,pct:isFinite(f.m.pct)?Math.round(+f.m.pct):null,part:!!f.m.part};if(f.z===1)o.z=1;return o})});n++}});
     spotsSave(a);renderMySpots();spotSay(n+" spot"+(n>1?"s":"")+" importé"+(n>1?"s":""));
   }catch(e){spotSay("Fichier illisible : choisissez une sauvegarde exportée depuis cette carte.")}};
   r.readAsText(file);
@@ -1618,10 +1637,11 @@ function renderMySpots(){
       if(lv>=3){const bd=document.createElement("b");bd.className="ok";bd.textContent="Bon moment";fc.append(" ",bd)}
       li.appendChild(fc);
     }
-    const fl=(s.finds||[]);
+    const fl=(s.finds||[]).filter(f=>!f.z),nzs=(s.finds||[]).length-fl.length;
     if(fl.length){const p=document.createElement("div");p.className="fc";p.textContent="🧺 "+fl.length+" trouvaille"+(fl.length>1?"s":"")+" · dernière le "+fmtDay(fl[0].ts)+" ("+fl[0].sp+(fl[0].q?", "+fl[0].q:"")+")"+(fl[0].m?" · modèle : "+fl[0].m.sc+"/100":"");li.appendChild(p)}
+    if(nzs){const p=document.createElement("div");p.className="fc";p.textContent="Sans trouvaille : "+nzs+" sortie"+(nzs>1?"s":"");li.appendChild(p)}
     // formulaire de trouvaille
-    const form=document.createElement("div"),sel=document.createElement("select"),q=document.createElement("input"),dt=document.createElement("input"),ad=document.createElement("button");
+    const form=document.createElement("div"),sel=document.createElement("select"),q=document.createElement("input"),dt=document.createElement("input"),ad=document.createElement("button"),nb=document.createElement("button");
     form.className="finform";form.hidden=true;sel.setAttribute("aria-label","Espèce trouvée");
     SP.forEach((x,i)=>{const o=document.createElement("option");o.value=x.n;o.textContent=x.n;if(i===st.sp)o.selected=true;sel.appendChild(o)});
     dt.type="date";dt.value=isoDay(Date.now());dt.max=dt.value;dt.setAttribute("aria-label","Date de la trouvaille");
@@ -1629,8 +1649,11 @@ function renderMySpots(){
     ad.type="button";ad.className="btn";ad.textContent="Ajouter";
     ad.onclick=()=>{const b=spotsLoad(),i=spotNear(b,s.lat,s.lon);if(i<0)return;
       recordFind(s.lat,s.lon,sel.value,dt.value,q.value)};
+    nb.type="button";nb.className="btn";nb.textContent="Rien trouvé";
+    nb.onclick=()=>{const b=spotsLoad(),i=spotNear(b,s.lat,s.lon);if(i<0)return;
+      recordFind(s.lat,s.lon,sel.value,dt.value,"",true)};
     fb.onclick=()=>{form.hidden=!form.hidden};
-    form.append(sel,dt,q,ad);li.appendChild(form);ul.appendChild(li);
+    form.append(sel,dt,q,ad,nb);li.appendChild(form);ul.appendChild(li);
   });
   renderFinds(a);
 }

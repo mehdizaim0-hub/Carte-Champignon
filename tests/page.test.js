@@ -401,11 +401,47 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('trouvaille enregistrée avec sa date réelle et le score du modèle ce jour-là', sv.d === iso(5) && sv.q === '1 kg' && !!sv.m && sv.m.k === 5 && Number.isFinite(sv.m.sc), JSON.stringify(sv));
   const mf = $('myfinds').textContent;
   check('bloc « Trouvailles et modèle » : score du jour de la trouvaille et refus de conclure avec une seule trouvaille', /Modèle ce jour-là : \d+\/100/.test(mf) && /Trop peu de trouvailles pour conclure/.test(mf) && /n'est pas modifié/.test(mf), mf.slice(0, 260));
+  const nb = [...ff.querySelectorAll('button')].find(b => /Rien trouvé/.test(b.textContent));
+  check('formulaire du spot : bouton « Rien trouvé » à côté d\'« Ajouter »', !!nb);
+  if (nb) { nb.click(); await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]')[0].finds.some(f => f.z === 1)); }
+  check('« Rien trouvé » du spot : entrée z, sans quantité, avec score', (z => !!z && z.q === '' && !!z.m)(JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.find(f => f.z === 1)));
   // import : date invalide corrigée, score invalide ignoré
   w.spotsImport(new w.File([JSON.stringify({ v: 1, spots: [{ lat: 45, lon: 2, name: 'Imp', ts: 1, finds: [{ ts: 1700000000000, d: 'pas-une-date', sp: CB, q: 'x', m: { sc: 'abc' } }, { ts: 1700000000000, d: '2023-11-14', sp: CB, q: 'y', m: { sc: 61.4, k: 3, n: 30, pct: 80 } }] }] })], 'i.json'));
   await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]').some(x => x.name === 'Imp'));
   const imp = JSON.parse(w.localStorage.getItem('cm:spots:v1')).find(x => x.name === 'Imp').finds;
   check('import : date invalide remplacée, score invalide ignoré, score valide arrondi et conservé', /^\d{4}-\d{2}-\d{2}$/.test(imp[0].d) && !imp[0].m && imp[1].d === '2023-11-14' && imp[1].m.sc === 61 && imp[1].m.pct === 80, JSON.stringify(imp));
+  w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
+  const ent = (sc, z, i) => ({ ts: Date.now() - i * 864e5, d: iso(i % 4), m: { sc }, ...(z ? { z: 1 } : {}) });
+  const jeu = [...[70, 80, 60, 40].map((s, i) => ent(s, 0, i)), ...[65, 30, 20, 10].map((s, i) => ent(s, 1, i))];
+  const sm1 = w.sortiesSummary(jeu);
+  check('sorties : taux par niveau exacts (3/4 à 55+, 1/4 en dessous), verdict mesuré', sm1.n === 8 && sm1.nf === 4 && sm1.nz === 4 && sm1.hiN === 4 && sm1.hiF === 3 && sm1.loN === 4 && sm1.loF === 1 && sm1.verdict === 'mesure', JSON.stringify(sm1));
+  check('sorties : verdict insuffisant sous 8 évaluées, sous 3 vides, ou sur 2 jours ; entrée sans score ignorée',
+    w.sortiesSummary(jeu.slice(0, 6)).verdict === 'insuffisant' &&
+    w.sortiesSummary([...[70, 80, 60, 40, 75, 55].map((s, i) => ent(s, 0, i)), ...[30, 20].map((s, i) => ent(s, 1, i))]).verdict === 'insuffisant' &&
+    w.sortiesSummary(jeu.map((e, i) => ({ ...e, d: iso(i % 2) }))).verdict === 'insuffisant' &&
+    w.sortiesSummary([...jeu, { ts: Date.now(), d: iso(0), z: 1 }]).n === 8);
+  const csum = w.calibSummary([...mk([60, 70, 80, 65, 72, 58, 90, 61]), ...[10, 5, 20].map(sc => ({ ts: Date.now(), d: iso(0), z: 1, m: { sc } }))]);
+  check('bilan des trouvailles : les sorties sans trouvaille ne sont pas comptées', csum.n === 8 && csum.verdict === 'coherent', JSON.stringify(csum));
+  w.localStorage.removeItem('cm:spots:v1');
+  const rz = w.recordFind(47.0, 4.0, CB, iso(0), '2 kg', true), rg = w.recordFind(47.0, 4.0, 'Girolle', iso(0), '', false);
+  check('sortie vide : z=1, quantité vide, score conservé ; trouvaille sans z ; deux espèces, même spot et jour = deux entrées', rz.find.z === 1 && rz.find.q === '' && Number.isFinite(rz.find.m.sc) && rg.find.z === undefined && JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length === 2);
+  const rold = w.recordFind(47.0, 4.0, CB, iso(80), '', true);
+  check('sortie vide trop ancienne : enregistrée sans score, exclue des taux', rold.find.z === 1 && !rold.find.m && w.sortiesSummary([rold.find]).n === 0);
+  w.spotsImport(new w.File([JSON.stringify({ v: 1, spots: [{ lat: 44, lon: 3, name: 'Imz', ts: 1, finds: [{ ts: 1700000000000, d: '2023-11-14', sp: CB, q: '', z: 1, m: { sc: 30 } }, { ts: 1700000000000, d: '2023-11-14', sp: CB, q: 'y', z: 'oui', m: { sc: 61 } }, { ts: 1700000000000, d: '2023-11-14', sp: CB, q: 'z' }] }] })], 'z.json'));
+  await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]').some(x => x.name === 'Imz'));
+  const imz = JSON.parse(w.localStorage.getItem('cm:spots:v1')).find(x => x.name === 'Imz').finds;
+  check('import : z conservé seulement s\'il vaut 1 ; anciennes entrées sans z', imz[0].z === 1 && imz[1].z === undefined && imz[2].z === undefined, JSON.stringify(imz));
+  w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
+  const synth = f => w.localStorage.setItem('cm:spots:v1', JSON.stringify([{ lat: 47, lon: 4, name: 'Synth', ts: 1, finds: f.map(e => ({ ...e, sp: CB, q: '' })) }]));
+  const ouvre = () => { $('myspots').open = true; $('myspots').dispatchEvent(new w.Event('toggle')); w.renderMySpots(); };
+  synth(jeu); ouvre();
+  const mf2 = txt('myfinds'), sp2 = doc.querySelector('#myspl li').textContent;
+  check('bilan des sorties : taux par niveau et biais affichés', /à 55 et plus, 3 trouvailles sur 4 sorties/.test(mf2) && /en dessous de 55, 1 sur 4/.test(mf2) && /carte telle que tu l'utilises/.test(mf2), mf2);
+  check('compteur du spot : seulement les 4 trouvailles, sorties vides à part', /🧺 4 trouvailles/.test(sp2) && /Sans trouvaille : 4 sorties/.test(sp2), sp2);
+  synth([ent(70, 0, 0), ent(80, 0, 1), ent(30, 1, 2)]); ouvre();
+  check('bilan des sorties : pas assez de sorties, aucune conclusion', /Sorties : 3 évaluées \(2 avec trouvaille, 1 sans\)\. Il en faut au moins 8, dont 3 avec et 3 sans trouvaille, sur au moins 3 jours/.test(txt('myfinds')), txt('myfinds'));
+  synth([ent(70, 0, 0), ent(80, 0, 1)]); ouvre();
+  check('sans sortie vide : aucun paragraphe « Sorties » (comportement d\'avant)', !/Sorties :/.test(txt('myfinds')));
   w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
 
   console.log('Tiroir mobile et actions rapides');
@@ -444,6 +480,14 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('seconde trouvaille au même point : même spot, pas de doublon', sv2.length === 1 && sv2[0].finds.length === 2);
   $('actFind').click(); doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   check('Échap ferme la fenêtre sans rien enregistrer', $('findq').hidden && JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length === 2);
+  $('actFind').click(); $('fqSp').value = 'Girolle'; $('fqNone').click();
+  await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]')[0].finds.length === 3);
+  const sv3 = JSON.parse(w.localStorage.getItem('cm:spots:v1'));
+  check('« Rien trouvé » depuis la carte : entrée z (Girolle, sans quantité), fenêtre fermée, même spot', $('findq').hidden && sv3.length === 1 && sv3[0].finds.filter(f => f.z === 1).length === 1 && sv3[0].finds.find(f => f.z === 1).sp === 'Girolle' && sv3[0].finds.find(f => f.z === 1).q === '');
+  const pt0 = w.__st.pt, ptz0 = w.__st.ptZ, nAvant = JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length;
+  w.__st.pt = null; w.__st.ptZ = null; $('findq').hidden = false; $('fqNone').click();
+  check('« Rien trouvé » sans point sur la carte : la fenêtre se ferme, rien n\'est enregistré', $('findq').hidden && JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length === nAvant);
+  w.__st.pt = pt0; w.__st.ptZ = ptz0;
   $('actSave').click(); await sleep(200);
   check('« Spot enregistré · retirer » retire le spot et la barre revient à « Enregistrer ce spot »', JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]').length === 0 && /Enregistrer ce spot/.test($('actSave').textContent));
   w.setSheet('half');
