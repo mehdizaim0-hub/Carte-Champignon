@@ -401,6 +401,10 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('trouvaille enregistrée avec sa date réelle et le score du modèle ce jour-là', sv.d === iso(5) && sv.q === '1 kg' && !!sv.m && sv.m.k === 5 && Number.isFinite(sv.m.sc), JSON.stringify(sv));
   const mf = $('myfinds').textContent;
   check('bloc « Trouvailles et modèle » : score du jour de la trouvaille et refus de conclure avec une seule trouvaille', /Modèle ce jour-là : \d+\/100/.test(mf) && /Trop peu de trouvailles pour conclure/.test(mf) && /n'est pas modifié/.test(mf), mf.slice(0, 260));
+  const nb = [...ff.querySelectorAll('button')].find(b => /Rien trouvé/.test(b.textContent));
+  check('formulaire du spot : bouton « Rien trouvé » à côté d\'« Ajouter »', !!nb);
+  if (nb) { nb.click(); await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]')[0].finds.some(f => f.z === 1)); }
+  check('« Rien trouvé » du spot : entrée z, sans quantité, avec score', (z => !!z && z.q === '' && !!z.m)(JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.find(f => f.z === 1)));
   // import : date invalide corrigée, score invalide ignoré
   w.spotsImport(new w.File([JSON.stringify({ v: 1, spots: [{ lat: 45, lon: 2, name: 'Imp', ts: 1, finds: [{ ts: 1700000000000, d: 'pas-une-date', sp: CB, q: 'x', m: { sc: 'abc' } }, { ts: 1700000000000, d: '2023-11-14', sp: CB, q: 'y', m: { sc: 61.4, k: 3, n: 30, pct: 80 } }] }] })], 'i.json'));
   await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]').some(x => x.name === 'Imp'));
@@ -476,6 +480,14 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('seconde trouvaille au même point : même spot, pas de doublon', sv2.length === 1 && sv2[0].finds.length === 2);
   $('actFind').click(); doc.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   check('Échap ferme la fenêtre sans rien enregistrer', $('findq').hidden && JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length === 2);
+  $('actFind').click(); $('fqSp').value = 'Girolle'; $('fqNone').click();
+  await until(() => JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]')[0].finds.length === 3);
+  const sv3 = JSON.parse(w.localStorage.getItem('cm:spots:v1'));
+  check('« Rien trouvé » depuis la carte : entrée z (Girolle, sans quantité), fenêtre fermée, même spot', $('findq').hidden && sv3.length === 1 && sv3[0].finds.filter(f => f.z === 1).length === 1 && sv3[0].finds.find(f => f.z === 1).sp === 'Girolle' && sv3[0].finds.find(f => f.z === 1).q === '');
+  const pt0 = w.__st.pt, ptz0 = w.__st.ptZ, nAvant = JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length;
+  w.__st.pt = null; w.__st.ptZ = null; $('findq').hidden = false; $('fqNone').click();
+  check('« Rien trouvé » sans point sur la carte : la fenêtre se ferme, rien n\'est enregistré', $('findq').hidden && JSON.parse(w.localStorage.getItem('cm:spots:v1'))[0].finds.length === nAvant);
+  w.__st.pt = pt0; w.__st.ptZ = ptz0;
   $('actSave').click(); await sleep(200);
   check('« Spot enregistré · retirer » retire le spot et la barre revient à « Enregistrer ce spot »', JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]').length === 0 && /Enregistrer ce spot/.test($('actSave').textContent));
   w.setSheet('half');

@@ -694,6 +694,11 @@ function build(){
     const r=recordFind(st.pt.lat,st.pt.lon,$("fqSp").value,$("fqDate").value,$("fqQty").value);closeFindQ();
     spotSay("Trouvaille enregistrée"+(r.find.m?" · modèle : "+r.find.m.sc+"/100":""));
   };
+  $("fqNone").onclick=()=>{
+    if(!st.pt)return closeFindQ();
+    const r=recordFind(st.pt.lat,st.pt.lon,$("fqSp").value,$("fqDate").value,"",true);closeFindQ();
+    spotSay("Sortie sans trouvaille enregistrée"+(r.find.m?" · modèle : "+r.find.m.sc+"/100":""));
+  };
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("findq").hidden)closeFindQ()});
   (function(){const g=$("grab");if(!g)return;
     let y0=0,h0=0,drag=false,moved=false,skip=false;
@@ -1636,7 +1641,7 @@ function renderMySpots(){
     if(fl.length){const p=document.createElement("div");p.className="fc";p.textContent="🧺 "+fl.length+" trouvaille"+(fl.length>1?"s":"")+" · dernière le "+fmtDay(fl[0].ts)+" ("+fl[0].sp+(fl[0].q?", "+fl[0].q:"")+")"+(fl[0].m?" · modèle : "+fl[0].m.sc+"/100":"");li.appendChild(p)}
     if(nzs){const p=document.createElement("div");p.className="fc";p.textContent="Sans trouvaille : "+nzs+" sortie"+(nzs>1?"s":"");li.appendChild(p)}
     // formulaire de trouvaille
-    const form=document.createElement("div"),sel=document.createElement("select"),q=document.createElement("input"),dt=document.createElement("input"),ad=document.createElement("button");
+    const form=document.createElement("div"),sel=document.createElement("select"),q=document.createElement("input"),dt=document.createElement("input"),ad=document.createElement("button"),nb=document.createElement("button");
     form.className="finform";form.hidden=true;sel.setAttribute("aria-label","Espèce trouvée");
     SP.forEach((x,i)=>{const o=document.createElement("option");o.value=x.n;o.textContent=x.n;if(i===st.sp)o.selected=true;sel.appendChild(o)});
     dt.type="date";dt.value=isoDay(Date.now());dt.max=dt.value;dt.setAttribute("aria-label","Date de la trouvaille");
@@ -1644,8 +1649,11 @@ function renderMySpots(){
     ad.type="button";ad.className="btn";ad.textContent="Ajouter";
     ad.onclick=()=>{const b=spotsLoad(),i=spotNear(b,s.lat,s.lon);if(i<0)return;
       recordFind(s.lat,s.lon,sel.value,dt.value,q.value)};
+    nb.type="button";nb.className="btn";nb.textContent="Rien trouvé";
+    nb.onclick=()=>{const b=spotsLoad(),i=spotNear(b,s.lat,s.lon);if(i<0)return;
+      recordFind(s.lat,s.lon,sel.value,dt.value,"",true)};
     fb.onclick=()=>{form.hidden=!form.hidden};
-    form.append(sel,dt,q,ad);li.appendChild(form);ul.appendChild(li);
+    form.append(sel,dt,q,ad,nb);li.appendChild(form);ul.appendChild(li);
   });
   renderFinds(a);
 }
