@@ -428,6 +428,17 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   const imz = JSON.parse(w.localStorage.getItem('cm:spots:v1')).find(x => x.name === 'Imz').finds;
   check('import : z conservé seulement s\'il vaut 1 ; anciennes entrées sans z', imz[0].z === 1 && imz[1].z === undefined && imz[2].z === undefined, JSON.stringify(imz));
   w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
+  const synth = f => w.localStorage.setItem('cm:spots:v1', JSON.stringify([{ lat: 47, lon: 4, name: 'Synth', ts: 1, finds: f.map(e => ({ ...e, sp: CB, q: '' })) }]));
+  const ouvre = () => { $('myspots').open = true; $('myspots').dispatchEvent(new w.Event('toggle')); w.renderMySpots(); };
+  synth(jeu); ouvre();
+  const mf2 = txt('myfinds'), sp2 = doc.querySelector('#myspl li').textContent;
+  check('bilan des sorties : taux par niveau et biais affichés', /à 55 et plus, 3 trouvailles sur 4 sorties/.test(mf2) && /en dessous de 55, 1 sur 4/.test(mf2) && /carte telle que tu l'utilises/.test(mf2), mf2);
+  check('compteur du spot : seulement les 4 trouvailles, sorties vides à part', /🧺 4 trouvailles/.test(sp2) && /Sans trouvaille : 4 sorties/.test(sp2), sp2);
+  synth([ent(70, 0, 0), ent(80, 0, 1), ent(30, 1, 2)]); ouvre();
+  check('bilan des sorties : pas assez de sorties, aucune conclusion', /Sorties : 3 évaluées \(2 avec trouvaille, 1 sans\)\. Il en faut au moins 8, dont 3 avec et 3 sans trouvaille, sur au moins 3 jours/.test(txt('myfinds')), txt('myfinds'));
+  synth([ent(70, 0, 0), ent(80, 0, 1)]); ouvre();
+  check('sans sortie vide : aucun paragraphe « Sorties » (comportement d\'avant)', !/Sorties :/.test(txt('myfinds')));
+  w.localStorage.removeItem('cm:spots:v1'); w.renderMySpots();
 
   console.log('Tiroir mobile et actions rapides');
   w.__mq.matches = false; w.applyBounds(); const bDesk = w.__map().options.maxBounds ? w.__map().options.maxBounds.getSouth() : null;

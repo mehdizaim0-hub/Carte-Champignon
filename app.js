@@ -1580,7 +1580,7 @@ function renderFinds(a){
   h.textContent="Trouvailles et modèle";ul.className="finl";
   all.slice(0,6).forEach(({s,f})=>{
     const li=document.createElement("li"),m=f.m,l1=document.createElement("div"),l2=document.createElement("div");
-    l1.textContent=fmtDay(f.ts)+" · "+f.sp+(f.q?" ("+f.q+")":"")+" · "+s.name;
+    l1.textContent=f.z?fmtDay(f.ts)+" · Rien trouvé · "+f.sp+" · "+s.name:fmtDay(f.ts)+" · "+f.sp+(f.q?" ("+f.q+")":"")+" · "+s.name;
     l2.className="fc";
     l2.textContent=m?"Modèle ce jour-là : "+m.sc+"/100 "+starsTxt(starsOf(m.sc))+(m.pct!=null?" · meilleur que "+m.pct+" % des 30 jours précédents":"")+(m.part?" (historique partiel)":""):"Modèle non évalué (trouvaille trop ancienne, espèce inconnue ou zone urbaine).";
     li.append(l1,l2);ul.appendChild(li);
@@ -1589,6 +1589,13 @@ function renderFinds(a){
   if(sm.verdict==="insuffisant")p.textContent="Bilan : "+sm.n+" trouvaille"+(sm.n>1?"s":"")+" évaluée"+(sm.n>1?"s":"")+" sur "+sm.days+" jour"+(sm.days>1?"s":"")+". Trop peu de trouvailles pour conclure : il en faut au moins 8, sur au moins 3 jours différents. Le modèle n'est pas modifié.";
   else p.textContent="Bilan sur "+sm.n+" trouvailles ("+sm.days+" jours) : score médian "+sm.med+"/100, "+sm.hi+" sur "+sm.n+" au niveau « propice » ou mieux"+(sm.pmed!=null?", rang médian "+sm.pmed+" %":"")+". "+
     (sm.verdict==="coherent"?"Le modèle est cohérent avec tes trouvailles.":sm.verdict==="prudent"?"Le modèle est plutôt prudent pour toi : tes trouvailles ont lieu à des scores moyens.":"Le modèle semble très prudent pour toi : tes trouvailles ont lieu à des scores bas. Cela justifierait un ajustement ; il n'est pas appliqué automatiquement.");
+  const sr=sortiesSummary(all.map(x=>x.f));
+  if(sr.nz>0){
+    const p2=document.createElement("p");p2.className="fc";
+    p2.textContent=sr.verdict==="mesure"?"Sorties : à 55 et plus, "+sr.hiF+" trouvaille"+(sr.hiF>1?"s":"")+" sur "+sr.hiN+" sortie"+(sr.hiN>1?"s":"")+" ; en dessous de 55, "+sr.loF+" sur "+sr.loN+". Tu choisis où aller avec la carte : ce bilan mesure la carte telle que tu l'utilises. Le modèle n'est pas modifié.":
+      "Sorties : "+sr.n+" évaluée"+(sr.n>1?"s":"")+" ("+sr.nf+" avec trouvaille, "+sr.nz+" sans). Il en faut au moins 8, dont 3 avec et 3 sans trouvaille, sur au moins 3 jours : pas encore de conclusion.";
+    box.append(h,ul,p,p2);return;
+  }
   box.append(h,ul,p);
 }
 function spotsImport(file){
@@ -1625,8 +1632,9 @@ function renderMySpots(){
       if(lv>=3){const bd=document.createElement("b");bd.className="ok";bd.textContent="Bon moment";fc.append(" ",bd)}
       li.appendChild(fc);
     }
-    const fl=(s.finds||[]);
+    const fl=(s.finds||[]).filter(f=>!f.z),nzs=(s.finds||[]).length-fl.length;
     if(fl.length){const p=document.createElement("div");p.className="fc";p.textContent="🧺 "+fl.length+" trouvaille"+(fl.length>1?"s":"")+" · dernière le "+fmtDay(fl[0].ts)+" ("+fl[0].sp+(fl[0].q?", "+fl[0].q:"")+")"+(fl[0].m?" · modèle : "+fl[0].m.sc+"/100":"");li.appendChild(p)}
+    if(nzs){const p=document.createElement("div");p.className="fc";p.textContent="Sans trouvaille : "+nzs+" sortie"+(nzs>1?"s":"");li.appendChild(p)}
     // formulaire de trouvaille
     const form=document.createElement("div"),sel=document.createElement("select"),q=document.createElement("input"),dt=document.createElement("input"),ad=document.createElement("button");
     form.className="finform";form.hidden=true;sel.setAttribute("aria-label","Espèce trouvée");
