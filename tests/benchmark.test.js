@@ -26,3 +26,24 @@ ok('verdicts', S.verdict([0.01, 0.05]) === 'supérieur' && S.verdict([-0.05, -0.
   ok('les 3 espèces du test existent', ['Cèpe de Bordeaux', 'Girolle', 'Morille'].every(n => M.names.includes(n)));
   M.close();
 })();
+
+// ---- Séries météo et rattachement aux mailles (Tâche 4)
+(() => {
+  const BM = require('../tools/benchmark_meteo.js');
+  ok('pyRound : moitié vers le pair, comme Python', BM.pyRound(0.5) === 0 && BM.pyRound(1.5) === 2 && BM.pyRound(2.5) === 2 && BM.pyRound(-0.5) === 0 && BM.pyRound(-1.5) === -2 && BM.pyRound(2.4) === 2 && BM.pyRound(2.6) === 3);
+  const ck = '45.0000,2.0000', P = Array.from({ length: 60 }, (_, i) => i), toy = { [ck]: [['2025-06-01', P, Array(60).fill(10), Array(60).fill(5)]] };
+  const s = BM.buildSeries(toy, ck, 2025, 7, 21);   // 21 juillet = 1er juin + 50 jours
+  ok('série : 46 jours chronologiques, dernier indice = jour d\'observation', !!s && s.p.length === 46 && s.t.length === 46 && s.tn.length === 46 && s.p[45] === 50 && s.p[44] === 49 && s.p[0] === 5 && s.tn[45] === 5, JSON.stringify(s && s.p.slice(0, 3)));
+  ok('série absente si un jour manque (fin du cache, début du cache, maille inconnue)', BM.buildSeries(toy, ck, 2025, 7, 31) === null && BM.buildSeries(toy, ck, 2025, 7, 15) === null && BM.buildSeries(toy, '0,0', 2025, 7, 21) === null);
+  const cellOf = BM.makeGrid([[45, 2, 0], [45, 2.15, 0], [45.15, 2, 0], [45.15, 2.15, 0]]);
+  ok('rattachement à la maille la plus proche, clé au format du cache', cellOf(45.07, 2.0) === '45.0000,2.0000' && cellOf(45.09, 2.0) === '45.1500,2.0000' && cellOf(45.0, 2.14) === '45.0000,2.1500');
+})();
+
+(() => {
+  const BM = require('../tools/benchmark_meteo.js');
+  const e = (verdict, ci95, ci99, delta) => ({ delta, ci95, ci99, verdict });
+  const SY = BM.synthese({ especes: { X: {
+    test: { ecarts: { pluie14: e('supérieur', [0.02, 0.13], [0.005, 0.14], 0.07), temperature: e('pas de preuve', [-0.05, 0.05], [-0.06, 0.06], 0) } },
+    controle: { ecarts: { pluie14: e('pas de preuve', [-0.04, 0.05], [-0.05, 0.06], 0.001), temperature: e('pas de preuve', [-0.05, 0.05], [-0.06, 0.06], 0) } } } } });
+  ok('synthèse : 4 comparaisons, 1 significative, tient à 99 %, non confirmée sur l\'autre période', SY.n === 4 && SY.significatifs.length === 1 && SY.significatifs[0].persiste99 === true && SY.significatifs[0].confirme_en_controle === false && SY.attendues_par_hasard === 0.2, JSON.stringify(SY));
+})();
