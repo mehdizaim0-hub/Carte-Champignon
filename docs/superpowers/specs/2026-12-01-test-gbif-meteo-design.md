@@ -29,3 +29,14 @@ Conclure « le modèle est inefficace » quand le test manque de puissance : on 
 
 ## Laissé au réalisateur
 Format exact du rapport, nombre de rééchantillonnages, structure du montage jsdom (copié des tests, pas refactoré).
+
+## Extension (demandée le 2026-12-01) : couches candidates
+Les couches suivantes sont ajoutées au test comme **candidates**. Aucune n'entre dans `score()` ni dans `species.js` à la suite de ce seul test : l'intégration est un projet séparé.
+- Température du sol (`soil_temperature_0_to_7cm`, `7_to_28cm`) : les 3 espèces (jusqu'ici la morille seule, cf. `soiltemp-morille` sur `calibrage-meteo`).
+- Humidité de l'air (`relative_humidity_2m`, `vapour_pressure_deficit`), moyennes sur 3 et 7 jours.
+- Neige (`snow_depth`, `snowfall_sum`), surtout utile à la morille et à la montagne.
+- Hors de ce test : l'essence de l'arbre hôte (données spatiales BD Forêt par observation, donc phase 2 ; les listes d'hôtes doivent venir de sources écrites, pas de la mémoire).
+
+Mesure d'une candidate : (1) AUC seule contre le témoin du même mois ; (2) gain marginal = AUC(modèle météo × facteur candidat) moins AUC(modèle météo seul), avec intervalle de confiance. La forme du facteur (plage favorable) est estimée **uniquement sur 2018-2023** et évaluée sur 2024-2025 : aucune fuite.
+Comparaisons multiples (3 couches x 3 espèces x plusieurs variables) : les verdicts utilisent l'intervalle à 95 %, mais une couche n'est dite « qualifiée » que si l'intervalle à 99 % est entièrement > 0 sur 2024-2025 et que le signe est le même sur 2018-2023 (contrôle).
+Données : nouveau workflow GitHub Actions qui complète le cache météo (mêmes mailles et dates) via l'archive Open-Meteo, avec budget et reprise comme `gbif_meteo.py`, et commite `research/meteo-candidats.json.gz`. Le bac à sable n'ayant pas accès au réseau, ce workflow est une étape préalable à l'analyse locale.
