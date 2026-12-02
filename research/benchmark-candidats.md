@@ -10,39 +10,39 @@ Généré par `tools/benchmark_candidats.js` le 2026-12-02. Aucun réseau : `res
 
 ## Cèpe de Bordeaux
 
-Observations utilisables : 121 (test), 255 (avant 2024).
+Observations utilisables : 132 (test), 281 (avant 2024).
 
 | Variable | Plage favorable p5-p25-p75-p95 | AUC du facteur seul (test) | Gain sur le modèle (test) [IC 95 %] | IC 99 % | Gain avant 2024 | Qualifiée |
 |---|---|---|---|---|---|---|
-| Température du sol 0-7 cm (moyenne 7 j) | 7,1 - 10,61 - 15,27 - 19,23 | 0,568 [0,53 ; 0,607] | 0,021 [-0,0049 ; 0,0467] | [-0,0116 ; 0,0543] | 0,007 | non |
-| Humidité relative de l'air (moyenne 3 j) | 62,27 - 74,27 - 86,47 - 90,51 | 0,495 [0,452 ; 0,543] | -0,014 [-0,0577 ; 0,0308] | [-0,0753 ; 0,0447] | -0,019 | non |
-| Déficit de pression de vapeur (moyenne 3 j) | 0,1 - 0,2 - 0,5 - 0,89 | 0,495 [0,455 ; 0,535] | -0,024 [-0,0633 ; 0,0129] | [-0,0815 ; 0,0246] | -0,034 | non |
-| Chute de neige (somme 7 j) | 0 - 0 - 0 - 0 | 0,52 [0,51 ; 0,53] | 0,004 [0,0008 ; 0,0068] | [0,0004 ; 0,0084] | 0 | non |
-| Hauteur de neige (maximum 7 j) | 0 - 0 - 0 - 0 | 0,501 [0,484 ; 0,517] | -0,002 [-0,0087 ; 0,002] | [-0,0107 ; 0,0037] | -0,002 | non |
+| Température du sol 0-7 cm (moyenne 7 j) | 6,91 - 10,6 - 15,21 - 19,18 | 0,564 [0,529 ; 0,601] | 0,014 [-0,0109 ; 0,0404] | [-0,0185 ; 0,0498] | 0,008 | non |
+| Humidité relative de l'air (moyenne 3 j) | 62,25 - 74,56 - 86,6 - 90,44 | 0,512 [0,462 ; 0,56] | -0,004 [-0,053 ; 0,0429] | [-0,0681 ; 0,057] | -0,017 | non |
+| Déficit de pression de vapeur (moyenne 3 j) | 0,1 - 0,2 - 0,48 - 0,91 | 0,506 [0,463 ; 0,55] | -0,018 [-0,0595 ; 0,0176] | [-0,0732 ; 0,0301] | -0,029 | non |
+| Chute de neige (somme 7 j) | 0 - 0 - 0 - 0 | 0,522 [0,511 ; 0,533] | 0,004 [0,001 ; 0,0067] | [0,0006 ; 0,0074] | 0 | non |
+| Hauteur de neige (maximum 7 j) | 0 - 0 - 0 - 0 | 0,503 [0,485 ; 0,517] | -0,002 [-0,0082 ; 0,0022] | [-0,0127 ; 0,0028] | -0,002 | non |
 
 ## Girolle
 
-Observations utilisables : 86 (test), 134 (avant 2024).
+Observations utilisables : 93 (test), 143 (avant 2024).
 
 | Variable | Plage favorable p5-p25-p75-p95 | AUC du facteur seul (test) | Gain sur le modèle (test) [IC 95 %] | IC 99 % | Gain avant 2024 | Qualifiée |
 |---|---|---|---|---|---|---|
-| Température du sol 0-7 cm (moyenne 7 j) | 8,07 - 13,2 - 18,55 - 21,63 | 0,576 [0,521 ; 0,624] | 0,01 [-0,0183 ; 0,0377] | [-0,0294 ; 0,0471] | 0,011 | non |
-| Humidité relative de l'air (moyenne 3 j) | 53,68 - 71 - 83,24 - 89,43 | 0,539 [0,49 ; 0,59] | -0,021 [-0,0654 ; 0,0258] | [-0,0785 ; 0,0391] | -0,005 | non |
-| Déficit de pression de vapeur (moyenne 3 j) | 0,15 - 0,29 - 0,64 - 1,36 | 0,571 [0,524 ; 0,621] | 0,01 [-0,026 ; 0,0473] | [-0,0423 ; 0,0586] | -0,004 | non |
-| Chute de neige (somme 7 j) | 0 - 0 - 0 - 0 | 0,517 [0,509 ; 0,527] | 0,001 [0 ; 0,0014] | [0 ; 0,0019] | 0,001 | non |
-| Hauteur de neige (maximum 7 j) | 0 - 0 - 0 - 0 | 0,51 [0,504 ; 0,518] | 0 [0,0001 ; 0,001] | [0 ; 0,0013] | 0,001 | non |
+| Température du sol 0-7 cm (moyenne 7 j) | 7,87 - 12,83 - 18,54 - 21,56 | 0,565 [0,509 ; 0,615] | 0,01 [-0,0184 ; 0,0374] | [-0,0294 ; 0,0473] | 0,011 | non |
+| Humidité relative de l'air (moyenne 3 j) | 54,22 - 70,22 - 83,22 - 89,21 | 0,535 [0,488 ; 0,582] | -0,017 [-0,0599 ; 0,026] | [-0,082 ; 0,0344] | -0,004 | non |
+| Déficit de pression de vapeur (moyenne 3 j) | 0,15 - 0,29 - 0,65 - 1,32 | 0,572 [0,524 ; 0,62] | 0,015 [-0,0213 ; 0,0503] | [-0,0315 ; 0,0603] | 0,003 | non |
+| Chute de neige (somme 7 j) | 0 - 0 - 0 - 0 | 0,517 [0,508 ; 0,526] | 0,001 [0,0001 ; 0,0014] | [0 ; 0,0019] | 0,001 | non |
+| Hauteur de neige (maximum 7 j) | 0 - 0 - 0 - 0 | 0,51 [0,504 ; 0,518] | 0,001 [0,0001 ; 0,0013] | [0 ; 0,0015] | 0,001 | non |
 
 ## Morille
 
-Observations utilisables : 31 (test), 83 (avant 2024).
+Observations utilisables : 35 (test), 96 (avant 2024).
 
 | Variable | Plage favorable p5-p25-p75-p95 | AUC du facteur seul (test) | Gain sur le modèle (test) [IC 95 %] | IC 99 % | Gain avant 2024 | Qualifiée |
 |---|---|---|---|---|---|---|
-| Température du sol 0-7 cm (moyenne 7 j) | 4,44 - 8,37 - 11,56 - 13,52 | 0,58 [0,484 ; 0,683] | 0,026 [-0,0299 ; 0,0796] | [-0,0481 ; 0,0983] | 0,025 | non |
-| Humidité relative de l'air (moyenne 3 j) | 57,38 - 65,72 - 77,02 - 84,08 | 0,58 [0,481 ; 0,679] | 0,041 [-0,0492 ; 0,1305] | [-0,0806 ; 0,1575] | 0,035 | non |
-| Déficit de pression de vapeur (moyenne 3 j) | 0,18 - 0,27 - 0,5 - 0,74 | 0,456 [0,363 ; 0,554] | -0,017 [-0,0948 ; 0,0622] | [-0,1149 ; 0,089] | -0,003 | non |
-| Chute de neige (somme 7 j) | 0 - 0 - 0 - 3,01 | 0,507 [0,452 ; 0,558] | -0,007 [-0,0521 ; 0,0222] | [-0,068 ; 0,0264] | -0,014 | non |
-| Hauteur de neige (maximum 7 j) | 0 - 0 - 0 - 0,05 | 0,395 [0,305 ; 0,479] | -0,046 [-0,1016 ; -0,0005] | [-0,1236 ; 0,0112] | -0,009 | non |
+| Température du sol 0-7 cm (moyenne 7 j) | 4,33 - 8,22 - 11,81 - 14,15 | 0,569 [0,483 ; 0,655] | 0,024 [-0,0221 ; 0,0665] | [-0,0354 ; 0,08] | 0,023 | non |
+| Humidité relative de l'air (moyenne 3 j) | 58,86 - 65,88 - 77,02 - 84,52 | 0,559 [0,462 ; 0,655] | 0,023 [-0,0561 ; 0,1031] | [-0,0968 ; 0,1333] | 0,04 | non |
+| Déficit de pression de vapeur (moyenne 3 j) | 0,17 - 0,27 - 0,5 - 0,75 | 0,46 [0,373 ; 0,543] | -0,016 [-0,0834 ; 0,0467] | [-0,1113 ; 0,0638] | -0,003 | non |
+| Chute de neige (somme 7 j) | 0 - 0 - 0 - 3,31 | 0,482 [0,411 ; 0,543] | -0,022 [-0,0772 ; 0,017] | [-0,0889 ; 0,0247] | -0,013 | non |
+| Hauteur de neige (maximum 7 j) | 0 - 0 - 0 - 0,06 | 0,395 [0,318 ; 0,469] | -0,042 [-0,0962 ; 0,0018] | [-0,1144 ; 0,0082] | -0,009 | non |
 
 ## Limites
 
