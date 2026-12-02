@@ -124,11 +124,11 @@ séparant 2024-2025 (test) des années précédentes (contrôle).
   isolé, ne tient pas à 99 % et ne se retrouve pas avant 2024, mais il va dans le sens du résultat déjà connu : le facteur température de
   la morille ne discrimine pas (AUC de la température seule : 0,538).
 - **Couches candidates** (température du sol, humidité de l'air, déficit de pression de vapeur, neige) : **aucune n'est qualifiée** (0 sur 15
-  essais). La température du sol est la seule dont le gain est positif pour les trois espèces et sur les deux périodes (+0,021 cèpe, +0,010
-  girolle, +0,026 morille sur 2024-2025), mais les intervalles contiennent 0 : c'est une piste, pas un résultat. L'humidité de l'air n'apporte
+  essais). La température du sol est la seule dont le gain est positif pour les trois espèces et sur les deux périodes (+0,014 cèpe, +0,010
+  girolle, +0,024 morille sur 2024-2025), mais les intervalles contiennent 0 : c'est une piste, pas un résultat. L'humidité de l'air n'apporte
   rien ; la neige est quasi absente des observations (facteur dégénéré).
 
-Limites : réanalyse ERA5 et non prévisions ; pas de vraies absences ; observations proches des routes ; collecte des couches candidates à 93 %
-(2 541 plages sur 2 737, limite horaire d'Open-Meteo) ; petits échantillons de test. L'habitat et la saison, calibrés sur GBIF sans jeu de
+Limites : réanalyse ERA5 et non prévisions ; pas de vraies absences ; observations proches des routes ; collecte des couches candidates complète
+(2 735 plages distinctes pour 2 737 demandées, 2 étant en double dans le cache) ; petits échantillons de test. L'habitat et la saison, calibrés sur GBIF sans jeu de
 validation, restent à tester par une méthode de mise de côté spatiale (phase 2). **Aucun paramètre du modèle n'a été modifié.**
 

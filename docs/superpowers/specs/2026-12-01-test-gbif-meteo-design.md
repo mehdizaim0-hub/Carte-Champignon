@@ -42,7 +42,7 @@ Comparaisons multiples (3 couches x 3 espèces x plusieurs variables) : les verd
 Données : nouveau workflow GitHub Actions qui complète le cache météo (mêmes mailles et dates) via l'archive Open-Meteo, avec budget et reprise comme `gbif_meteo.py`, et commite `research/meteo-candidats.json.gz`. Le bac à sable n'ayant pas accès au réseau, ce workflow est une étape préalable à l'analyse locale.
 
 ## Écarts constatés à l'implémentation
-- **Données collectées à 93 %** (2 541 plages sur 2 737) : Open-Meteo a répondu 429 (limite horaire). Les plages manquantes sont un tirage aléatoire (graine fixe), sans biais de sélection ; un second passage du workflow les complèterait.
+- **Collecte en deux passages** : le premier s'est arrêté à 2 541 plages sur 2 737 (Open-Meteo a répondu 429, limite horaire) ; un second passage l'a complétée (2 735 plages distinctes, 2 étant en double dans le cache). L'analyse a été refaite sur les données complètes : même conclusion (0 couche qualifiée sur 15), gains de la température du sol de +0,014 (cèpe), +0,010 (girolle) et +0,024 (morille).
 - **Résultats des candidates dans des fichiers séparés** (`research/benchmark-candidats.{json,md}`) et non dans `benchmark-meteo.*`, pour qu'une relance de `benchmark_meteo.js` ne les écrase pas.
 - **Lecture d'ensemble ajoutée au rapport météo** (non prévue) : nombre de comparaisons, nombre attendu de faux positifs, tenue à 99 % et confirmation sur l'autre période. Sans elle, 4 verdicts « supérieur/inférieur » à 95 % pouvaient passer pour des résultats solides.
 - `verdict()` prend le seul intervalle à 95 % ; l'intervalle à 99 % sert à la qualification des candidates.
@@ -52,6 +52,6 @@ Données : nouveau workflow GitHub Actions qui complète le cache météo (même
 
 ## Résultats (résumé ; détail dans `research/benchmark-meteo.md` et `research/benchmark-candidats.md`)
 - Le modèle météo complet a une AUC de 0,55 à 0,58 sur 2024-2025 : **pas de preuve qu'il fasse mieux que ses composantes simples**, et pas de preuve non plus qu'il fasse moins bien, sauf un indice isolé pour la morille (35 observations) non confirmé sur l'autre période.
-- **Aucune couche candidate n'est qualifiée** (0 sur 15). La température du sol est la seule au gain positif pour les trois espèces et les deux périodes, mais compatible avec zéro.
+- **Aucune couche candidate n'est qualifiée** (0 sur 15). La température du sol est la seule au gain positif pour les trois espèces et les deux périodes (+0,014, +0,010, +0,024 sur 2024-2025), mais compatible avec zéro.
 - Aucun paramètre du modèle n'a été modifié.
 
