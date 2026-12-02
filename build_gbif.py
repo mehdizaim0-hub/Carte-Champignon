@@ -24,7 +24,7 @@ SPECIES = [
     ("Trompette de la mort", "Craterellus cornucopioides"), ("Pied-de-mouton", "Hydnum repandum"), ("Lactaire délicieux", "Lactarius deliciosus"),
     ("Bolet bai", "Imleria badia"), ("Chanterelle en tube", "Craterellus tubaeformis"), ("Coulemelle", "Macrolepiota procera"),
     ("Cèpe d'été", "Boletus reticulatus"), ("Russule charbonnière", "Russula cyanoxantha"), ("Bolet jaune", "Suillus luteus"),
-    ("Armillaire couleur de miel", "Armillaria mellea"), ("Pleurote en huître", "Pleurotus ostreatus"), ("Rosé des prés", "Agaricus campestris"),
+    ("Pleurote en huître", "Pleurotus ostreatus"), ("Rosé des prés", "Agaricus campestris"),
     ("Mousseron de la Saint-Georges", "Calocybe gambosa"), ("Marasme des oréades", "Marasmius oreades"), ("Langue de bœuf", "Fistulina hepatica"),
     ("Vesse de loup perlée", "Lycoperdon perlatum"), ("Vesse de loup géante", "Calvatia gigantea"),
 ]

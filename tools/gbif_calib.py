@@ -14,7 +14,7 @@ SPECIES = [  # (nom affiché, nom scientifique)
     ("Pied-de-mouton", "Hydnum repandum"), ("Lactaire délicieux", "Lactarius deliciosus"), ("Bolet bai", "Imleria badia"),
     ("Chanterelle en tube", "Craterellus tubaeformis"), ("Coulemelle", "Macrolepiota procera"),
     ("Rosé des prés", "Agaricus campestris"), ("Mousseron de la Saint-Georges", "Calocybe gambosa"), ("Marasme des oréades", "Marasmius oreades"),
-    ("Pleurote en huître", "Pleurotus ostreatus"), ("Armillaire couleur de miel", "Armillaria mellea"), ("Bolet jaune", "Suillus luteus"),
+    ("Pleurote en huître", "Pleurotus ostreatus"), ("Bolet jaune", "Suillus luteus"),
     ("Russule charbonnière", "Russula cyanoxantha"), ("Cèpe d'été", "Boletus reticulatus"), ("Coprin chevelu", "Coprinus comatus"),
 ]
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
