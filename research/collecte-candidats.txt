@@ -1,0 +1,39 @@
+[    0 s] candidats : 2737 plages au total, 2737 manquantes, 2737 dans le budget (poids 5069), 12 requêtes en parallèle
+[  133 s] candidats : 100 plages récupérées sur 2737
+[  139 s] candidats : 200 plages récupérées sur 2737
+[  212 s] candidats : 300 plages récupérées sur 2737
+[  212 s] candidats : 400 plages récupérées sur 2737
+[  414 s] candidats : 500 plages récupérées sur 2737
+[  414 s] candidats : 600 plages récupérées sur 2737
+[  414 s] candidats : 700 plages récupérées sur 2737
+[  415 s] candidats : 800 plages récupérées sur 2737
+[  415 s] candidats : 900 plages récupérées sur 2737
+[  448 s] candidats : 1000 plages récupérées sur 2737
+[  494 s] candidats : 1100 plages récupérées sur 2737
+[  494 s] candidats : 1200 plages récupérées sur 2737
+[  614 s] candidats : 1300 plages récupérées sur 2737
+[  615 s] candidats : 1400 plages récupérées sur 2737
+[  615 s] candidats : 1500 plages récupérées sur 2737
+[  644 s] candidats : 1600 plages récupérées sur 2737
+[  729 s] candidats : 1700 plages récupérées sur 2737
+[  729 s] candidats : 1800 plages récupérées sur 2737
+[  737 s] candidats : 1900 plages récupérées sur 2737
+[  790 s] candidats : 2000 plages récupérées sur 2737
+[  791 s] candidats : 2100 plages récupérées sur 2737
+[  843 s] candidats : 2200 plages récupérées sur 2737
+[  843 s] candidats : 2300 plages récupérées sur 2737
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+[  947 s] candidats : 2400 plages récupérées sur 2737
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"reason":"Hourly API request limit exceeded. Please try again in the next hour.","error":true}
+[  956 s] candidats : 2500 plages récupérées sur 2737
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"reason":"Hourly API request limit exceeded. Please try again in the next hour.","error":true}
+ARRÊT : limite de débit (429) : {"error":true,"reason":"Hourly API request limit exceeded. Please try again in the next hour."}
+ARRÊT : limite de débit (429) : {"reason":"Hourly API request limit exceeded. Please try again in the next hour.","error":true}
+[ 1058 s] terminé : 2541 plages récupérées, 196 restantes sur 2737 (relancer un passage)

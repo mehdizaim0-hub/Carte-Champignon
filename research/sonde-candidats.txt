@@ -1,0 +1,7 @@
+sonde : https://archive-api.open-meteo.com/v1/archive?latitude=45.4500&longitude=1.1400&start_date=2025-08-13&end_date=2025-09-27&hourly=soil_temperature_0_to_7cm%2Crelative_humidity_2m%2Cvapour_pressure_deficit%2Csnowfall%2Csnow_depth&timezone=UTC
+  soil_temperature_0_to_7cm    46 jours sur 46 avec valeur ; exemple [28.55, 28.088, 29.387]
+  relative_humidity_2m         46 jours sur 46 avec valeur ; exemple [44.333, 52.333, 37.5]
+  vapour_pressure_deficit      46 jours sur 46 avec valeur ; exemple [2.247, 1.971, 2.895]
+  snowfall                     46 jours sur 46 avec valeur ; exemple [0.0, 0.0, 0.0]
+  snow_depth                   46 jours sur 46 avec valeur ; exemple [0.0, 0.0, 0.0]
+sonde OK
