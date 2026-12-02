@@ -1,0 +1,766 @@
+{
+ "genere": "2026-12-02",
+ "parametres": {
+  "test_from": 2024,
+  "B": 1000,
+  "graine": 42,
+  "plancher": 0.05
+ },
+ "especes": {
+  "Cèpe de Bordeaux": {
+   "n_test": 121,
+   "n_controle": 255,
+   "variables": {
+    "soil7": {
+     "trapeze": [
+      7.097086,
+      10.614786,
+      15.268714,
+      19.2258
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.568,
+       "ci95": [
+        0.53,
+        0.607
+       ]
+      },
+      "auc_modele": 0.541,
+      "auc_modele_x_facteur": 0.562,
+      "gain": 0.021,
+      "ci95": [
+       -0.0049,
+       0.0467
+      ],
+      "ci99": [
+       -0.0116,
+       0.0543
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.565,
+       "ci95": [
+        0.521,
+        0.607
+       ]
+      },
+      "auc_modele": 0.563,
+      "auc_modele_x_facteur": 0.57,
+      "gain": 0.007,
+      "ci95": [
+       -0.0153,
+       0.0277
+      ],
+      "ci99": [
+       -0.0228,
+       0.0342
+      ]
+     },
+     "qualifiee": false
+    },
+    "hr3": {
+     "trapeze": [
+      62.269467,
+      74.270833,
+      86.472167,
+      90.5083
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.495,
+       "ci95": [
+        0.452,
+        0.543
+       ]
+      },
+      "auc_modele": 0.541,
+      "auc_modele_x_facteur": 0.527,
+      "gain": -0.014,
+      "ci95": [
+       -0.0577,
+       0.0308
+      ],
+      "ci99": [
+       -0.0753,
+       0.0447
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.496,
+       "ci95": [
+        0.45,
+        0.534
+       ]
+      },
+      "auc_modele": 0.563,
+      "auc_modele_x_facteur": 0.544,
+      "gain": -0.019,
+      "ci95": [
+       -0.0509,
+       0.0112
+      ],
+      "ci99": [
+       -0.0622,
+       0.0184
+      ]
+     },
+     "qualifiee": false
+    },
+    "vpd3": {
+     "trapeze": [
+      0.104833,
+      0.196333,
+      0.496167,
+      0.890133
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.495,
+       "ci95": [
+        0.455,
+        0.535
+       ]
+      },
+      "auc_modele": 0.541,
+      "auc_modele_x_facteur": 0.517,
+      "gain": -0.024,
+      "ci95": [
+       -0.0633,
+       0.0129
+      ],
+      "ci99": [
+       -0.0815,
+       0.0246
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.486,
+       "ci95": [
+        0.447,
+        0.521
+       ]
+      },
+      "auc_modele": 0.563,
+      "auc_modele_x_facteur": 0.529,
+      "gain": -0.034,
+      "ci95": [
+       -0.0605,
+       -0.0098
+      ],
+      "ci99": [
+       -0.0709,
+       -0.0027
+      ]
+     },
+     "qualifiee": false
+    },
+    "neige7": {
+     "trapeze": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.52,
+       "ci95": [
+        0.51,
+        0.53
+       ]
+      },
+      "auc_modele": 0.541,
+      "auc_modele_x_facteur": 0.544,
+      "gain": 0.004,
+      "ci95": [
+       0.0008,
+       0.0068
+      ],
+      "ci99": [
+       0.0004,
+       0.0084
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.499,
+       "ci95": [
+        0.485,
+        0.512
+       ]
+      },
+      "auc_modele": 0.563,
+      "auc_modele_x_facteur": 0.563,
+      "gain": 0,
+      "ci95": [
+       -0.0059,
+       0.0043
+      ],
+      "ci99": [
+       -0.0079,
+       0.0052
+      ]
+     },
+     "qualifiee": false
+    },
+    "hauteur7": {
+     "trapeze": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.501,
+       "ci95": [
+        0.484,
+        0.517
+       ]
+      },
+      "auc_modele": 0.541,
+      "auc_modele_x_facteur": 0.539,
+      "gain": -0.002,
+      "ci95": [
+       -0.0087,
+       0.002
+      ],
+      "ci99": [
+       -0.0107,
+       0.0037
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.501,
+       "ci95": [
+        0.491,
+        0.509
+       ]
+      },
+      "auc_modele": 0.563,
+      "auc_modele_x_facteur": 0.561,
+      "gain": -0.002,
+      "ci95": [
+       -0.0091,
+       0.0038
+      ],
+      "ci99": [
+       -0.0116,
+       0.0051
+      ]
+     },
+     "qualifiee": false
+    }
+   }
+  },
+  "Girolle": {
+   "n_test": 86,
+   "n_controle": 134,
+   "variables": {
+    "soil7": {
+     "trapeze": [
+      8.073329,
+      13.195536,
+      18.549893,
+      21.628086
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.576,
+       "ci95": [
+        0.521,
+        0.624
+       ]
+      },
+      "auc_modele": 0.595,
+      "auc_modele_x_facteur": 0.605,
+      "gain": 0.01,
+      "ci95": [
+       -0.0183,
+       0.0377
+      ],
+      "ci99": [
+       -0.0294,
+       0.0471
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.568,
+       "ci95": [
+        0.507,
+        0.621
+       ]
+      },
+      "auc_modele": 0.557,
+      "auc_modele_x_facteur": 0.568,
+      "gain": 0.011,
+      "ci95": [
+       -0.0166,
+       0.0346
+      ],
+      "ci99": [
+       -0.0248,
+       0.0425
+      ]
+     },
+     "qualifiee": false
+    },
+    "hr3": {
+     "trapeze": [
+      53.67935,
+      71.003667,
+      83.236083,
+      89.4318
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.539,
+       "ci95": [
+        0.49,
+        0.59
+       ]
+      },
+      "auc_modele": 0.595,
+      "auc_modele_x_facteur": 0.574,
+      "gain": -0.021,
+      "ci95": [
+       -0.0654,
+       0.0258
+      ],
+      "ci99": [
+       -0.0785,
+       0.0391
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.551,
+       "ci95": [
+        0.503,
+        0.599
+       ]
+      },
+      "auc_modele": 0.557,
+      "auc_modele_x_facteur": 0.552,
+      "gain": -0.005,
+      "ci95": [
+       -0.0416,
+       0.032
+      ],
+      "ci99": [
+       -0.0522,
+       0.0403
+      ]
+     },
+     "qualifiee": false
+    },
+    "vpd3": {
+     "trapeze": [
+      0.146183,
+      0.286667,
+      0.644667,
+      1.362233
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.571,
+       "ci95": [
+        0.524,
+        0.621
+       ]
+      },
+      "auc_modele": 0.595,
+      "auc_modele_x_facteur": 0.605,
+      "gain": 0.01,
+      "ci95": [
+       -0.026,
+       0.0473
+      ],
+      "ci99": [
+       -0.0423,
+       0.0586
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.564,
+       "ci95": [
+        0.512,
+        0.618
+       ]
+      },
+      "auc_modele": 0.557,
+      "auc_modele_x_facteur": 0.553,
+      "gain": -0.004,
+      "ci95": [
+       -0.0329,
+       0.0233
+      ],
+      "ci99": [
+       -0.0409,
+       0.0347
+      ]
+     },
+     "qualifiee": false
+    },
+    "neige7": {
+     "trapeze": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.517,
+       "ci95": [
+        0.509,
+        0.527
+       ]
+      },
+      "auc_modele": 0.595,
+      "auc_modele_x_facteur": 0.595,
+      "gain": 0.001,
+      "ci95": [
+       0,
+       0.0014
+      ],
+      "ci99": [
+       0,
+       0.0019
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.509,
+       "ci95": [
+        0.499,
+        0.517
+       ]
+      },
+      "auc_modele": 0.557,
+      "auc_modele_x_facteur": 0.558,
+      "gain": 0.001,
+      "ci95": [
+       0,
+       0.0021
+      ],
+      "ci99": [
+       0,
+       0.0027
+      ]
+     },
+     "qualifiee": false
+    },
+    "hauteur7": {
+     "trapeze": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.51,
+       "ci95": [
+        0.504,
+        0.518
+       ]
+      },
+      "auc_modele": 0.595,
+      "auc_modele_x_facteur": 0.595,
+      "gain": 0,
+      "ci95": [
+       0.0001,
+       0.001
+      ],
+      "ci99": [
+       0,
+       0.0013
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.502,
+       "ci95": [
+        0.488,
+        0.512
+       ]
+      },
+      "auc_modele": 0.557,
+      "auc_modele_x_facteur": 0.558,
+      "gain": 0.001,
+      "ci95": [
+       0,
+       0.0024
+      ],
+      "ci99": [
+       0,
+       0.0032
+      ]
+     },
+     "qualifiee": false
+    }
+   }
+  },
+  "Morille": {
+   "n_test": 31,
+   "n_controle": 83,
+   "variables": {
+    "soil7": {
+     "trapeze": [
+      4.4393,
+      8.370214,
+      11.563429,
+      13.515429
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.58,
+       "ci95": [
+        0.484,
+        0.683
+       ]
+      },
+      "auc_modele": 0.561,
+      "auc_modele_x_facteur": 0.587,
+      "gain": 0.026,
+      "ci95": [
+       -0.0299,
+       0.0796
+      ],
+      "ci99": [
+       -0.0481,
+       0.0983
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.646,
+       "ci95": [
+        0.571,
+        0.714
+       ]
+      },
+      "auc_modele": 0.626,
+      "auc_modele_x_facteur": 0.65,
+      "gain": 0.025,
+      "ci95": [
+       -0.0055,
+       0.0549
+      ],
+      "ci99": [
+       -0.0132,
+       0.0674
+      ]
+     },
+     "qualifiee": false
+    },
+    "hr3": {
+     "trapeze": [
+      57.380433,
+      65.715167,
+      77.020833,
+      84.078067
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.58,
+       "ci95": [
+        0.481,
+        0.679
+       ]
+      },
+      "auc_modele": 0.561,
+      "auc_modele_x_facteur": 0.602,
+      "gain": 0.041,
+      "ci95": [
+       -0.0492,
+       0.1305
+      ],
+      "ci99": [
+       -0.0806,
+       0.1575
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.614,
+       "ci95": [
+        0.547,
+        0.678
+       ]
+      },
+      "auc_modele": 0.626,
+      "auc_modele_x_facteur": 0.661,
+      "gain": 0.035,
+      "ci95": [
+       -0.0197,
+       0.0896
+      ],
+      "ci99": [
+       -0.0341,
+       0.116
+      ]
+     },
+     "qualifiee": false
+    },
+    "vpd3": {
+     "trapeze": [
+      0.177033,
+      0.2705,
+      0.500333,
+      0.744533
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.456,
+       "ci95": [
+        0.363,
+        0.554
+       ]
+      },
+      "auc_modele": 0.561,
+      "auc_modele_x_facteur": 0.544,
+      "gain": -0.017,
+      "ci95": [
+       -0.0948,
+       0.0622
+      ],
+      "ci99": [
+       -0.1149,
+       0.089
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.558,
+       "ci95": [
+        0.482,
+        0.621
+       ]
+      },
+      "auc_modele": 0.626,
+      "auc_modele_x_facteur": 0.623,
+      "gain": -0.003,
+      "ci95": [
+       -0.054,
+       0.0445
+      ],
+      "ci99": [
+       -0.0693,
+       0.0583
+      ]
+     },
+     "qualifiee": false
+    },
+    "neige7": {
+     "trapeze": [
+      0,
+      0,
+      0,
+      3.01
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.507,
+       "ci95": [
+        0.452,
+        0.558
+       ]
+      },
+      "auc_modele": 0.561,
+      "auc_modele_x_facteur": 0.554,
+      "gain": -0.007,
+      "ci95": [
+       -0.0521,
+       0.0222
+      ],
+      "ci99": [
+       -0.068,
+       0.0264
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.501,
+       "ci95": [
+        0.454,
+        0.546
+       ]
+      },
+      "auc_modele": 0.626,
+      "auc_modele_x_facteur": 0.612,
+      "gain": -0.014,
+      "ci95": [
+       -0.0429,
+       0.0098
+      ],
+      "ci99": [
+       -0.0528,
+       0.0146
+      ]
+     },
+     "qualifiee": false
+    },
+    "hauteur7": {
+     "trapeze": [
+      0,
+      0,
+      0,
+      0.048
+     ],
+     "test": {
+      "auc_facteur": {
+       "auc": 0.395,
+       "ci95": [
+        0.305,
+        0.479
+       ]
+      },
+      "auc_modele": 0.561,
+      "auc_modele_x_facteur": 0.515,
+      "gain": -0.046,
+      "ci95": [
+       -0.1016,
+       -0.0005
+      ],
+      "ci99": [
+       -0.1236,
+       0.0112
+      ]
+     },
+     "controle": {
+      "auc_facteur": {
+       "auc": 0.486,
+       "ci95": [
+        0.441,
+        0.522
+       ]
+      },
+      "auc_modele": 0.626,
+      "auc_modele_x_facteur": 0.617,
+      "gain": -0.009,
+      "ci95": [
+       -0.0362,
+       0.0155
+      ],
+      "ci99": [
+       -0.0521,
+       0.0245
+      ]
+     },
+     "qualifiee": false
+    }
+   }
+  }
+ },
+ "nb_tests": 15,
+ "nb_qualifiees": 0
+}

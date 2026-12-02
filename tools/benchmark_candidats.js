@@ -93,6 +93,7 @@ function collectC(model, name, obs, cellOf, cache, cand) {
 
 const col = (rows, k) => rows.map(r => r[k]);
 const f3 = v => (v == null ? '—' : String(v).replace('.', ','));
+const f2 = v => f3(+(+v).toFixed(2));
 const ic = c => (c ? '[' + f3(c[0]) + ' ; ' + f3(c[1]) + ']' : '—');
 
 function analyseVar(sp, bg, trap, k) {
@@ -138,8 +139,8 @@ function rapport(res) {
     L.push('| Variable | Plage favorable p5-p25-p75-p95 | AUC du facteur seul (test) | Gain sur le modèle (test) [IC 95 %] | IC 99 % | Gain avant ' + TEST_FROM + ' | Qualifiée |', '|---|---|---|---|---|---|---|');
     for (const k of VARS) {
       const v = e.variables[k];
-      if (v.note) { L.push('| ' + LIBELLE[k] + ' | ' + v.trapeze.map(f3).join(' - ') + ' | _' + v.note + '_ | | | | |'); continue }
-      L.push('| ' + LIBELLE[k] + ' | ' + v.trapeze.map(f3).join(' - ') + ' | ' + f3(v.test.auc_facteur.auc) + ' ' + ic(v.test.auc_facteur.ci95) + ' | ' + f3(v.test.gain) + ' ' + ic(v.test.ci95) + ' | ' + ic(v.test.ci99) + ' | ' + f3(v.controle.gain) + ' | ' + (v.qualifiee ? '**oui**' : 'non') + ' |');
+      if (v.note) { L.push('| ' + LIBELLE[k] + ' | ' + v.trapeze.map(f2).join(' - ') + ' | _' + v.note + '_ | | | | |'); continue }
+      L.push('| ' + LIBELLE[k] + ' | ' + v.trapeze.map(f2).join(' - ') + ' | ' + f3(v.test.auc_facteur.auc) + ' ' + ic(v.test.auc_facteur.ci95) + ' | ' + f3(v.test.gain) + ' ' + ic(v.test.ci95) + ' | ' + ic(v.test.ci99) + ' | ' + f3(v.controle.gain) + ' | ' + (v.qualifiee ? '**oui**' : 'non') + ' |');
     }
     L.push('');
   }
@@ -149,6 +150,7 @@ function rapport(res) {
     'Le modèle de base est la variante « pluie » en terrain neutre (voir `research/benchmark-meteo.md`).',
     'La forme de chaque facteur est estimée sur les observations de l\'espèce : une plage « favorable » reflète où et quand les gens ont observé, pas seulement la biologie.',
     'Neige : la plupart des observations n\'ont aucune neige ; le facteur est alors presque dégénéré (tout ce qui n\'est pas zéro est pénalisé).',
+    'Un gain inférieur à 0,01 d\'AUC n\'a pas d\'intérêt pratique, même si son intervalle exclut 0 (c\'est le cas de la neige du cèpe, dont le facteur est dégénéré).',
     'Quinze essais sont faits : un gain isolé est un indice, pas une preuve. L\'absence de qualification ne prouve pas qu\'une couche est inutile (puissance limitée, surtout pour la morille).',
   ]) L.push('- ' + l);
   return L.join('\n') + '\n';
