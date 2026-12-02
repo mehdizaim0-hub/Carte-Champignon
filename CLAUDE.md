@@ -78,6 +78,9 @@ Les patchs se font par remplacement de texte exact : toujours contrôler `node -
 
 Les paramètres par espèce sont documentés dans `research/` avec un niveau de preuve (étayé / partiel / estimé), affiché dans la fiche de l'espèce. Les scores sont un **indice de conditions réunies**, pas une probabilité de trouver : aucune validation sur des cueillettes réelles n'a été faite (`calibrate_gbif.py` prépare une comparaison saisons/altitudes avec GBIF). Ne jamais présenter un paramètre estimé comme étayé.
 
+- **Banc d'essai GBIF** : `node tools/benchmark_meteo.js` (logique météo contre références simples, vrai `score()` en terrain neutre) puis `node tools/benchmark_candidats.js` (couches candidates) ; rapports `research/benchmark-meteo.md` et `research/benchmark-candidats.md`. Les tests purs sont dans `tests/benchmark.test.js` (lancé par la CI). Données : `research/meteo-obs.json.gz`, `meteo-cache.json.gz`, `meteo-candidats.json.gz` ; la collecte passe par le workflow `collecte-candidats.yml` (branche jetable `collecte-run`, déclenché par le fichier `research/lancer-candidats.txt` ; 196 plages restent à collecter après la limite horaire d'Open-Meteo).
+- **Aucune nouvelle couche n'entre dans `score()` sans avoir passé ce banc d'essai** (gain marginal, intervalle à 99 %, confirmation sur l'autre période). État : aucune des 15 couches candidates n'est qualifiée ; la température du sol est la piste la plus prometteuse (non prouvée).
+
 ## Règle de sécurité : sosies
 
 Toute entrée de `SOSIES` (species.js) doit citer au moins une source de `SOURCES`. Ne jamais écrire ni laisser entendre qu une espèce n a « aucun sosie ». Ne pas ajouter de critère de distinction sans source.

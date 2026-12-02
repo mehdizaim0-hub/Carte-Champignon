@@ -1,6 +1,6 @@
 # Design : test GBIF de la logique météo (2026-12-01)
 
-Statut : approuvé par l'utilisateur le 2026-12-01. Phase 1 (météo) ; la phase 2 (habitat, saison) est un projet séparé.
+Statut : **implémenté** le 2026-12-02 sur la branche `benchmark-meteo` (non fusionnée dans `main` au moment de l'écriture). Approuvé par l'utilisateur le 2026-12-01. Phase 1 (météo) ; la phase 2 (habitat, saison) est un projet séparé.
 
 ## Pourquoi
 Savoir si la logique météo du modèle bat des règles simples, sur des observations réelles qui n'ont pas servi à la régler. Objectif général : améliorer la fiabilité de l'application (usage personnel).
@@ -40,3 +40,18 @@ Les couches suivantes sont ajoutées au test comme **candidates**. Aucune n'entr
 Mesure d'une candidate : (1) AUC seule contre le témoin du même mois ; (2) gain marginal = AUC(modèle météo × facteur candidat) moins AUC(modèle météo seul), avec intervalle de confiance. La forme du facteur (plage favorable) est estimée **uniquement sur 2018-2023** et évaluée sur 2024-2025 : aucune fuite.
 Comparaisons multiples (3 couches x 3 espèces x plusieurs variables) : les verdicts utilisent l'intervalle à 95 %, mais une couche n'est dite « qualifiée » que si l'intervalle à 99 % est entièrement > 0 sur 2024-2025 et que le signe est le même sur 2018-2023 (contrôle).
 Données : nouveau workflow GitHub Actions qui complète le cache météo (mêmes mailles et dates) via l'archive Open-Meteo, avec budget et reprise comme `gbif_meteo.py`, et commite `research/meteo-candidats.json.gz`. Le bac à sable n'ayant pas accès au réseau, ce workflow est une étape préalable à l'analyse locale.
+
+## Écarts constatés à l'implémentation
+- **Données collectées à 93 %** (2 541 plages sur 2 737) : Open-Meteo a répondu 429 (limite horaire). Les plages manquantes sont un tirage aléatoire (graine fixe), sans biais de sélection ; un second passage du workflow les complèterait.
+- **Résultats des candidates dans des fichiers séparés** (`research/benchmark-candidats.{json,md}`) et non dans `benchmark-meteo.*`, pour qu'une relance de `benchmark_meteo.js` ne les écrase pas.
+- **Lecture d'ensemble ajoutée au rapport météo** (non prévue) : nombre de comparaisons, nombre attendu de faux positifs, tenue à 99 % et confirmation sur l'autre période. Sans elle, 4 verdicts « supérieur/inférieur » à 95 % pouvaient passer pour des résultats solides.
+- `verdict()` prend le seul intervalle à 95 % ; l'intervalle à 99 % sert à la qualification des candidates.
+- Le test de la température du sol de la morille existait déjà (`research/soiltemp-morille.txt` sur `calibrage-meteo` : AUC 0,493, « non soutenue ») ; la forme ajustée ici est différente, les deux résultats sont rappelés dans le rapport.
+- Chargeur de modèle : `fetch` factice qui ne répond jamais (un 404 déclenchait du code de la page après `window.close()`).
+- Les neuf branches déjà fusionnées ont été supprimées avant ce travail ; `calibrage-meteo` est conservée (31 commits non fusionnés, dont les données utilisées ici).
+
+## Résultats (résumé ; détail dans `research/benchmark-meteo.md` et `research/benchmark-candidats.md`)
+- Le modèle météo complet a une AUC de 0,55 à 0,58 sur 2024-2025 : **pas de preuve qu'il fasse mieux que ses composantes simples**, et pas de preuve non plus qu'il fasse moins bien, sauf un indice isolé pour la morille (35 observations) non confirmé sur l'autre période.
+- **Aucune couche candidate n'est qualifiée** (0 sur 15). La température du sol est la seule au gain positif pour les trois espèces et les deux périodes, mais compatible avec zéro.
+- Aucun paramètre du modèle n'a été modifié.
+

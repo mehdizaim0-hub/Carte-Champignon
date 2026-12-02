@@ -108,3 +108,27 @@ Ce paramètre est **estimé** (calé sur des dates d'observation GBIF), pas éta
 de terrain : la date d'une observation n'est pas la date de sortie, l'échantillon est petit
 (131) et l'analyse n'applique pas la correction d'altitude de l'appli. À revalider avec le
 carnet « Trouvailles » ou davantage d'observations. Pour revenir en arrière : `t:[6,10,16,21]`.
+
+### Test hors échantillon de la logique météo et couches candidates (décembre 2026)
+
+Banc d'essai : `tools/benchmark_meteo.js` et `tools/benchmark_candidats.js` (rapports : `research/benchmark-meteo.md`,
+`research/benchmark-candidats.md`). Le **vrai** `score()` d'`app.js` est évalué sur un terrain neutre (sol, forêt, altitude et saison à 1,
+variante « pluie » sans humidité du sol) contre trois références simples, sur les observations GBIF et le témoin du même mois, en
+séparant 2024-2025 (test) des années précédentes (contrôle).
+
+- **Le modèle météo complet discrimine peu** : AUC de 0,547 (cèpe), 0,584 (girolle) et 0,571 (morille) sur 2024-2025, de 0,54 à 0,60 avant.
+- **Pas de preuve qu'il fasse mieux que ses composantes simples** (pluie décalée seule, pluie sur 14 jours, température seule) : sur 18
+  comparaisons, 4 sont « significatives » à 95 % (0,9 attendue au hasard), une seule tient à 99 % (cèpe contre la pluie sur 14 jours, dont
+  l'AUC est de 0,478 sur cette période, donc sous le hasard) et aucune ne se retrouve sur l'autre période.
+- **Morille, 2024-2025 (35 observations)** : la pluie décalée seule (AUC 0,753) fait mieux que le modèle complet (0,571). L'indice est
+  isolé, ne tient pas à 99 % et ne se retrouve pas avant 2024, mais il va dans le sens du résultat déjà connu : le facteur température de
+  la morille ne discrimine pas (AUC de la température seule : 0,538).
+- **Couches candidates** (température du sol, humidité de l'air, déficit de pression de vapeur, neige) : **aucune n'est qualifiée** (0 sur 15
+  essais). La température du sol est la seule dont le gain est positif pour les trois espèces et sur les deux périodes (+0,021 cèpe, +0,010
+  girolle, +0,026 morille sur 2024-2025), mais les intervalles contiennent 0 : c'est une piste, pas un résultat. L'humidité de l'air n'apporte
+  rien ; la neige est quasi absente des observations (facteur dégénéré).
+
+Limites : réanalyse ERA5 et non prévisions ; pas de vraies absences ; observations proches des routes ; collecte des couches candidates à 93 %
+(2 541 plages sur 2 737, limite horaire d'Open-Meteo) ; petits échantillons de test. L'habitat et la saison, calibrés sur GBIF sans jeu de
+validation, restent à tester par une méthode de mise de côté spatiale (phase 2). **Aucun paramètre du modèle n'a été modifié.**
+
