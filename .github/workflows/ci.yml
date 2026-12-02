@@ -16,3 +16,4 @@ jobs:
       - run: npm ci
       - run: python3 tests/validate_data.py
       - run: node tests/page.test.js
+      - run: node tests/benchmark.test.js
