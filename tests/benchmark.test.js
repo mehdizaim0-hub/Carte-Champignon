@@ -47,3 +47,21 @@ ok('verdicts', S.verdict([0.01, 0.05]) === 'supérieur' && S.verdict([-0.05, -0.
     controle: { ecarts: { pluie14: e('pas de preuve', [-0.04, 0.05], [-0.05, 0.06], 0.001), temperature: e('pas de preuve', [-0.05, 0.05], [-0.06, 0.06], 0) } } } } });
   ok('synthèse : 4 comparaisons, 1 significative, tient à 99 %, non confirmée sur l\'autre période', SY.n === 4 && SY.significatifs.length === 1 && SY.significatifs[0].persiste99 === true && SY.significatifs[0].confirme_en_controle === false && SY.attendues_par_hasard === 0.2, JSON.stringify(SY));
 })();
+
+// ---- Couches candidates (Tâche 6)
+(() => {
+  const BC = require('../tools/benchmark_candidats.js');
+  const cent = Array.from({ length: 101 }, (_, i) => i);
+  ok('fitTrapeze : percentiles 5, 25, 75, 95', JSON.stringify(BC.fitTrapeze(cent)) === JSON.stringify([5, 25, 75, 95]), JSON.stringify(BC.fitTrapeze(cent)));
+  const t = [5, 25, 75, 95];
+  ok('facteur : 1 au centre, rampe linéaire, plancher 0,05 hors de [p5 ; p95]', BC.facteur(t, 50) === 1 && BC.facteur(t, 15) === 0.5 && BC.facteur(t, 85) === 0.5 && BC.facteur(t, 2) === 0.05 && BC.facteur(t, 99) === 0.05);
+  ok('facteur : trapèze dégénéré (toutes les valeurs égales, ex. pas de neige) sans division par zéro', BC.facteur([0, 0, 0, 0], 0) === 1 && BC.facteur([0, 0, 0, 0], 3) === 0.05);
+  // anti-fuite : l'ajustement n'utilise que les observations d'avant 2024
+  const rows = Array.from({ length: 60 }, (_, i) => ({ y: 2018 + (i % 6), x: i }));
+  const f1 = BC.fitFromRows(rows, r => r.x), f2 = BC.fitFromRows([...rows, { y: 2024, x: 1e6 }, { y: 2025, x: -1e6 }], r => r.x);
+  ok('anti-fuite : ajouter des observations de 2024-2025 ne change pas la forme ajustée', JSON.stringify(f1) === JSON.stringify(f2), JSON.stringify([f1, f2]));
+  // fenêtres : dernier indice = jour d'observation
+  const ser = { soil: Array.from({ length: 46 }, (_, i) => i), hr: Array(46).fill(60), vpd: Array(46).fill(1), snow: Array.from({ length: 46 }, (_, i) => (i >= 40 ? 1 : 0)), depth: Array.from({ length: 46 }, (_, i) => (i === 41 ? 0.3 : 0)) };
+  const w = BC.windows(ser);
+  ok('fenêtres : sol 7 j = moyenne des 7 derniers jours, neige 7 j = somme, hauteur 7 j = maximum', w.soil7 === 42 && w.hr3 === 60 && w.vpd3 === 1 && w.neige7 === 6 && w.hauteur7 === 0.3, JSON.stringify(w));
+})();
