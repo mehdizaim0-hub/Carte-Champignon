@@ -199,3 +199,4 @@ de sol, de relief et de forêt (`tools/gbif_calib_b.py`, résultats dans `resear
 - Biais connus : observations concentrées près des villes et routes, effort d'observation variable selon les mois ; le 1er janvier est une date par défaut.
 
 > **Mise à jour 07/11/2026** : le bolet de Satan a été retiré du catalogue (20 espèces). Les données ci-dessus restent à titre de référence.
+> **Mise à jour 03/12/2026** : l'armillaire couleur de miel a été retiré du catalogue (19 espèces) à la demande du propriétaire du projet. Les données ci-dessus restent à titre de référence.

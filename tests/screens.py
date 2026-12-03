@@ -44,7 +44,7 @@ try:
             shot("2_point_landes")
             step("espece", lambda: page.evaluate("document.querySelector('#chips button[data-i=\\'12\\']').click()"), 2500)
             step("zoom", lambda: page.evaluate("map.setView([44.2,-0.9],10)"), 4000)
-            shot("3_armillaire_zoom10")
+            shot("3_espece_zoom10")
             step("vue jour", lambda: page.evaluate("document.querySelectorAll('#views button')[0].click()"), 2500)
             shot("4_vue_jour")
             step("fiche", lambda: page.evaluate("document.getElementById('spdet').open=true;document.getElementById('side').scrollTo(0,document.getElementById('spdet').offsetTop-10)"), 800)
