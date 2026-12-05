@@ -1,0 +1,14 @@
+Collecte GBIF…
+[    7 s] Laetiporus sulphureus : 1012 observations utilisables
+[   13 s] Auricularia auricula-judae : 936 observations utilisables
+[   17 s] Sparassis crispa : 212 observations utilisables
+[   19 s] Boletus aereus : 113 observations utilisables
+[   21 s] Leccinum scabrum : 126 observations utilisables
+[   22 s] Cuphophyllus pratensis : 109 observations utilisables
+[   31 s] Coprinus comatus : 1300 observations utilisables
+mois retenus pour le témoin : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+[   31 s] témoin : année 2018
+[   82 s] témoin : année 2019
+[  132 s] témoin : année 2020
+[  182 s] témoin : année 2021
+[  233 s] témoin : année 2022
