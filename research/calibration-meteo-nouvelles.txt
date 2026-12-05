@@ -12,3 +12,9 @@ mois retenus pour le témoin : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 [  132 s] témoin : année 2020
 [  182 s] témoin : année 2021
 [  233 s] témoin : année 2022
+[  283 s] témoin : année 2023
+[  334 s] témoin : année 2024
+[  386 s] témoin : année 2025
+[  438 s] échantillon GBIF enregistré
+observations : Polypore soufré 879, Oreille de Judas 741, Sparassis crépu 182, Cèpe bronzé 89, Bolet rude 112, Hygrophore des prés 79, Coprin chevelu 1082 ; témoin 3000
+[  438 s] météo : 3499 plages manquantes, 3499 dans le budget (poids 4147), 12 requêtes en parallèle
