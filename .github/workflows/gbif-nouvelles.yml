@@ -1,0 +1,31 @@
+name: Calibrage GBIF des nouvelles espèces
+on:
+  workflow_dispatch:
+  push:
+    branches: [calibrage-nouvelles-run]
+    paths: [research/lancer-calibrage-nouvelles.txt]
+permissions:
+  contents: write
+jobs:
+  calibrage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calibrage (n'écrase pas research/gbif-calibration.json)
+        env:
+          CALIB_LISTE: nouvelles
+        run: python3 -u tools/gbif_calib.py 2>&1 | tee research/gbif-calibration-nouvelles.txt
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in research/gbif-calibration-nouvelles.json research/gbif-calibration-nouvelles.txt; do
+            if [ -e "$f" ]; then git add -f "$f"; fi
+          done
+          git commit -m "calibrage GBIF des nouvelles espèces" || echo "rien"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done

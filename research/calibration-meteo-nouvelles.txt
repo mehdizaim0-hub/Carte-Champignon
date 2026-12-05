@@ -1,0 +1,142 @@
+Collecte GBIF…
+[    7 s] Laetiporus sulphureus : 1012 observations utilisables
+[   13 s] Auricularia auricula-judae : 936 observations utilisables
+[   17 s] Sparassis crispa : 212 observations utilisables
+[   19 s] Boletus aereus : 113 observations utilisables
+[   21 s] Leccinum scabrum : 126 observations utilisables
+[   22 s] Cuphophyllus pratensis : 109 observations utilisables
+[   31 s] Coprinus comatus : 1300 observations utilisables
+mois retenus pour le témoin : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+[   31 s] témoin : année 2018
+[   82 s] témoin : année 2019
+[  132 s] témoin : année 2020
+[  182 s] témoin : année 2021
+[  233 s] témoin : année 2022
+[  283 s] témoin : année 2023
+[  334 s] témoin : année 2024
+[  386 s] témoin : année 2025
+[  438 s] échantillon GBIF enregistré
+observations : Polypore soufré 879, Oreille de Judas 741, Sparassis crépu 182, Cèpe bronzé 89, Bolet rude 112, Hygrophore des prés 79, Coprin chevelu 1082 ; témoin 3000
+[  438 s] météo : 3499 plages manquantes, 3499 dans le budget (poids 4147), 12 requêtes en parallèle
+[  517 s] météo : 100 plages récupérées sur 3499
+[  536 s] météo : 200 plages récupérées sur 3499
+[  537 s] météo : 300 plages récupérées sur 3499
+[  538 s] météo : 400 plages récupérées sur 3499
+[  539 s] météo : 500 plages récupérées sur 3499
+[  611 s] météo : 600 plages récupérées sur 3499
+[  637 s] météo : 700 plages récupérées sur 3499
+[  638 s] météo : 800 plages récupérées sur 3499
+[  639 s] météo : 900 plages récupérées sur 3499
+[  701 s] météo : 1000 plages récupérées sur 3499
+[  702 s] météo : 1100 plages récupérées sur 3499
+[  703 s] météo : 1200 plages récupérées sur 3499
+[  704 s] météo : 1300 plages récupérées sur 3499
+[  709 s] météo : 1400 plages récupérées sur 3499
+[  787 s] météo : 1500 plages récupérées sur 3499
+[  789 s] météo : 1600 plages récupérées sur 3499
+[  853 s] météo : 1700 plages récupérées sur 3499
+[  877 s] météo : 1800 plages récupérées sur 3499
+[  878 s] météo : 1900 plages récupérées sur 3499
+[  879 s] météo : 2000 plages récupérées sur 3499
+[  881 s] météo : 2100 plages récupérées sur 3499
+[  941 s] météo : 2200 plages récupérées sur 3499
+[  942 s] météo : 2300 plages récupérées sur 3499
+[  944 s] météo : 2400 plages récupérées sur 3499
+[  945 s] météo : 2500 plages récupérées sur 3499
+[  947 s] météo : 2600 plages récupérées sur 3499
+[ 1015 s] météo : 2700 plages récupérées sur 3499
+[ 1017 s] météo : 2800 plages récupérées sur 3499
+[ 1018 s] météo : 2900 plages récupérées sur 3499
+[ 1020 s] météo : 3000 plages récupérées sur 3499
+[ 1021 s] météo : 3100 plages récupérées sur 3499
+[ 1084 s] météo : 3200 plages récupérées sur 3499
+[ 1086 s] météo : 3300 plages récupérées sur 3499
+[ 1087 s] météo : 3400 plages récupérées sur 3499
+plages météo : 3866 au total, 3499 manquantes avant ce passage, 3499 récupérées (poids 4147, budget 4500)
+[ 1089 s] analyse
+
+Polypore soufré : 879/879 observations avec météo complète ; témoin 3000/3000
+
+=== Polypore soufré : 879 observations, 3000 témoins ===
+  appli actuelle (lag-4)         délai  0 j, fenêtre 14 j : AUC 0.456  IC95 [0.429, 0.484]
+  définition documentée (lag)    délai  3 j, fenêtre 14 j : AUC 0.459  IC95 [0.433, 0.488]
+  meilleur mesuré                délai  6 j, fenêtre  7 j : AUC 0.489  IC95 [0.462, 0.517]
+  DÉLAI MESURÉ (fenêtres 3 j) : pic à 9 j avant l'observation, IC95 du pic [bas, médian, haut] = [4, 9, 11], AUC au pic 0.498
+  centre de la pluie prise en compte : mesuré 10.0 j | appli actuelle 5.5 j | définition documentée 9.5 j
+  choisi sur 2018-2023 -> test 2024-25 : délai 5 fenêtre 7 : AUC train 0.473, test 0.504 (n=425)
+  T° moy 7 j (p5/25/50/75/95)  obs [9.6, 13.5, 16.7, 18.9, 22.7]  témoin [7.4, 12.5, 15.7, 18.5, 22.5]
+  gel 3 j  <0 °C : obs 1.9 % / témoin 3.4 %   < -3 °C : obs 0.1 % / témoin 1.6 %
+
+Oreille de Judas : 741/741 observations avec météo complète ; témoin 3000/3000
+
+=== Oreille de Judas : 741 observations, 3000 témoins ===
+  appli actuelle (lag-4)         délai  0 j, fenêtre 14 j : AUC 0.556  IC95 [0.532, 0.585]
+  définition documentée (lag)    délai  3 j, fenêtre 14 j : AUC 0.512  IC95 [0.493, 0.534]
+  meilleur mesuré                délai  0 j, fenêtre  7 j : AUC 0.594  IC95 [0.573, 0.619]
+  DÉLAI MESURÉ (fenêtres 3 j) : pic à 0 j avant l'observation, IC95 du pic [bas, médian, haut] = [0, 0, 0], AUC au pic 0.619
+  centre de la pluie prise en compte : mesuré 1.0 j | appli actuelle 5.5 j | définition documentée 9.5 j
+  choisi sur 2018-2023 -> test 2024-25 : délai 0 fenêtre 7 : AUC train 0.591, test 0.595 (n=369)
+  T° moy 7 j (p5/25/50/75/95)  obs [2.6, 6.7, 9.4, 12.6, 18.2]  témoin [1.6, 6.0, 9.3, 12.4, 17.6]
+  gel 3 j  <0 °C : obs 15.7 % / témoin 22.5 %   < -3 °C : obs 4.3 % / témoin 8.1 %
+
+Sparassis crépu : 182/182 observations avec météo complète ; témoin 3000/3000
+
+=== Sparassis crépu : 182 observations, 3000 témoins ===
+  appli actuelle (lag-4)         délai  4 j, fenêtre 14 j : AUC 0.558  IC95 [0.511, 0.605]
+  définition documentée (lag)    délai  8 j, fenêtre 14 j : AUC 0.554  IC95 [0.515, 0.594]
+  meilleur mesuré                délai  0 j, fenêtre 21 j : AUC 0.568  IC95 [0.53, 0.607]
+  DÉLAI MESURÉ (fenêtres 3 j) : pic à 1 j avant l'observation, IC95 du pic [bas, médian, haut] = [0, 7, 16], AUC au pic 0.539
+  centre de la pluie prise en compte : mesuré 2.0 j | appli actuelle 10.5 j | définition documentée 14.5 j
+  choisi sur 2018-2023 -> test 2024-25 : délai 5 fenêtre 14 : AUC train 0.567, test 0.553 (n=47)
+  T° moy 7 j (p5/25/50/75/95)  obs [4.5, 9.1, 12.6, 15.5, 18.6]  témoin [4.2, 10.2, 12.6, 15.5, 20.2]
+  gel 3 j  <0 °C : obs 6.0 % / témoin 7.8 %   < -3 °C : obs 1.6 % / témoin 2.8 %
+
+Cèpe bronzé : 89/89 observations avec météo complète ; témoin 3000/3000
+
+=== Cèpe bronzé : 89 observations, 3000 témoins ===
+  appli actuelle (lag-4)         délai  4 j, fenêtre 14 j : AUC 0.588  IC95 [0.529, 0.654]
+  définition documentée (lag)    délai  8 j, fenêtre 14 j : AUC 0.648  IC95 [0.585, 0.701]
+  meilleur mesuré                délai 10 j, fenêtre 14 j : AUC 0.664  IC95 [0.61, 0.723]
+  DÉLAI MESURÉ (fenêtres 3 j) : pic à 14 j avant l'observation, IC95 du pic [bas, médian, haut] = [9, 14, 18], AUC au pic 0.618
+  centre de la pluie prise en compte : mesuré 15.0 j | appli actuelle 10.5 j | définition documentée 14.5 j
+  choisi sur 2018-2023 -> test 2024-25 : délai 15 fenêtre 7 : AUC train 0.690, test None (n=29)
+  T° moy 7 j (p5/25/50/75/95)  obs [9.9, 15.1, 17.0, 18.7, 20.7]  témoin [8.0, 11.8, 14.0, 17.5, 21.7]
+  gel 3 j  <0 °C : obs 0.0 % / témoin 2.6 %   < -3 °C : obs 0.0 % / témoin 1.0 %
+
+Bolet rude : 112/112 observations avec météo complète ; témoin 3000/3000
+
+=== Bolet rude : 112 observations, 3000 témoins ===
+  appli actuelle (lag-4)         délai  5 j, fenêtre 14 j : AUC 0.503  IC95 [0.442, 0.569]
+  définition documentée (lag)    délai  9 j, fenêtre 14 j : AUC 0.523  IC95 [0.467, 0.594]
+  meilleur mesuré                délai 12 j, fenêtre  7 j : AUC 0.558  IC95 [0.505, 0.615]
+  DÉLAI MESURÉ (fenêtres 3 j) : pic à 16 j avant l'observation, IC95 du pic [bas, médian, haut] = [11, 16, 23], AUC au pic 0.547
+  centre de la pluie prise en compte : mesuré 17.0 j | appli actuelle 11.5 j | définition documentée 15.5 j
+  choisi sur 2018-2023 -> test 2024-25 : délai 12 fenêtre 7 : AUC train 0.569, test 0.532 (n=41)
+  T° moy 7 j (p5/25/50/75/95)  obs [7.9, 11.2, 13.4, 15.9, 19.5]  témoin [6.6, 11.2, 13.2, 16.2, 20.6]
+  gel 3 j  <0 °C : obs 2.7 % / témoin 4.2 %   < -3 °C : obs 0.0 % / témoin 1.5 %
+
+Hygrophore des prés : 79/79 observations avec météo complète ; témoin 3000/3000
+
+=== Hygrophore des prés : 79 observations, 3000 témoins ===
+  appli actuelle (lag-4)         délai  1 j, fenêtre 14 j : AUC 0.621  IC95 [0.54, 0.688]
+  définition documentée (lag)    délai  5 j, fenêtre 14 j : AUC 0.589  IC95 [0.486, 0.668]
+  meilleur mesuré                délai  1 j, fenêtre 21 j : AUC 0.629  IC95 [0.566, 0.704]
+  DÉLAI MESURÉ (fenêtres 3 j) : pic à 13 j avant l'observation, IC95 du pic [bas, médian, haut] = [0, 11, 23], AUC au pic 0.592
+  centre de la pluie prise en compte : mesuré 14.0 j | appli actuelle 7.5 j | définition documentée 11.5 j
+  choisi sur 2018-2023 -> test 2024-25 : délai 25 fenêtre 21 : AUC train 0.655, test 0.546 (n=43)
+  T° moy 7 j (p5/25/50/75/95)  obs [2.9, 5.7, 9.2, 12.5, 13.8]  témoin [1.6, 5.8, 9.3, 11.9, 15.8]
+  gel 3 j  <0 °C : obs 19.0 % / témoin 22.3 %   < -3 °C : obs 3.8 % / témoin 7.9 %
+
+Coprin chevelu : 1082/1082 observations avec météo complète ; témoin 3000/3000
+
+=== Coprin chevelu : 1082 observations, 3000 témoins ===
+  appli actuelle (lag-4)         délai  1 j, fenêtre 14 j : AUC 0.493  IC95 [0.468, 0.523]
+  définition documentée (lag)    délai  5 j, fenêtre 14 j : AUC 0.526  IC95 [0.499, 0.551]
+  meilleur mesuré                délai 10 j, fenêtre 14 j : AUC 0.565  IC95 [0.541, 0.59]
+  DÉLAI MESURÉ (fenêtres 3 j) : pic à 14 j avant l'observation, IC95 du pic [bas, médian, haut] = [14, 15, 21], AUC au pic 0.550
+  centre de la pluie prise en compte : mesuré 15.0 j | appli actuelle 7.5 j | définition documentée 11.5 j
+  choisi sur 2018-2023 -> test 2024-25 : délai 15 fenêtre 7 : AUC train 0.562, test 0.53 (n=411)
+  T° moy 7 j (p5/25/50/75/95)  obs [6.2, 10.3, 12.4, 14.3, 17.8]  témoin [5.4, 10.4, 12.3, 14.3, 18.4]
+  gel 3 j  <0 °C : obs 3.9 % / témoin 6.0 %   < -3 °C : obs 1.1 % / témoin 1.9 %
+
+OK : /home/runner/work/Carte-Champignon/Carte-Champignon/research/calibration-meteo-nouvelles.json

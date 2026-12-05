@@ -1,0 +1,8 @@
+base : 44234 blocs ; 14038 boisés
+Polypore soufré                n=  918 | alt p50 160 | pH p50 6.2 | forêt {'none': 0.311, 'conifer': 0.062, 'broadleaf': 0.57, 'mixed': 0.057} | prairie 0.112
+Oreille de Judas               n=  834 | alt p50 120 | pH p50 6.5 | forêt {'broadleaf': 0.546, 'none': 0.358, 'conifer': 0.041, 'mixed': 0.056} | prairie 0.103
+Sparassis crépu                n=  191 | alt p50 240 | pH p50 5.9 | forêt {'conifer': 0.32, 'mixed': 0.203, 'broadleaf': 0.401, 'none': 0.076} | prairie 0.064
+Cèpe bronzé                    n=  127 | alt p50 180 | pH p50 6.1 | forêt {'conifer': 0.033, 'broadleaf': 0.692, 'mixed': 0.083, 'none': 0.192} | prairie 0.117
+Bolet rude                     n=  126 | alt p50 200 | pH p50 5.8 | forêt {'conifer': 0.136, 'broadleaf': 0.492, 'none': 0.144, 'mixed': 0.229} | prairie 0.051
+Hygrophore des prés            n=   80 | alt p50 100 | pH p50 6.0 | forêt {'broadleaf': 0.422, 'none': 0.266, 'conifer': 0.094, 'mixed': 0.219} | prairie 0.172
+OK : research/gbif-calibration-nouvelles.json

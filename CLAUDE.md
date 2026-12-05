@@ -18,7 +18,8 @@ Pas de serveur : la page lit des fichiers JSON du dépôt et interroge quelques 
 | `gbif.json` | observations de cueilleurs : jours d'observation distincts par bloc de 2,8 km et par espèce (GBIF, 2010-2026), pour le calque « Observations GBIF » | `build_gbif.py` | **chaque mois** (`gbif-obs.yml`, 1er du mois) |
 | `terrain.json` | pH et forêt par maille (ancien, sert de repli) | `build_terrain.py` | rare |
 | `research/` | sources scientifiques et justification des paramètres | à la main | — |
-| `tools/gbif_calib.py` | calibrage saisons, altitude, pH, habitat sur observations GBIF (workflow « Calibrage GBIF ») | à la main | à la demande |
+| `tools/gbif_calib.py` | calibrage saisons, altitude, pH, habitat sur observations GBIF (workflow « Calibrage GBIF » ; avec `CALIB_LISTE=nouvelles`, les espèces candidates vont dans `research/gbif-calibration-nouvelles.json` sans écraser l'existant, workflow `gbif-nouvelles.yml` sur la branche jetable `calibrage-nouvelles-run`) | à la main | à la demande |
+| `tools/gbif_comptage.py` | comptage des observations GBIF (France, ≤ 1 km) d'espèces candidates, pour savoir si elles ont assez de données (workflow `gbif-comptage.yml`) | à la main | à la demande |
 | `tests/` | `validate_data.py` (intégrité des données), `page.test.js` (page entière), `screens.py` (captures) | — | à chaque push (`ci.yml`) |
 
 Les scripts `build_*.py` n'ont **aucune dépendance** sauf `build_sol.py` et `build_relief.py` (numpy, rasterio, pillow : installés par leur workflow).

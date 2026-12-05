@@ -2,7 +2,7 @@
 """Calibrage sur observations réelles (GBIF, France) croisées avec nos cartes : saison, altitude, pH, texture, habitat.
 
 Pour chaque espèce : jusqu'à MAXN observations humaines récentes, localisées à moins de 1 km, projetées sur les blocs de
-sol.json, relief.json, forets.json et urbain.json. Sortie : research/gbif-calibration.json (et résumé lisible).
+sol.json, relief.json, forets.json et urbain.json. Sortie : research/gbif-calibration.json (et résumé lisible) ; avec CALIB_LISTE=nouvelles, les espèces candidates vont dans research/gbif-calibration-nouvelles.json.
 Biais connus : les observateurs se concentrent près des villes et des routes ; la répartition mensuelle reflète aussi l'effort d'observation.
 """
 import base64, json, os, sys, time, urllib.parse, urllib.request, random
@@ -17,6 +17,15 @@ SPECIES = [  # (nom affiché, nom scientifique)
     ("Pleurote en huître", "Pleurotus ostreatus"), ("Bolet jaune", "Suillus luteus"),
     ("Russule charbonnière", "Russula cyanoxantha"), ("Cèpe d'été", "Boletus reticulatus"), ("Coprin chevelu", "Coprinus comatus"),
 ]
+NOUVELLES = [  # espèces candidates (comptage GBIF du 2026-12-03) ; le coprin chevelu est déjà dans SPECIES
+    ("Polypore soufré", "Laetiporus sulphureus"), ("Oreille de Judas", "Auricularia auricula-judae"), ("Sparassis crépu", "Sparassis crispa"),
+    ("Cèpe bronzé", "Boletus aereus"), ("Bolet rude", "Leccinum scabrum"), ("Hygrophore des prés", "Cuphophyllus pratensis"),
+]
+OUT = "research/gbif-calibration.json"
+if os.environ.get("CALIB_LISTE") == "nouvelles":      # n'écrase pas le calibrage existant
+    SPECIES, OUT = NOUVELLES, "research/gbif-calibration-nouvelles.json"
+if os.environ.get("CALIB_SECHE"):                        # contrôle de la liste et du fichier de sortie, sans réseau ni données
+    print("liste :", [n for n, _ in SPECIES], "sortie :", OUT); sys.exit(0)
 def J(p): return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 def b64(s, n): return base64.b64decode(s)
 def key(v): return ("%.1f" % v) if float(v).is_integer() else repr(v)
@@ -93,5 +102,5 @@ for nom, sci in SPECIES:
     res["especes"][nom] = st
     print("%-30s n=%5d | alt p50 %s | pH p50 %s | forêt %s | prairie %s" % (nom, st["n"], st["alt"]["p50"], st["ph"]["p50"], st["forest_share"], st["open_share"]["prairie"]), flush=True)
 os.makedirs("research", exist_ok=True)
-json.dump(res, open("research/gbif-calibration.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("OK : research/gbif-calibration.json")
+json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("OK :", OUT)

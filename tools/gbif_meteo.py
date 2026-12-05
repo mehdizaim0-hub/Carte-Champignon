@@ -9,7 +9,7 @@ Météo : archive Open-Meteo (réanalyse ERA5), par maille de data.json. Le quot
 
 Biais connus : une date d'observation n'est pas une date de sortie ; les observateurs se concentrent près des villes et des
 routes ; la réanalyse n'est pas exactement la météo des prévisions utilisée par l'appli ; pas de vraies absences.
-Sorties : research/calibration-meteo.json (et résumé lisible sur la sortie standard).
+Sorties : research/calibration-meteo.json (et résumé lisible sur la sortie standard) ; avec METEO_LISTE=nouvelles, les espèces candidates (échantillon et résultats séparés, cache partagé).
 """
 import gzip, json, os, random, sys, time, urllib.parse, urllib.request, urllib.error
 from collections import Counter, defaultdict
@@ -33,6 +33,17 @@ SPECIES = [("Cèpe de Bordeaux", "Boletus edulis", 8), ("Girolle", "Cantharellus
 CACHE = os.path.join(ROOT, "research", "meteo-cache.json.gz")
 OBSF = os.path.join(ROOT, "research", "meteo-obs.json.gz")
 OUT = os.path.join(ROOT, "research", "calibration-meteo.json")
+# Espèces candidates du catalogue (calibrage du 2026-12) : le 3e élément est un délai HÉRITÉ de l'espèce voisine du catalogue (estimé), pas une mesure.
+# cèpe bronzé et sparassis <- cèpe de Bordeaux (8) ; bolet rude <- bolet bai (9) ; polypore soufré et oreille de Judas <- pleurote (3) ; hygrophore et coprin <- rosé des prés (5).
+NOUVELLES = [("Polypore soufré", "Laetiporus sulphureus", 3), ("Oreille de Judas", "Auricularia auricula-judae", 3), ("Sparassis crépu", "Sparassis crispa", 8),
+             ("Cèpe bronzé", "Boletus aereus", 8), ("Bolet rude", "Leccinum scabrum", 9), ("Hygrophore des prés", "Cuphophyllus pratensis", 5),
+             ("Coprin chevelu", "Coprinus comatus", 5)]
+if os.environ.get("METEO_LISTE") == "nouvelles":      # n'écrase ni l'échantillon ni les résultats des 3 espèces déjà calibrées ; le cache météo est partagé
+    SPECIES = NOUVELLES
+    OBSF = os.path.join(ROOT, "research", "meteo-obs-nouvelles.json.gz")
+    OUT = os.path.join(ROOT, "research", "calibration-meteo-nouvelles.json")
+if os.environ.get("METEO_SECHE"):                      # contrôle de la configuration, sans réseau ni calcul
+    print("espèces :", [(n, l) for n, _, l in SPECIES], "| observations :", os.path.basename(OBSF), "| résultats :", os.path.basename(OUT), "| cache :", os.path.basename(CACHE)); sys.exit(0)
 GB = "https://api.gbif.org/v1"
 OM = "https://archive-api.open-meteo.com/v1/archive"
 HDR = {"User-Agent": "carte-champignon-calibrage/1.0 (GitHub Actions)"}
