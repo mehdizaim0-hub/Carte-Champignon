@@ -18,3 +18,17 @@ mois retenus pour le témoin : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 [  438 s] échantillon GBIF enregistré
 observations : Polypore soufré 879, Oreille de Judas 741, Sparassis crépu 182, Cèpe bronzé 89, Bolet rude 112, Hygrophore des prés 79, Coprin chevelu 1082 ; témoin 3000
 [  438 s] météo : 3499 plages manquantes, 3499 dans le budget (poids 4147), 12 requêtes en parallèle
+[  517 s] météo : 100 plages récupérées sur 3499
+[  536 s] météo : 200 plages récupérées sur 3499
+[  537 s] météo : 300 plages récupérées sur 3499
+[  538 s] météo : 400 plages récupérées sur 3499
+[  539 s] météo : 500 plages récupérées sur 3499
+[  611 s] météo : 600 plages récupérées sur 3499
+[  637 s] météo : 700 plages récupérées sur 3499
+[  638 s] météo : 800 plages récupérées sur 3499
+[  639 s] météo : 900 plages récupérées sur 3499
+[  701 s] météo : 1000 plages récupérées sur 3499
+[  702 s] météo : 1100 plages récupérées sur 3499
+[  703 s] météo : 1200 plages récupérées sur 3499
+[  704 s] météo : 1300 plages récupérées sur 3499
+[  709 s] météo : 1400 plages récupérées sur 3499
