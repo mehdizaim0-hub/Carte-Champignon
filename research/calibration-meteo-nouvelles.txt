@@ -32,3 +32,15 @@ observations : Polypore soufré 879, Oreille de Judas 741, Sparassis crépu 182,
 [  703 s] météo : 1200 plages récupérées sur 3499
 [  704 s] météo : 1300 plages récupérées sur 3499
 [  709 s] météo : 1400 plages récupérées sur 3499
+[  787 s] météo : 1500 plages récupérées sur 3499
+[  789 s] météo : 1600 plages récupérées sur 3499
+[  853 s] météo : 1700 plages récupérées sur 3499
+[  877 s] météo : 1800 plages récupérées sur 3499
+[  878 s] météo : 1900 plages récupérées sur 3499
+[  879 s] météo : 2000 plages récupérées sur 3499
+[  881 s] météo : 2100 plages récupérées sur 3499
+[  941 s] météo : 2200 plages récupérées sur 3499
+[  942 s] météo : 2300 plages récupérées sur 3499
+[  944 s] météo : 2400 plages récupérées sur 3499
+[  945 s] météo : 2500 plages récupérées sur 3499
+[  947 s] météo : 2600 plages récupérées sur 3499
