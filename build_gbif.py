@@ -27,6 +27,8 @@ SPECIES = [
     ("Pleurote en huître", "Pleurotus ostreatus"), ("Rosé des prés", "Agaricus campestris"),
     ("Mousseron de la Saint-Georges", "Calocybe gambosa"), ("Marasme des oréades", "Marasmius oreades"), ("Langue de bœuf", "Fistulina hepatica"),
     ("Vesse de loup perlée", "Lycoperdon perlatum"), ("Vesse de loup géante", "Calvatia gigantea"),
+    ("Polypore soufré", "Laetiporus sulphureus"), ("Oreille de Judas", "Auricularia auricula-judae"), ("Sparassis crépu", "Sparassis crispa"),
+    ("Cèpe bronzé", "Boletus aereus"), ("Bolet rude", "Leccinum scabrum"), ("Hygrophore des prés", "Cuphophyllus pratensis"), ("Coprin chevelu", "Coprinus comatus"),
 ]
 
 
