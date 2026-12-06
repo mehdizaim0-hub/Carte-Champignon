@@ -29,7 +29,7 @@ Repères du catalogue : cèpe de Bordeaux 460, bolet jaune 83, pleurote 159, lan
 
 ## Phases
 - **A. Calibrage GBIF des 7 espèces (terminée le 2026-12-03, voir « Résultats de la phase A »)** : variante de `tools/gbif_calib.py` limitée aux nouvelles espèces, sortie dans un fichier séparé (`research/gbif-calibration-nouvelles.json`), lancée par workflow. Le comptage mensuel brut montre un pic d'avril sans sens biologique (lot de données mal daté probable) ; le calibrage doit utiliser le sous-ensemble précis (≤ 1 km) et le vérifier.
-- **B. Fiches** : paramètres (pH, sol, forêt, altitude, température, décalage de pluie, saison `gb`), texte d'identification, hôtes, sosies sourcés, niveau de preuve par paramètre ; sources à croiser comme dans `research/sources-recoupees-oct2026.md`.
+- **B. Fiches (écrite le 2026-12-06 sur la branche `nouvelles-fiches`, voir « État et écarts »)** : paramètres (pH, sol, forêt, altitude, température, décalage de pluie, saison `gb`), texte d'identification, hôtes, sosies sourcés, niveau de preuve par paramètre ; sources à croiser comme dans `research/sources-recoupees-oct2026.md`.
 - **C. Intégration** : `species.js`, `build_gbif.py` et `gbif_calib.py` (listes), tests (19 → 26 espèces), arbres hôtes, photo, documentation.
 - **D. Données** : relancer `gbif-obs.yml` pour inclure les nouvelles espèces dans `gbif.json`.
 - **E. Validation** : tests, CI sur branche jetable, accord de l'utilisateur avant la fusion dans `main`.
@@ -74,4 +74,14 @@ Conséquences pour la phase B :
 - **Hériter le délai du voisin est une mauvaise règle** pour le coprin, le bolet rude, le cèpe bronzé (délais mesurés 10 à 15 j contre 1 à 5 j hérités) et le polypore (aucun effet de la pluie). La règle de la phase B devient : délai et fenêtre **mesurés** quand un signal existe, sinon facteur pluie neutre, avec le niveau de preuve en conséquence.
 - Provisoire, à recaler sur les seuils des documents de `research/` : étayé = oreille de Judas (pluie courte) ; partiel = cèpe bronzé (délai ≈ 10-15 j, non validé), coprin chevelu ; estimé = sparassis, bolet rude, hygrophore des prés ; polypore soufré : pas d'effet de la pluie démontré.
 - Aucun signal n'atteint la force d'un résultat net : cohérent avec le banc d'essai (la météo seule discrimine peu, AUC 0,55 à 0,6).
+
+## État et écarts au 2026-12-06 (phases B, C et D)
+- **Fiches écrites** pour les 7 espèces (`species.js`, 26 espèces), avec sosies sourcés, arbres hôtes, sources et règles dans `research/sources-nouvelles-especes-dec2026.md`. Les paramètres sont **générés** par `tools/fiches_nouvelles.py` à partir des calibrages GBIF et des fiches voisines (règles R1 à R9, reproductibles, sans réseau).
+- **Écart sur le niveau de preuve** : `ev` mesure le soutien de la littérature (2 études directes, 1 partiel, 0 estimé), pas la qualité d'un calibrage GBIF. Mon classement initial « étayé / partiel / estimé d'après l'AUC » était donc inadapté : **tous les paramètres des 7 espèces sont à `ev = 0`**.
+- **Écart sur le délai de pluie** : hériter le délai du voisin est une mauvaise règle (cf. résultats de la phase A2). Retenu : délai **mesuré** quand le pic est précis (oreille de Judas, cèpe bronzé, bolet rude, coprin chevelu), sinon délai du voisin signalé comme estimé ; **pas de facteur pluie pour le polypore soufré** (aucun signal).
+- **Correction d'une observation de la phase A** : le sparassis a bien un habitat « conifères et mixte » une fois comparé à la base de référence (facteur 3,6 et 4,1) ; les 40 % d'observations en « feuillus » n'étaient que la proportion de fond. Mon soupçon de confusions entre sparassis était exagéré.
+- **Corrections de deux fiches existantes** (autorisées) : bolet jaune (« Pas de sosie toxique grave » contredit par VAPKO) et pleurote (« Pas de sosie dangereux courant » reformulé d'après VAPKO).
+- **Phase D rendue nécessaire par les tests** : le calque « Observations GBIF » et le lien de partage échouaient quand l'espèce courante (une des nouvelles) n'avait pas de données dans `gbif.json`. Les 7 espèces sont ajoutées à `build_gbif.py` et `gbif.json` est reconstruit par le workflow `gbif-obs.yml` lancé sur la branche.
+- **Limites** : pas d'icône d'arbre pour le sureau ni le bouleau ; sources du polypore soufré nord-américaines ; cèpe bronzé, bolet rude et hygrophore sous 130 observations.
+- **Phase E** (validation, CI, accord de l'utilisateur avant la fusion dans `main`) : à faire.
 
