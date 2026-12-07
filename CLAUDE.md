@@ -20,6 +20,8 @@ Pas de serveur : la page lit des fichiers JSON du dépôt et interroge quelques 
 | `research/` | sources scientifiques et justification des paramètres | à la main | — |
 | `tools/gbif_calib.py` | calibrage saisons, altitude, pH, habitat sur observations GBIF (workflow « Calibrage GBIF » ; avec `CALIB_LISTE=nouvelles`, les espèces candidates vont dans `research/gbif-calibration-nouvelles.json` sans écraser l'existant, workflow `gbif-nouvelles.yml` sur la branche jetable `calibrage-nouvelles-run`) | à la main | à la demande |
 | `tools/gbif_comptage.py` | comptage des observations GBIF (France, ≤ 1 km) d'espèces candidates, pour savoir si elles ont assez de données (workflow `gbif-comptage.yml`) | à la main | à la demande |
+| `tools/gbif_meteo.py` | calibrage météo sur observations GBIF (délai et fenêtre de pluie, température, validé sur 2024-2025) ; par défaut cèpe, girolle, morille ; `METEO_LISTE=nouvelles` pour les 7 nouvelles espèces (échantillon et résultats séparés, cache `meteo-cache.json.gz` partagé). Workflow `meteo.yml` (attention : le lancer par défaut réécrit `research/calibration-meteo.json`) ; quota Open-Meteo : 5 000/heure | à la main | à la demande |
+| `tools/soiltemp_morille.py` | test de la température du sol pour la morille (résultat : AUC 0,493, non soutenue, `research/soiltemp-morille.txt`) ; workflow `soiltemp.yml` | à la main | terminé |
 | `tests/` | `validate_data.py` (intégrité des données), `page.test.js` (page entière), `screens.py` (captures) | — | à chaque push (`ci.yml`) |
 
 Les scripts `build_*.py` n'ont **aucune dépendance** sauf `build_sol.py` et `build_relief.py` (numpy, rasterio, pillow : installés par leur workflow).
