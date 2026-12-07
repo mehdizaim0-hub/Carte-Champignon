@@ -1,0 +1,29 @@
+name: Effort d'observation GBIF par mois
+on:
+  workflow_dispatch:
+  push:
+    branches: [effort-run]
+    paths: [research/lancer-effort.txt]
+permissions:
+  contents: write
+jobs:
+  effort:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Effort mensuel (tous champignons et espèces du catalogue)
+        run: python3 -u tools/gbif_comptage.py --effort 2>&1 | tee research/gbif-effort-mensuel.txt
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in research/gbif-effort-mensuel.json research/gbif-effort-mensuel.txt; do
+            if [ -e "$f" ]; then git add -f "$f"; fi
+          done
+          git commit -m "effort d'observation GBIF par mois" || echo "rien"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
