@@ -58,7 +58,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('données quotidiennes chargées (2400+ mailles)', st.live && st.live.length > 2400, String(st.live && st.live.length));
   check('forêt fine chargée', !!w.__fine());
   check('bandeau de fraîcheur affiché', /Météo réelle|anciennes/.test(txt('status')), txt('status'));
-  check('19 espèces proposées, en 3 groupes d\'habitat', doc.querySelectorAll('#chips button').length === 19 && doc.querySelectorAll('#chips .glab').length === 3);
+  check('26 espèces proposées, en 3 groupes d\'habitat', doc.querySelectorAll('#chips button').length === 26 && doc.querySelectorAll('#chips .glab').length === 3);
   check('5 vues proposées (dont « Toutes les espèces »)', doc.querySelectorAll('#views button').length === 5);
   check('jours proposés : la veille et 8 jours (J à J+7)', doc.querySelectorAll('#days button').length === 9 && [...doc.querySelectorAll('#days button')].map(x => x.dataset.d).join() === '-1,0,1,2,3,4,5,6,7');
   check('section « Où chercher » supprimée', !$('rad') && !$('gps') && !$('near') && !/Où chercher \?/.test(txt('side')));
@@ -75,7 +75,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   const SPs = w.__sp, mono = a => a.every((v, i) => i === 0 || v >= a[i - 1]);
   const need = ['n', 'grp', 'lat', 'wiki', 'det', 'du', 'hote', 'sol', 'saison', 'alt', 'id', 'txt', 'so', 'fo', 'al', 't', 'ro', 'lag', 'hu', 'gb', 'ph', 'pf', 'wc', 'ws'];
   const bad = SPs.filter(sp => need.some(k => sp[k] === undefined) || sp.gb.length !== 12 || Math.max(...sp.gb) !== 1 || sp.gb.some(v => v < 0 || v > 1) || !mono(sp.t) || !mono(sp.al) || !mono(sp.ph) || sp.id.length < 60 || !['foret', 'prairie', 'bois'].includes(sp.grp)).map(sp => sp.n);
-  check('19 espèces complètes et cohérentes (saison, température, altitude, pH, fiche)', SPs.length === 19 && bad.length === 0, bad.join(', '));
+  check('26 espèces complètes et cohérentes (saison, température, altitude, pH, fiche)', SPs.length === 26 && bad.length === 0, bad.join(', '));
   const dup = SPs.map(x => x.n).filter((n, i, a) => a.indexOf(n) !== i);
   check('noms d\'espèces uniques', dup.length === 0, dup.join(', '));
   const z = st.live && w.__fine() ? null : null;
@@ -173,7 +173,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('légendes chiffrées avec la valeur du point', /ici -?\d+ °C \(\d+ %\)/.test(doc.querySelector('#spcurves').textContent) && /ici \d+ m \(\d+ %\)/.test(doc.querySelector('#spcurves').textContent), doc.querySelector('#spcurves').textContent.slice(0, 220));
   const curveSpecies = w.__sp.map(s => s.n);
   const allOk = w.__sp.every(s => s.t.length === 4 && s.al.length === 4 && s.gb.length === 12 && s.t[0] < s.t[3] && s.al[0] < s.al[3]);
-  check('19 espèces : paramètres de courbes complets (t, al, gb)', allOk && curveSpecies.length === 19);
+  check('26 espèces : paramètres de courbes complets (t, al, gb)', allOk && curveSpecies.length === 26);
 
   console.log('Ce qui sort ici');
   await sleep(500);
@@ -283,7 +283,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   w.applyShareCalque('foret'); await sleep(200); w.setCalque(''); await sleep(200);
   w.loadPrefs('#e=1&v=hab&d=2'); const afterLoad = { sp: w.__st.sp, v: w.__st.view, d: w.__st.day };
   check('lien ouvert : espèce, vue et jour sont lus', afterLoad.sp === 1 && afterLoad.v === 'hab' && afterLoad.d === 2, jk(afterLoad));
-  w.loadPrefs('#e=999&v=evil&d=42'); check('lien ouvert : valeurs invalides jamais appliquées (repli sur les préférences enregistrées, jour inchangé)', Number.isInteger(w.__st.sp) && w.__st.sp >= 0 && w.__st.sp < 20 && w.__st.sp !== 999 && w.__st.view !== 'evil' && w.__st.day === 2, JSON.stringify({ sp: w.__st.sp, v: w.__st.view, d: w.__st.day }));
+  w.loadPrefs('#e=999&v=evil&d=42'); check('lien ouvert : valeurs invalides jamais appliquées (repli sur les préférences enregistrées, jour inchangé)', Number.isInteger(w.__st.sp) && w.__st.sp >= 0 && w.__st.sp < w.__sp.length && w.__st.sp !== 999 && w.__st.view !== 'evil' && w.__st.day === 2, JSON.stringify({ sp: w.__st.sp, v: w.__st.view, d: w.__st.day }));
   w.__st.sp = sh0.sp; w.__st.day = sh0.day; w.__st.view = sh0.view; w.render(); await sleep(300);
 
   console.log('Calque GBIF : classes distinctes sans la couleur seule');
@@ -470,7 +470,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('avec un point : « Enregistrer ce spot » et « J\'ai trouvé ici » toujours visibles', !$('actions').hidden && /Enregistrer ce spot/.test($('actSave').textContent) && /trouvé ici/.test($('actFind').textContent));
   check('fiche du point : plus de bouton d\'enregistrement, seulement « Y aller »', doc.querySelectorAll('#detail .cta button').length === 0 && !!doc.querySelector('#detail .cta a'));
   $('actFind').click();
-  check('« J\'ai trouvé ici » : fenêtre ouverte, 19 espèces, date du jour, espèce courante présélectionnée', !$('findq').hidden && $('fqSp').options.length === 19 && $('fqDate').value === iso0 && $('fqSp').value === w.__sp[w.__st.sp].n, $('fqSp').options.length + ' / ' + $('fqDate').value);
+  check('« J\'ai trouvé ici » : fenêtre ouverte, 26 espèces, date du jour, espèce courante présélectionnée', !$('findq').hidden && $('fqSp').options.length === 26 && $('fqDate').value === iso0 && $('fqSp').value === w.__sp[w.__st.sp].n, $('fqSp').options.length + ' / ' + $('fqDate').value);
   $('fqSp').value = 'Girolle'; $('fqQty').value = '500 g'; $('fqOk').click(); await sleep(250);
   const sv1 = JSON.parse(w.localStorage.getItem('cm:spots:v1') || '[]');
   check('un seul geste : le spot est créé au point avec la trouvaille (espèce, quantité, date, score du modèle)', sv1.length === 1 && sv1[0].finds.length === 1 && sv1[0].finds[0].sp === 'Girolle' && sv1[0].finds[0].q === '500 g' && sv1[0].finds[0].d === iso0 && !!sv1[0].finds[0].m && $('findq').hidden, JSON.stringify(sv1[0]));

@@ -1,22 +1,28 @@
 grille : 474 x 384 blocs, K=6
-  Cèpe de Bordeaux                 1814 enregistrements GBIF ->   719 jours-blocs distincts,   571 blocs
+  Cèpe de Bordeaux                 1830 enregistrements GBIF ->   732 jours-blocs distincts,   581 blocs
   Girolle                          1125 enregistrements GBIF ->   383 jours-blocs distincts,   305 blocs
   Morille                           462 enregistrements GBIF ->   199 jours-blocs distincts,   182 blocs
-  Trompette de la mort              807 enregistrements GBIF ->   262 jours-blocs distincts,   214 blocs
-  Pied-de-mouton                   1370 enregistrements GBIF ->   381 jours-blocs distincts,   278 blocs
-  Lactaire délicieux                477 enregistrements GBIF ->   183 jours-blocs distincts,   168 blocs
-  Bolet bai                        1369 enregistrements GBIF ->   540 jours-blocs distincts,   417 blocs
-  Chanterelle en tube              1180 enregistrements GBIF ->   347 jours-blocs distincts,   270 blocs
-  Coulemelle                       1917 enregistrements GBIF ->  1041 jours-blocs distincts,   875 blocs
+  Trompette de la mort              810 enregistrements GBIF ->   265 jours-blocs distincts,   217 blocs
+  Pied-de-mouton                   1373 enregistrements GBIF ->   383 jours-blocs distincts,   280 blocs
+  Lactaire délicieux                479 enregistrements GBIF ->   186 jours-blocs distincts,   171 blocs
+  Bolet bai                        1397 enregistrements GBIF ->   560 jours-blocs distincts,   430 blocs
+  Chanterelle en tube              1182 enregistrements GBIF ->   349 jours-blocs distincts,   272 blocs
+  Coulemelle                       1938 enregistrements GBIF ->  1047 jours-blocs distincts,   880 blocs
   Cèpe d'été                        720 enregistrements GBIF ->   252 jours-blocs distincts,   214 blocs
   Russule charbonnière             1545 enregistrements GBIF ->   354 jours-blocs distincts,   250 blocs
   Bolet jaune                       433 enregistrements GBIF ->   142 jours-blocs distincts,   111 blocs
-  Armillaire couleur de miel       1410 enregistrements GBIF ->   574 jours-blocs distincts,   462 blocs
-  Pleurote en huître                572 enregistrements GBIF ->   284 jours-blocs distincts,   246 blocs
-  Rosé des prés                     469 enregistrements GBIF ->   200 jours-blocs distincts,   186 blocs
+  Pleurote en huître                580 enregistrements GBIF ->   289 jours-blocs distincts,   250 blocs
+  Rosé des prés                     471 enregistrements GBIF ->   201 jours-blocs distincts,   187 blocs
   Mousseron de la Saint-Georges     329 enregistrements GBIF ->    90 jours-blocs distincts,    74 blocs
-  Marasme des oréades               876 enregistrements GBIF ->   368 jours-blocs distincts,   298 blocs
-  Langue de bœuf                   1721 enregistrements GBIF ->  1105 jours-blocs distincts,   853 blocs
-  Vesse de loup perlée             2437 enregistrements GBIF ->  1050 jours-blocs distincts,   801 blocs
-  Vesse de loup géante              157 enregistrements GBIF ->   103 jours-blocs distincts,    96 blocs
-OK : /home/runner/work/Carte-Champignon/Carte-Champignon/gbif.json (58 Ko, 20 espèces)
+  Marasme des oréades               883 enregistrements GBIF ->   370 jours-blocs distincts,   300 blocs
+  Langue de bœuf                   1720 enregistrements GBIF ->  1105 jours-blocs distincts,   853 blocs
+  Vesse de loup perlée             2444 enregistrements GBIF ->  1057 jours-blocs distincts,   806 blocs
+  Vesse de loup géante              159 enregistrements GBIF ->   105 jours-blocs distincts,    97 blocs
+  Polypore soufré                  1781 enregistrements GBIF ->  1292 jours-blocs distincts,  1067 blocs
+  Oreille de Judas                 1778 enregistrements GBIF ->  1148 jours-blocs distincts,   829 blocs
+  Sparassis crépu                   533 enregistrements GBIF ->   266 jours-blocs distincts,   227 blocs
+  Cèpe bronzé                       495 enregistrements GBIF ->   178 jours-blocs distincts,   146 blocs
+  Bolet rude                        620 enregistrements GBIF ->   230 jours-blocs distincts,   161 blocs
+  Hygrophore des prés               421 enregistrements GBIF ->   153 jours-blocs distincts,    88 blocs
+  Coprin chevelu                   2341 enregistrements GBIF ->  1612 jours-blocs distincts,  1284 blocs
+OK : /home/runner/work/Carte-Champignon/Carte-Champignon/gbif.json (86 Ko, 26 espèces)
