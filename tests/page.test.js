@@ -283,7 +283,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   w.applyShareCalque('foret'); await sleep(200); w.setCalque(''); await sleep(200);
   w.loadPrefs('#e=1&v=hab&d=2'); const afterLoad = { sp: w.__st.sp, v: w.__st.view, d: w.__st.day };
   check('lien ouvert : espèce, vue et jour sont lus', afterLoad.sp === 1 && afterLoad.v === 'hab' && afterLoad.d === 2, jk(afterLoad));
-  w.loadPrefs('#e=999&v=evil&d=42'); check('lien ouvert : valeurs invalides jamais appliquées (repli sur les préférences enregistrées, jour inchangé)', Number.isInteger(w.__st.sp) && w.__st.sp >= 0 && w.__st.sp < 20 && w.__st.sp !== 999 && w.__st.view !== 'evil' && w.__st.day === 2, JSON.stringify({ sp: w.__st.sp, v: w.__st.view, d: w.__st.day }));
+  w.loadPrefs('#e=999&v=evil&d=42'); check('lien ouvert : valeurs invalides jamais appliquées (repli sur les préférences enregistrées, jour inchangé)', Number.isInteger(w.__st.sp) && w.__st.sp >= 0 && w.__st.sp < w.__sp.length && w.__st.sp !== 999 && w.__st.view !== 'evil' && w.__st.day === 2, JSON.stringify({ sp: w.__st.sp, v: w.__st.view, d: w.__st.day }));
   w.__st.sp = sh0.sp; w.__st.day = sh0.day; w.__st.view = sh0.view; w.render(); await sleep(300);
 
   console.log('Calque GBIF : classes distinctes sans la couleur seule');
