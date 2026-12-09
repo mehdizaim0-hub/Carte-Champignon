@@ -39,6 +39,13 @@ async function loadModel() {
       const r = w.__score(spN, z, 0);
       return { M: r.M, R: r.w.R, tf: r.tf, rf: r.rf, fr: r.fr, amp: r.amp, sc: r.sc, sf: r.sf, so: r.so, fo: r.fo, al: r.al };
     },
+    // Saison telle que l'appli la calcule (poids mensuels réels, après son réglage de démarrage), pour la date du jour + d jours.
+    sfApp(spName, d) {
+      const sp = SP.find(s => s.n === spName), flat = { p: Array(46).fill(0), t: Array(46).fill(12), tn: Array(46).fill(6) };
+      const spN = Object.assign({}, sp, { so: { n: 1 }, fo: { n: 1 }, al: [0, 0, 9999, 9999] });
+      return w.__score(spN, { i: -1, lat: 46, lon: 2, alt: 0, so: 'n', fo: 'n', mi: 0, nf: false, L: Object.assign({ off: 45 }, flat) }, d).sf;
+    },
+    espece(spName) { const sp = SP.find(s => s.n === spName); return { gb: sp.gb.slice(), winter: !!sp.winter }; },
     close() { w.close() },
   };
 }

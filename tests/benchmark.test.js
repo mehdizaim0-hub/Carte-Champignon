@@ -65,3 +65,47 @@ ok('verdicts', S.verdict([0.01, 0.05]) === 'supérieur' && S.verdict([-0.05, -0.
   const w = BC.windows(ser);
   ok('fenêtres : sol 7 j = moyenne des 7 derniers jours, neige 7 j = somme, hauteur 7 j = maximum', w.soil7 === 42 && w.hr3 === 60 && w.vpd3 === 1 && w.neige7 === 6 && w.hauteur7 === 0.3, JSON.stringify(w));
 })();
+
+// ---- Saison : pondération du témoin par l'effort réel de chaque mois
+(() => {
+  const S = require('../tools/benchmark_stats.js');
+  const rep = (a, k) => Array.from({ length: k }, () => a).flat();          // répéter ne change pas l'AUC (taille minimale de pairedBoot : 20)
+  const xs0 = [3, 4, 5, 2.5], xb0 = [1, 2, 6, 0, 3.5, 4.5], mb0 = [3, 3, 3, 4, 4, 4];
+  const xs = rep(xs0, 6), xb = rep(xb0, 6), mb = rep(mb0, 6);
+  const attendu = S.wauc(xs0, xb0, S.wweights([3, 4], mb0));                   // témoin ramené à 50 % mois 3, 50 % mois 4
+  const cible = [0, 0, 0.5, 0.5, 0, 0, 0, 0, 0, 0, 0, 0];
+  const sp = { ck: xs.map((_, i) => 's' + i), mo: xs.map(() => 7), a: xs, b: xs.map(() => 0) }, bg = { ck: xb.map((_, i) => 'b' + i), mo: mb, a: xb, b: xb.map(() => 0) };
+  const r = S.pairedBoot(sp, bg, { B: 50, seed: 1, levels: [0.95], cibleMois: cible });
+  ok('témoin pondéré par une cible de mois (effort réel) : AUC identique au calcul direct', Math.abs(r.aucA - attendu) < 1e-12, r.aucA + ' / ' + attendu);
+  const sp2 = { ...sp, mo: xs.map((_, i) => (i % 2 ? 4 : 3)) };
+  const r2 = S.pairedBoot(sp2, bg, { B: 50, seed: 1, levels: [0.95] });
+  ok('sans cible, comportement inchangé (poids alignés sur les mois de l\'espèce)', Math.abs(r2.aucA - S.wauc(xs, xb, S.wweights(sp2.mo, mb))) < 1e-12, r2.aucA + '');
+})();
+
+// ---- Saison : formes comparées (Tâche saison)
+(async () => {
+  const SA = require('../tools/benchmark_saison.js');
+  const M = await require('../tools/benchmark_model.js').loadModel();
+  // 1. la formule reproduite ici est celle de l'appli (aujourd'hui + d jours)
+  let maxEcart = 0;
+  for (const nom of ['Cèpe de Bordeaux', 'Oreille de Judas', 'Morille']) {
+    const { gb } = M.espece(nom);
+    for (const d of [0, 1, 7, 15, 31, 40]) {
+      const j = new Date(); j.setDate(j.getDate() + d);
+      maxEcart = Math.max(maxEcart, Math.abs(SA.sfApp(gb, j.getFullYear(), j.getMonth() + 1, j.getDate()) - M.sfApp(nom, d)));
+    }
+  }
+  ok('saison : la formule reproduite égale celle de l\'appli (3 espèces, 6 dates)', maxEcart < 1e-9, 'écart max ' + maxEcart);
+  M.close();
+  // 2. forme centrée sur le milieu du mois
+  const g = [1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5];
+  ok('saison centrée : vaut le poids du mois à mi-mois et reste continue entre deux mois', Math.abs(SA.sfCentre(g, 2026, 1, 16) - 1) < 1e-9 && Math.abs(SA.sfCentre(g, 2026, 1, 31) - SA.sfCentre(g, 2026, 2, 1)) < 0.04 && SA.sfCentre([0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3], 2026, 7, 9) === 0.3);
+  ok('saison de l\'appli : le poids du mois vaut au 1er du mois et décroît vers le mois suivant', SA.sfApp(g, 2026, 1, 1) > SA.sfApp(g, 2026, 1, 15) && Math.abs(SA.sfApp(g, 2026, 1, 31) - (1 + (0.5 - 1) * 31 / 31)) < 1e-9);
+  // 3. effort réel : le poids corrigé est neutre quand l'espèce suit l'effort de tous les champignons
+  const eff = [5, 5, 6, 7, 8, 9, 9, 9, 8, 16, 11, 5];
+  const lf = SA.liftNormalise(eff, eff, false);
+  ok('saison corrigée de l\'effort : espèce proportionnelle à l\'effort = poids constant à 1', lf.every(v => Math.abs(v - 1) < 1e-9), JSON.stringify(lf));
+  const sp3 = [0, 0, 0, 0, 0, 30, 0, 0, 0, 30, 0, 0], lf3 = SA.liftNormalise(sp3, eff, false);
+  ok('saison corrigée de l\'effort : à nombre égal d\'observations, le mois où l\'effort est le plus faible ressort davantage', lf3[5] === 1 && lf3[9] > 0.4 && lf3[9] < 0.7, JSON.stringify(lf3.map(v => +v.toFixed(2))));
+  ok('janvier ramené à février pour une espèce non hivernale, comme l\'appli', SA.liftNormalise([30, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], false)[0] <= SA.liftNormalise([30, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], false)[1] + 1e-12);
+})();
