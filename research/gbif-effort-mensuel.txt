@@ -1,0 +1,28 @@
+tous champignons apprentissage [10355, 6849, 7636, 9023, 10424, 11995, 11740, 11979, 10757, 20749, 14904, 6509]
+tous champignons test [1573, 2013, 1872, 1697, 1542, 1238, 1861, 2135, 3610, 4620, 3300, 2228]
+Cèpe de Bordeaux         apprentissage   336  test   97
+Girolle                  apprentissage   168  test   71
+Morille                  apprentissage   112  test   26
+Trompette de la mort     apprentissage    93  test   78
+Pied-de-mouton           apprentissage   144  test   42
+Lactaire délicieux       apprentissage   112  test   23
+Bolet bai                apprentissage   191  test  106
+Chanterelle en tube      apprentissage   122  test   73
+Coulemelle               apprentissage   625  test  137
+Cèpe d'été               apprentissage   103  test   44
+Russule charbonnière     apprentissage   153  test   26
+Bolet jaune              apprentissage    64  test   22
+Pleurote en huître       apprentissage   117  test   37
+Rosé des prés            apprentissage   124  test   12
+Mousseron de la Saint-Georges apprentissage    34  test   13
+Marasme des oréades      apprentissage   169  test   55
+Langue de bœuf           apprentissage   390  test  266
+Vesse de loup perlée     apprentissage   461  test  163
+Vesse de loup géante     apprentissage    54  test   13
+Polypore soufré          apprentissage   386  test  354
+Oreille de Judas         apprentissage   367  test  333
+Sparassis crépu          apprentissage   132  test   40
+Cèpe bronzé              apprentissage    85  test   28
+Bolet rude               apprentissage    84  test   35
+Hygrophore des prés      apprentissage    46  test   29
+Coprin chevelu           apprentissage   662  test  361

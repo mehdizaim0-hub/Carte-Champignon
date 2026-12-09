@@ -132,3 +132,19 @@ Limites : réanalyse ERA5 et non prévisions ; pas de vraies absences ; observat
 (2 735 plages distinctes pour 2 737 demandées, 2 étant en double dans le cache) ; petits échantillons de test. L'habitat et la saison, calibrés sur GBIF sans jeu de
 validation, restent à tester par une méthode de mise de côté spatiale (phase 2). **Aucun paramètre du modèle n'a été modifié.**
 
+### Test de la saison (décembre 2026)
+
+Banc d'essai : `tools/benchmark_saison.js` (rapport : `research/benchmark-saison.md`) ; effort d'observation réel de tous les champignons par mois :
+`research/gbif-effort-mensuel.json` (`tools/gbif_comptage.py --effort`). Remarque de départ : la saison est un facteur **linéaire** (plancher 0,05)
+alors que l'habitat est élevé à la puissance 0,7 et la météo à 0,9 : un mois à 0,2 divise le score par 5. 24 à 59 % des observations réelles tombent à
+une date où ce facteur est inférieur à 0,5 (cèpe de Bordeaux 44 %, cèpe bronzé 59 %, coprin chevelu 39 %).
+
+Sur 2024-2025 (10 espèces dont on a les observations), AUC de météo × saison contre un témoin pondéré par l'effort réel de tous les champignons :
+- **La saison actuelle est très utile** : la supprimer fait perdre en moyenne 0,10 d'AUC (significatif pour 8 espèces sur 10).
+- **L'adoucir n'améliore rien** : la racine carrée fait perdre 0,005 en moyenne (significatif pour le cèpe, le polypore et l'oreille de Judas). Le soupçon « saison trop punitive » n'est **pas soutenu** par cette mesure.
+- **Décalage d'un demi-mois** : le poids mensuel est lu comme la valeur au 1er du mois puis interpolé ; centré sur le milieu du mois, il gagne en moyenne 0,011 [0,002 ; 0,021] (oreille de Judas, coprin chevelu, hygrophore) mais perd 0,014 pour le cèpe de Bordeaux : **résultat mitigé, pas de changement justifié**.
+- **Correction de l'effort** (poids = part de l'espèce ÷ part de tous les champignons, ajusté sur 2005-2023) : équivalente à la forme actuelle (+0,013 [-0,0005 ; 0,026]) alors qu'elle est calculée hors échantillon et la forme actuelle en échantillon pour la plupart des espèces.
+- **Météo dans les mois jugés faibles** : elle ne discrimine pas moins que dans les mois forts (cèpe 0,58 contre 0,58 ; coprin chevelu 0,56 contre 0,49), sauf l'oreille de Judas (0,38 en été, où la pluie ne prédit rien).
+
+Limites : la mesure classe les observations d'une espèce parmi celles des autres champignons ; elle favorise par construction une saison relative aux autres champignons et ne dit pas la probabilité de trouver quand on sort. Les poids actuels de plusieurs espèces sont calculés sur toutes les années, test compris. Petits échantillons pour la morille, le sparassis, le cèpe bronzé, le bolet rude et l'hygrophore. **Aucune modification de `score()`.**
+

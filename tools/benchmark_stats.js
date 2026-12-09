@@ -60,6 +60,9 @@ function pairedBoot(sp, bg, opt = {}) {
   const names = [...new Set([...sp.ck, ...bg.ck])].sort(), idx = new Map(names.map((c, i) => [c, i]));
   const cs = sp.ck.map(c => idx.get(c)), cb = bg.ck.map(c => idx.get(c));
   const oSa = order(sp.a), oSb = order(sp.b), oBa = order(bg.a), oBb = order(bg.b);   // un seul tri par score
+  // cibleMois (12 parts, janvier..décembre) : si fournie, le témoin est pondéré pour reproduire cette répartition (ex. effort réel de tous les champignons)
+  // au lieu de s'aligner sur les mois de l'espèce.
+  const tgt = opt.cibleMois ? (s => Object.fromEntries(opt.cibleMois.map((v, i) => [String(i + 1), v / s])))(opt.cibleMois.reduce((x, y) => x + y, 0)) : null;
   const month = (arr) => arr.map(String);
   const mS = month(sp.mo), mB = month(bg.mo);
   const run = (ms, mb) => {
@@ -69,7 +72,7 @@ function pairedBoot(sp, bg, opt = {}) {
     for (let i = 0; i < nb; i++) if (mb[i]) { cB[mB[i]] = (cB[mB[i]] || 0) + mb[i]; nB += mb[i]; }
     if (nS < 20 || nB < 20) return null;
     const wb = new Array(nb);
-    for (let i = 0; i < nb; i++) wb[i] = mb[i] ? mb[i] * ((cS[mB[i]] || 0) / nS) / (cB[mB[i]] / nB) : 0;
+    for (let i = 0; i < nb; i++) wb[i] = mb[i] ? mb[i] * (tgt ? (tgt[mB[i]] || 0) : (cS[mB[i]] || 0) / nS) / (cB[mB[i]] / nB) : 0;
     return [sweep(sp.a, ms, oSa.filter(i => ms[i]), bg.a, wb, oBa), sweep(sp.b, ms, oSb.filter(i => ms[i]), bg.b, wb, oBb)];
   };
   const full = run(Array(ns).fill(1), Array(nb).fill(1));
