@@ -1,0 +1,1537 @@
+{
+ "genere": "2026-12-11",
+ "parametres": {
+  "B": 1000,
+  "graine": 42,
+  "plis": 5
+ },
+ "especes": {
+  "Cèpe de Bordeaux": {
+   "n_obs": 413,
+   "n_temoin": 7104,
+   "groupe": "foret",
+   "aucs": {
+    "H": {
+     "auc": 0.618,
+     "ci95": [
+      0.586,
+      0.652
+     ]
+    },
+    "foret": {
+     "auc": 0.627,
+     "ci95": [
+      0.597,
+      0.657
+     ]
+    },
+    "altitude": {
+     "auc": 0.505,
+     "ci95": [
+      0.47,
+      0.543
+     ]
+    },
+    "sol": {
+     "auc": 0.614,
+     "ci95": [
+      0.587,
+      0.641
+     ]
+    },
+    "oui_non": {
+     "auc": 0.599,
+     "ci95": [
+      0.575,
+      0.621
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.609,
+     "ci95": [
+      0.576,
+      0.645
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": -0.0088,
+     "ci95": [
+      -0.0288,
+      0.0097
+     ],
+     "ci99": [
+      -0.0334,
+      0.0134
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_altitude": {
+     "delta": 0.1129,
+     "ci95": [
+      0.086,
+      0.1387
+     ],
+     "ci99": [
+      0.0811,
+      0.1476
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_sol": {
+     "delta": 0.0039,
+     "ci95": [
+      -0.0337,
+      0.0398
+     ],
+     "ci99": [
+      -0.0434,
+      0.053
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.0193,
+     "ci95": [
+      -0.0061,
+      0.0431
+     ],
+     "ci99": [
+      -0.0138,
+      0.0514
+     ],
+     "verdict": "pas de preuve"
+    },
+    "sans_agglo_vs_H": {
+     "delta": -0.0091,
+     "ci95": [
+      -0.019,
+      0.0016
+     ],
+     "ci99": [
+      -0.0223,
+      0.0042
+     ],
+     "verdict": "pas de preuve"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.058,
+    "part_temoin": 0.172
+   }
+  },
+  "Girolle": {
+   "n_obs": 236,
+   "n_temoin": 7104,
+   "groupe": "foret",
+   "aucs": {
+    "H": {
+     "auc": 0.666,
+     "ci95": [
+      0.62,
+      0.712
+     ]
+    },
+    "foret": {
+     "auc": 0.659,
+     "ci95": [
+      0.613,
+      0.699
+     ]
+    },
+    "altitude": {
+     "auc": 0.614,
+     "ci95": [
+      0.577,
+      0.646
+     ]
+    },
+    "sol": {
+     "auc": 0.567,
+     "ci95": [
+      0.507,
+      0.628
+     ]
+    },
+    "oui_non": {
+     "auc": 0.608,
+     "ci95": [
+      0.581,
+      0.632
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.67,
+     "ci95": [
+      0.627,
+      0.716
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": 0.0067,
+     "ci95": [
+      -0.0162,
+      0.0271
+     ],
+     "ci99": [
+      -0.0222,
+      0.0328
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_altitude": {
+     "delta": 0.0522,
+     "ci95": [
+      0.0165,
+      0.0842
+     ],
+     "ci99": [
+      0.0077,
+      0.0927
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_sol": {
+     "delta": 0.0984,
+     "ci95": [
+      0.0359,
+      0.1639
+     ],
+     "ci99": [
+      0.0166,
+      0.1823
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.0578,
+     "ci95": [
+      0.0252,
+      0.0898
+     ],
+     "ci99": [
+      0.0163,
+      0.1001
+     ],
+     "verdict": "supérieur"
+    },
+    "sans_agglo_vs_H": {
+     "delta": 0.0039,
+     "ci95": [
+      -0.0044,
+      0.0131
+     ],
+     "ci99": [
+      -0.006,
+      0.0182
+     ],
+     "verdict": "pas de preuve"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.055,
+    "part_temoin": 0.172
+   }
+  },
+  "Morille": {
+   "n_obs": 131,
+   "n_temoin": 7104,
+   "groupe": "foret",
+   "aucs": {
+    "H": {
+     "auc": 0.539,
+     "ci95": [
+      0.48,
+      0.598
+     ]
+    },
+    "foret": {
+     "auc": 0.506,
+     "ci95": [
+      0.442,
+      0.568
+     ]
+    },
+    "altitude": {
+     "auc": 0.479,
+     "ci95": [
+      0.433,
+      0.53
+     ]
+    },
+    "sol": {
+     "auc": 0.604,
+     "ci95": [
+      0.537,
+      0.667
+     ]
+    },
+    "oui_non": {
+     "auc": 0.521,
+     "ci95": [
+      0.466,
+      0.572
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.545,
+     "ci95": [
+      0.484,
+      0.608
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": 0.033,
+     "ci95": [
+      -0.0086,
+      0.0789
+     ],
+     "ci99": [
+      -0.0164,
+      0.0963
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_altitude": {
+     "delta": 0.0594,
+     "ci95": [
+      0.0025,
+      0.1186
+     ],
+     "ci99": [
+      -0.0129,
+      0.1315
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_sol": {
+     "delta": -0.0653,
+     "ci95": [
+      -0.1444,
+      0.0111
+     ],
+     "ci99": [
+      -0.1603,
+      0.0376
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.0174,
+     "ci95": [
+      -0.017,
+      0.052
+     ],
+     "ci99": [
+      -0.0292,
+      0.067
+     ],
+     "verdict": "pas de preuve"
+    },
+    "sans_agglo_vs_H": {
+     "delta": 0.0062,
+     "ci95": [
+      -0.0249,
+      0.0416
+     ],
+     "ci99": [
+      -0.0315,
+      0.0567
+     ],
+     "verdict": "pas de preuve"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.206,
+    "part_temoin": 0.172
+   }
+  },
+  "Polypore soufré": {
+   "n_obs": 879,
+   "n_temoin": 8142,
+   "groupe": "bois",
+   "aucs": {
+    "H": {
+     "auc": 0.483,
+     "ci95": [
+      0.443,
+      0.527
+     ]
+    },
+    "foret": {
+     "auc": 0.467,
+     "ci95": [
+      0.435,
+      0.504
+     ]
+    },
+    "altitude": {
+     "auc": 0.578,
+     "ci95": [
+      0.561,
+      0.599
+     ]
+    },
+    "sol": {
+     "auc": 0.5,
+     "ci95": [
+      0.494,
+      0.505
+     ]
+    },
+    "oui_non": {
+     "auc": 0.428,
+     "ci95": [
+      0.395,
+      0.463
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.557,
+     "ci95": [
+      0.53,
+      0.585
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": 0.0159,
+     "ci95": [
+      0.0044,
+      0.0284
+     ],
+     "ci99": [
+      0.0022,
+      0.0316
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_altitude": {
+     "delta": -0.0948,
+     "ci95": [
+      -0.1351,
+      -0.0497
+     ],
+     "ci99": [
+      -0.1454,
+      -0.0365
+     ],
+     "verdict": "inférieur"
+    },
+    "H_vs_sol": {
+     "delta": -0.0168,
+     "ci95": [
+      -0.0576,
+      0.0287
+     ],
+     "ci99": [
+      -0.0669,
+      0.0375
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.055,
+     "ci95": [
+      0.0402,
+      0.0734
+     ],
+     "ci99": [
+      0.0364,
+      0.0784
+     ],
+     "verdict": "supérieur"
+    },
+    "sans_agglo_vs_H": {
+     "delta": 0.0738,
+     "ci95": [
+      0.0359,
+      0.1117
+     ],
+     "ci99": [
+      0.0291,
+      0.1256
+     ],
+     "verdict": "supérieur"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.275,
+    "part_temoin": 0.184
+   },
+   "validation_croisee": {
+    "n_obs": 879,
+    "n_temoin": 8142,
+    "auc": {
+     "auc": 0.494,
+     "ci95": [
+      0.453,
+      0.538
+     ]
+    },
+    "auc_en_echantillon": {
+     "auc": 0.483,
+     "ci95": [
+      0.443,
+      0.527
+     ]
+    },
+    "auc_oui_non": {
+     "auc": 0.428,
+     "ci95": [
+      0.395,
+      0.463
+     ]
+    },
+    "ecart_vs_oui_non": {
+     "delta": 0.0659,
+     "ci95": [
+      0.0491,
+      0.0879
+     ],
+     "ci99": [
+      0.0446,
+      0.0949
+     ],
+     "verdict": "supérieur"
+    },
+    "ecart_vs_en_echantillon": {
+     "delta": 0.011,
+     "ci95": [
+      0.0061,
+      0.0172
+     ],
+     "ci99": [
+      0.0047,
+      0.0199
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Oreille de Judas": {
+   "n_obs": 741,
+   "n_temoin": 8142,
+   "groupe": "bois",
+   "aucs": {
+    "H": {
+     "auc": 0.476,
+     "ci95": [
+      0.443,
+      0.514
+     ]
+    },
+    "foret": {
+     "auc": 0.466,
+     "ci95": [
+      0.438,
+      0.497
+     ]
+    },
+    "altitude": {
+     "auc": 0.55,
+     "ci95": [
+      0.535,
+      0.567
+     ]
+    },
+    "sol": {
+     "auc": 0.514,
+     "ci95": [
+      0.506,
+      0.522
+     ]
+    },
+    "oui_non": {
+     "auc": 0.443,
+     "ci95": [
+      0.415,
+      0.473
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.546,
+     "ci95": [
+      0.519,
+      0.572
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": 0.0096,
+     "ci95": [
+      -0.0023,
+      0.0241
+     ],
+     "ci99": [
+      -0.0049,
+      0.0314
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_altitude": {
+     "delta": -0.0735,
+     "ci95": [
+      -0.1089,
+      -0.037
+     ],
+     "ci99": [
+      -0.1208,
+      -0.0259
+     ],
+     "verdict": "inférieur"
+    },
+    "H_vs_sol": {
+     "delta": -0.0382,
+     "ci95": [
+      -0.0714,
+      0.0015
+     ],
+     "ci99": [
+      -0.0837,
+      0.0133
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.0333,
+     "ci95": [
+      0.02,
+      0.0497
+     ],
+     "ci99": [
+      0.0169,
+      0.0551
+     ],
+     "verdict": "supérieur"
+    },
+    "sans_agglo_vs_H": {
+     "delta": 0.0703,
+     "ci95": [
+      0.0393,
+      0.0978
+     ],
+     "ci99": [
+      0.0317,
+      0.1103
+     ],
+     "verdict": "supérieur"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.314,
+    "part_temoin": 0.184
+   },
+   "validation_croisee": {
+    "n_obs": 741,
+    "n_temoin": 8142,
+    "auc": {
+     "auc": 0.481,
+     "ci95": [
+      0.448,
+      0.52
+     ]
+    },
+    "auc_en_echantillon": {
+     "auc": 0.476,
+     "ci95": [
+      0.443,
+      0.514
+     ]
+    },
+    "auc_oui_non": {
+     "auc": 0.443,
+     "ci95": [
+      0.415,
+      0.473
+     ]
+    },
+    "ecart_vs_oui_non": {
+     "delta": 0.0379,
+     "ci95": [
+      0.0225,
+      0.0562
+     ],
+     "ci99": [
+      0.0192,
+      0.0629
+     ],
+     "verdict": "supérieur"
+    },
+    "ecart_vs_en_echantillon": {
+     "delta": 0.0046,
+     "ci95": [
+      0.0013,
+      0.0085
+     ],
+     "ci99": [
+      0.0002,
+      0.0097
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Sparassis crépu": {
+   "n_obs": 182,
+   "n_temoin": 8142,
+   "groupe": "foret",
+   "aucs": {
+    "H": {
+     "auc": 0.689,
+     "ci95": [
+      0.642,
+      0.737
+     ]
+    },
+    "foret": {
+     "auc": 0.687,
+     "ci95": [
+      0.64,
+      0.732
+     ]
+    },
+    "altitude": {
+     "auc": 0.497,
+     "ci95": [
+      0.478,
+      0.516
+     ]
+    },
+    "sol": {
+     "auc": 0.513,
+     "ci95": [
+      0.508,
+      0.52
+     ]
+    },
+    "oui_non": {
+     "auc": 0.61,
+     "ci95": [
+      0.575,
+      0.642
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.686,
+     "ci95": [
+      0.639,
+      0.735
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": 0.0023,
+     "ci95": [
+      -0.0102,
+      0.0131
+     ],
+     "ci99": [
+      -0.0151,
+      0.0159
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_altitude": {
+     "delta": 0.1923,
+     "ci95": [
+      0.1404,
+      0.2425
+     ],
+     "ci99": [
+      0.128,
+      0.2532
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_sol": {
+     "delta": 0.1758,
+     "ci95": [
+      0.1283,
+      0.2236
+     ],
+     "ci99": [
+      0.1143,
+      0.2389
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.0796,
+     "ci95": [
+      0.0455,
+      0.1147
+     ],
+     "ci99": [
+      0.0351,
+      0.1238
+     ],
+     "verdict": "supérieur"
+    },
+    "sans_agglo_vs_H": {
+     "delta": -0.0037,
+     "ci95": [
+      -0.0173,
+      0.0123
+     ],
+     "ci99": [
+      -0.019,
+      0.0167
+     ],
+     "verdict": "pas de preuve"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.06,
+    "part_temoin": 0.184
+   },
+   "validation_croisee": {
+    "n_obs": 182,
+    "n_temoin": 8142,
+    "auc": {
+     "auc": 0.699,
+     "ci95": [
+      0.65,
+      0.746
+     ]
+    },
+    "auc_en_echantillon": {
+     "auc": 0.689,
+     "ci95": [
+      0.642,
+      0.737
+     ]
+    },
+    "auc_oui_non": {
+     "auc": 0.61,
+     "ci95": [
+      0.575,
+      0.642
+     ]
+    },
+    "ecart_vs_oui_non": {
+     "delta": 0.0892,
+     "ci95": [
+      0.0537,
+      0.1256
+     ],
+     "ci99": [
+      0.0439,
+      0.1342
+     ],
+     "verdict": "supérieur"
+    },
+    "ecart_vs_en_echantillon": {
+     "delta": 0.0096,
+     "ci95": [
+      -0.0025,
+      0.0226
+     ],
+     "ci99": [
+      -0.0068,
+      0.0265
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Cèpe bronzé": {
+   "n_obs": 89,
+   "n_temoin": 8142,
+   "groupe": "foret",
+   "aucs": {
+    "H": {
+     "auc": 0.65,
+     "ci95": [
+      0.58,
+      0.721
+     ]
+    },
+    "foret": {
+     "auc": 0.63,
+     "ci95": [
+      0.567,
+      0.702
+     ]
+    },
+    "altitude": {
+     "auc": 0.606,
+     "ci95": [
+      0.58,
+      0.632
+     ]
+    },
+    "sol": {
+     "auc": 0.497,
+     "ci95": [
+      0.475,
+      0.513
+     ]
+    },
+    "oui_non": {
+     "auc": 0.542,
+     "ci95": [
+      0.487,
+      0.599
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.681,
+     "ci95": [
+      0.623,
+      0.732
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": 0.0201,
+     "ci95": [
+      -0.0019,
+      0.0424
+     ],
+     "ci99": [
+      -0.0104,
+      0.0483
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_altitude": {
+     "delta": 0.0442,
+     "ci95": [
+      -0.0283,
+      0.1181
+     ],
+     "ci99": [
+      -0.065,
+      0.137
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_sol": {
+     "delta": 0.1534,
+     "ci95": [
+      0.0777,
+      0.2284
+     ],
+     "ci99": [
+      0.0536,
+      0.248
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.1082,
+     "ci95": [
+      0.0744,
+      0.1431
+     ],
+     "ci99": [
+      0.0623,
+      0.1534
+     ],
+     "verdict": "supérieur"
+    },
+    "sans_agglo_vs_H": {
+     "delta": 0.0314,
+     "ci95": [
+      -0.0122,
+      0.0858
+     ],
+     "ci99": [
+      -0.0205,
+      0.1014
+     ],
+     "verdict": "pas de preuve"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.135,
+    "part_temoin": 0.184
+   },
+   "validation_croisee": {
+    "n_obs": 89,
+    "n_temoin": 8142,
+    "auc": {
+     "auc": 0.658,
+     "ci95": [
+      0.586,
+      0.73
+     ]
+    },
+    "auc_en_echantillon": {
+     "auc": 0.65,
+     "ci95": [
+      0.58,
+      0.721
+     ]
+    },
+    "auc_oui_non": {
+     "auc": 0.542,
+     "ci95": [
+      0.487,
+      0.599
+     ]
+    },
+    "ecart_vs_oui_non": {
+     "delta": 0.1156,
+     "ci95": [
+      0.0836,
+      0.1512
+     ],
+     "ci99": [
+      0.0713,
+      0.1627
+     ],
+     "verdict": "supérieur"
+    },
+    "ecart_vs_en_echantillon": {
+     "delta": 0.0075,
+     "ci95": [
+      -0.0015,
+      0.016
+     ],
+     "ci99": [
+      -0.0032,
+      0.0202
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Bolet rude": {
+   "n_obs": 112,
+   "n_temoin": 8142,
+   "groupe": "foret",
+   "aucs": {
+    "H": {
+     "auc": 0.578,
+     "ci95": [
+      0.523,
+      0.633
+     ]
+    },
+    "foret": {
+     "auc": 0.561,
+     "ci95": [
+      0.509,
+      0.613
+     ]
+    },
+    "altitude": {
+     "auc": 0.526,
+     "ci95": [
+      0.508,
+      0.542
+     ]
+    },
+    "sol": {
+     "auc": 0.502,
+     "ci95": [
+      0.479,
+      0.52
+     ]
+    },
+    "oui_non": {
+     "auc": 0.567,
+     "ci95": [
+      0.522,
+      0.611
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.575,
+     "ci95": [
+      0.519,
+      0.628
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": 0.0169,
+     "ci95": [
+      0.0026,
+      0.0325
+     ],
+     "ci99": [
+      -0.0029,
+      0.0363
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_altitude": {
+     "delta": 0.0512,
+     "ci95": [
+      -0.0055,
+      0.1055
+     ],
+     "ci99": [
+      -0.0177,
+      0.1213
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_sol": {
+     "delta": 0.0757,
+     "ci95": [
+      0.0179,
+      0.1321
+     ],
+     "ci99": [
+      -0.0023,
+      0.1463
+     ],
+     "verdict": "supérieur"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.0108,
+     "ci95": [
+      -0.0212,
+      0.0462
+     ],
+     "ci99": [
+      -0.0291,
+      0.0565
+     ],
+     "verdict": "pas de preuve"
+    },
+    "sans_agglo_vs_H": {
+     "delta": -0.0025,
+     "ci95": [
+      -0.0186,
+      0.0154
+     ],
+     "ci99": [
+      -0.0222,
+      0.0251
+     ],
+     "verdict": "pas de preuve"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.089,
+    "part_temoin": 0.184
+   },
+   "validation_croisee": {
+    "n_obs": 112,
+    "n_temoin": 8142,
+    "auc": {
+     "auc": 0.554,
+     "ci95": [
+      0.5,
+      0.604
+     ]
+    },
+    "auc_en_echantillon": {
+     "auc": 0.578,
+     "ci95": [
+      0.523,
+      0.633
+     ]
+    },
+    "auc_oui_non": {
+     "auc": 0.567,
+     "ci95": [
+      0.522,
+      0.611
+     ]
+    },
+    "ecart_vs_oui_non": {
+     "delta": -0.0129,
+     "ci95": [
+      -0.042,
+      0.0195
+     ],
+     "ci99": [
+      -0.051,
+      0.0299
+     ],
+     "verdict": "pas de preuve"
+    },
+    "ecart_vs_en_echantillon": {
+     "delta": -0.0237,
+     "ci95": [
+      -0.0635,
+      0.0139
+     ],
+     "ci99": [
+      -0.0749,
+      0.0274
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Hygrophore des prés": {
+   "n_obs": 79,
+   "n_temoin": 8142,
+   "groupe": "prairie",
+   "aucs": {
+    "H": {
+     "auc": 0.385,
+     "ci95": [
+      0.303,
+      0.512
+     ]
+    },
+    "foret": {
+     "auc": 0.501,
+     "ci95": [
+      0.372,
+      0.607
+     ]
+    },
+    "altitude": {
+     "auc": 0.47,
+     "ci95": [
+      0.419,
+      0.5
+     ]
+    },
+    "sol": {
+     "auc": 0.511,
+     "ci95": [
+      0.441,
+      0.562
+     ]
+    },
+    "oui_non": {
+     "auc": 0.461,
+     "ci95": [
+      0.355,
+      0.602
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.428,
+     "ci95": [
+      0.334,
+      0.527
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": -0.1154,
+     "ci95": [
+      -0.2913,
+      0.101
+     ],
+     "ci99": [
+      -0.3198,
+      0.1365
+     ],
+     "verdict": "puissance insuffisante"
+    },
+    "H_vs_altitude": {
+     "delta": -0.0851,
+     "ci95": [
+      -0.1804,
+      0.0607
+     ],
+     "ci99": [
+      -0.2032,
+      0.1069
+     ],
+     "verdict": "puissance insuffisante"
+    },
+    "H_vs_sol": {
+     "delta": -0.126,
+     "ci95": [
+      -0.2355,
+      0.0445
+     ],
+     "ci99": [
+      -0.2763,
+      0.1055
+     ],
+     "verdict": "puissance insuffisante"
+    },
+    "H_vs_oui_non": {
+     "delta": -0.0758,
+     "ci95": [
+      -0.1523,
+      0.0103
+     ],
+     "ci99": [
+      -0.1657,
+      0.0475
+     ],
+     "verdict": "pas de preuve"
+    },
+    "sans_agglo_vs_H": {
+     "delta": 0.0429,
+     "ci95": [
+      -0.1269,
+      0.1891
+     ],
+     "ci99": [
+      -0.1471,
+      0.2295
+     ],
+     "verdict": "puissance insuffisante"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.304,
+    "part_temoin": 0.184
+   },
+   "validation_croisee": {
+    "n_obs": 79,
+    "n_temoin": 8142,
+    "auc": {
+     "auc": 0.398,
+     "ci95": [
+      0.312,
+      0.536
+     ]
+    },
+    "auc_en_echantillon": {
+     "auc": 0.385,
+     "ci95": [
+      0.303,
+      0.512
+     ]
+    },
+    "auc_oui_non": {
+     "auc": 0.461,
+     "ci95": [
+      0.355,
+      0.602
+     ]
+    },
+    "ecart_vs_oui_non": {
+     "delta": -0.063,
+     "ci95": [
+      -0.1455,
+      0.0381
+     ],
+     "ci99": [
+      -0.1626,
+      0.0651
+     ],
+     "verdict": "pas de preuve"
+    },
+    "ecart_vs_en_echantillon": {
+     "delta": 0.0129,
+     "ci95": [
+      -0.0096,
+      0.0561
+     ],
+     "ci99": [
+      -0.0136,
+      0.077
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Coprin chevelu": {
+   "n_obs": 1081,
+   "n_temoin": 8142,
+   "groupe": "prairie",
+   "aucs": {
+    "H": {
+     "auc": 0.47,
+     "ci95": [
+      0.441,
+      0.5
+     ]
+    },
+    "foret": {
+     "auc": 0.596,
+     "ci95": [
+      0.572,
+      0.62
+     ]
+    },
+    "altitude": {
+     "auc": 0.498,
+     "ci95": [
+      0.49,
+      0.506
+     ]
+    },
+    "sol": {
+     "auc": 0.474,
+     "ci95": [
+      0.457,
+      0.488
+     ]
+    },
+    "oui_non": {
+     "auc": 0.393,
+     "ci95": [
+      0.371,
+      0.413
+     ]
+    },
+    "sans_agglo": {
+     "auc": 0.572,
+     "ci95": [
+      0.544,
+      0.6
+     ]
+    }
+   },
+   "ecarts": {
+    "H_vs_foret": {
+     "delta": -0.1258,
+     "ci95": [
+      -0.1588,
+      -0.0927
+     ],
+     "ci99": [
+      -0.1706,
+      -0.0815
+     ],
+     "verdict": "inférieur"
+    },
+    "H_vs_altitude": {
+     "delta": -0.0281,
+     "ci95": [
+      -0.0568,
+      0.0025
+     ],
+     "ci99": [
+      -0.0647,
+      0.0123
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_sol": {
+     "delta": -0.0034,
+     "ci95": [
+      -0.0341,
+      0.0298
+     ],
+     "ci99": [
+      -0.0465,
+      0.0393
+     ],
+     "verdict": "pas de preuve"
+    },
+    "H_vs_oui_non": {
+     "delta": 0.0772,
+     "ci95": [
+      0.0445,
+      0.1153
+     ],
+     "ci99": [
+      0.0347,
+      0.129
+     ],
+     "verdict": "supérieur"
+    },
+    "sans_agglo_vs_H": {
+     "delta": 0.1014,
+     "ci95": [
+      0.0701,
+      0.1302
+     ],
+     "ci99": [
+      0.0598,
+      0.1411
+     ],
+     "verdict": "supérieur"
+    }
+   },
+   "agglomeration": {
+    "part_obs": 0.297,
+    "part_temoin": 0.184
+   },
+   "validation_croisee": {
+    "n_obs": 1081,
+    "n_temoin": 8142,
+    "auc": {
+     "auc": 0.47,
+     "ci95": [
+      0.441,
+      0.5
+     ]
+    },
+    "auc_en_echantillon": {
+     "auc": 0.47,
+     "ci95": [
+      0.441,
+      0.5
+     ]
+    },
+    "auc_oui_non": {
+     "auc": 0.393,
+     "ci95": [
+      0.371,
+      0.413
+     ]
+    },
+    "ecart_vs_oui_non": {
+     "delta": 0.0767,
+     "ci95": [
+      0.0437,
+      0.1138
+     ],
+     "ci99": [
+      0.0333,
+      0.1288
+     ],
+     "verdict": "supérieur"
+    },
+    "ecart_vs_en_echantillon": {
+     "delta": -0.0005,
+     "ci95": [
+      -0.0031,
+      0.002
+     ],
+     "ci99": [
+      -0.0042,
+      0.0028
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  }
+ },
+ "groupes": {
+  "H_vs_oui_non_dix": {
+   "n_especes": 10,
+   "delta": 0.0383,
+   "ci95": [
+    0.0262,
+    0.0504
+   ]
+  },
+  "H_vs_oui_non_anciennes": {
+   "n_especes": 3,
+   "delta": 0.0315,
+   "ci95": [
+    0.0137,
+    0.0493
+   ]
+  },
+  "H_vs_oui_non_nouvelles": {
+   "n_especes": 7,
+   "delta": 0.0412,
+   "ci95": [
+    0.0256,
+    0.0568
+   ]
+  },
+  "croisee_vs_oui_non_nouvelles": {
+   "n_especes": 7,
+   "delta": 0.0442,
+   "ci95": [
+    0.0275,
+    0.0609
+   ]
+  }
+ }
+}

@@ -148,3 +148,18 @@ Sur 2024-2025 (10 espèces dont on a les observations), AUC de météo × saison
 
 Limites : la mesure classe les observations d'une espèce parmi celles des autres champignons ; elle favorise par construction une saison relative aux autres champignons et ne dit pas la probabilité de trouver quand on sort. Les poids actuels de plusieurs espèces sont calculés sur toutes les années, test compris. Petits échantillons pour la morille, le sparassis, le cèpe bronzé, le bolet rude et l'hygrophore. **Aucune modification de `score()`.**
 
+### Test de l'habitat (décembre 2026)
+
+Banc d'essai : `tools/benchmark_habitat.js` (rapport : `research/benchmark-habitat.md`), attributs de chaque observation (sol, altitude, forêt fine, agglomération)
+calculés localement par `tools/habitat_attributs.py` avec les couches et le découpage de `gbif_calib.py`. Le **vrai** facteur habitat de `score()` (sol × altitude × forêt^0,7,
+nul en agglomération) est comparé à une règle sans paramètre « forêt oui / non », contre les autres champignons (pondérés par mois), pour les 10 espèces dont on a les observations.
+Pour les 7 nouvelles espèces, dont les paramètres viennent de ces mêmes observations, **validation croisée spatiale** : paramètres redérivés sans une région (5 plis de tuiles de 2 degrés).
+
+- **L'habitat apporte un signal modeste mais réel** : en moyenne +0,038 d'AUC [0,026 ; 0,050] par rapport à « forêt oui / non » (10 espèces). Pour les trois espèces aux paramètres de la littérature : +0,032 [0,014 ; 0,049], significatif pour la girolle (+0,058), **non démontré pour le cèpe de Bordeaux (+0,019) ni la morille (+0,017)**.
+- **Les règles de dérivation R2 à R5 généralisent d'une région à l'autre** : hors région, +0,044 [0,028 ; 0,061] contre « forêt oui / non », et l'optimisme (AUC en échantillon moins hors région) est proche de zéro (-0,011 à +0,024). Sont concernées 5 espèces sur 7 ; **pas le bolet rude ni l'hygrophore des prés** (peu d'observations).
+- **L'habitat complet ne fait pas mieux que ses parties** : face à la forêt seule, la différence n'est significative que pour le polypore soufré (+0,016) et le bolet rude (+0,017), et négative pour le coprin chevelu (-0,126). L'altitude porte peu de signal (AUC proche de 0,5 pour le cèpe, le sparassis, le coprin) ; pour la morille, le sol seul (0,604) fait mieux que l'habitat complet (0,539).
+- **La règle « agglomération = score nul » pénalise les espèces de milieu urbain** : 27 à 31 % des observations du coprin chevelu, du polypore soufré, de l'oreille de Judas et de l'hygrophore des prés sont en agglomération (18 % pour le témoin). La supprimer ferait gagner +0,10 d'AUC au coprin chevelu, +0,07 au polypore et à l'oreille de Judas ; sans effet pour les espèces forestières. **C'est aussi une règle de prudence** (pollution, métaux lourds dans le coprin chevelu, cueillette en ville) : décision séparée, non prise.
+- **Attention à la lecture des AUC absolus** : le témoin est dominé par des champignons de forêt, donc l'AUC des espèces non forestières (polypore, oreille, coprin, hygrophore) tombe sous 0,5 y compris pour la règle « forêt oui / non » (0,39 à 0,46). Seuls les **écarts** entre variantes sont interprétables pour elles.
+
+Limites : le témoin n'est pas une absence ; l'effort d'observation n'est pas corrigé ; position GBIF à moins de 1 km ; la classe « clairière ou lisière » de l'appli n'est pas reconstruite ; seules 10 espèces sur 26 ont des observations enregistrées. **Aucune modification de `species.js` ni de `score()`.**
+
