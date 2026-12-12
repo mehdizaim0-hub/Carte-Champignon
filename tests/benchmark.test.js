@@ -109,3 +109,48 @@ ok('verdicts', S.verdict([0.01, 0.05]) === 'supérieur' && S.verdict([-0.05, -0.
   ok('saison corrigée de l\'effort : à nombre égal d\'observations, le mois où l\'effort est le plus faible ressort davantage', lf3[5] === 1 && lf3[9] > 0.4 && lf3[9] < 0.7, JSON.stringify(lf3.map(v => +v.toFixed(2))));
   ok('janvier ramené à février pour une espèce non hivernale, comme l\'appli', SA.liftNormalise([30, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], false)[0] <= SA.liftNormalise([30, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], false)[1] + 1e-12);
 })();
+
+// ---- Habitat : zone reconstruite comme l'appli, évaluée par le vrai score()
+(async () => {
+  const MD = require('../tools/benchmark_model.js');
+  const z = (f, u) => MD.zoneDepuis({ alt: 100, ph: 6, sand: 30, clay: 20, soc: 60, forest: f, urb: u });
+  const d = z('F', '.'), r = z('r', '.'), m = z('M', '.'), n = z('.', '.'), v = z('F', '#'), p = z('.', 'p');
+  ok('zone : feuillus dense, résineux épars, mixte dense', d.fo === 'f' && d.nf === false && !d.sparse && r.fo === 'r' && r.sparse === true && m.fo === 'm' && !m.sparse);
+  ok('zone : pas de forêt = milieu non forestier ; prairie CORINE = ouvert « prairie » ; agglomération = anth', n.nf === true && n.open === 'autre' && p.nf === true && p.open === 'prairie' && v.anth === 'ville' && v.nf === true && !d.anth);
+  const M = await MD.loadModel();
+  const base = { alt: 100, ph: 6, sand: 30, clay: 20, soc: 60 };
+  const hF = M.habitat('Cèpe de Bordeaux', { ...base, forest: 'F', urb: '.' }), hN = M.habitat('Cèpe de Bordeaux', { ...base, forest: '.', urb: '.' }), hU = M.habitat('Cèpe de Bordeaux', { ...base, forest: 'F', urb: '#' });
+  ok('habitat réel : une forêt convient mieux qu\'un terrain nu au cèpe, et une agglomération vaut 0', hF.H > hN.H * 3 && hU.H === 0 && hN.fo === 0.03, JSON.stringify([hF.H, hN.H, hU.H]));
+  const hP = M.habitat('Rosé des prés', { ...base, forest: '.', urb: 'p' }), hFo = M.habitat('Rosé des prés', { ...base, forest: 'F', urb: '.' });
+  ok('habitat réel : une prairie convient mieux qu\'une forêt au rosé des prés', hP.H > hFo.H, JSON.stringify([hP.H, hFo.H]));
+  const ov = M.habitat('Cèpe de Bordeaux', { ...base, forest: 'F', urb: '.' }, { al: [0, 0, 50, 60] });
+  ok('espèce modifiée : un autre trapèze d\'altitude change le résultat', ov.H < hF.H, JSON.stringify([ov.H, hF.H]));
+  M.close();
+})();
+
+// ---- Habitat : règles de dérivation et validation croisée spatiale
+(() => {
+  const BH = require('../tools/benchmark_habitat.js');
+  ok('percentile comme Python (rang le plus proche)', BH.pct([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.05) === 1 && BH.pct([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.95) === 10);
+  const alts = Array.from({ length: 101 }, (_, i) => i * 10), phs = Array.from({ length: 101 }, (_, i) => 5 + i * 0.02);
+  const rows = alts.map((a, i) => ({ alt: a, ph: phs[i], forest: i < 60 ? 'F' : i < 80 ? 'r' : 'M' }));
+  const base = { broadleaf: 0.36, conifer: 0.088, mixed: 0.049 };
+  const dh = BH.deriveHabitat(rows, base, 'foret', { fo: { f: 9, r: 9, m: 9 } });
+  ok('dérivation : altitude [0 ; 0 ; p95 arrondi à 100 ; +500]', JSON.stringify(dh.al) === JSON.stringify([0, 0, 1000, 1500]), JSON.stringify(dh.al));
+  ok('dérivation : pH [p5-1,2 ; p5-0,4 ; p95+0,8 ; p95+1,8]', JSON.stringify(dh.ph) === JSON.stringify([3.9, 4.7, 7.7, 8.7]), JSON.stringify(dh.ph));
+  ok('dérivation : forêt = part observée / part de base, normalisée au maximum (plancher 0,15)', dh.fo.m === 1 && Math.abs(dh.fo.f - 0.389) < 0.005 && Math.abs(dh.fo.r - 0.531) < 0.005, JSON.stringify(dh.fo));
+  ok('dérivation : prairie = facteur forêt de l\'espèce conservé', JSON.stringify(BH.deriveHabitat(rows, base, 'prairie', { fo: { f: 0.5, r: 0.15, m: 0.5 } }).fo) === JSON.stringify({ f: 0.5, r: 0.15, m: 0.5 }));
+  const f = BH.foldOf;
+  ok('plis spatiaux : même pli dans une tuile de 2 degrés, 5 plis présents sur la France, jamais hors de 0 à 4',
+    f(46.1, 2.1) === f(46.9, 2.9) && f(47.5, 3.5) === f(47.1, 3.1) && new Set(Array.from({ length: 40 }, (_, i) => f(42 + (i % 8) * 1.1 * 2, -4 + Math.floor(i / 8) * 2 * 2))).size === 5 && [f(0, 0), f(-3.2, -9.9), f(60, 30)].every(x => x >= 0 && x <= 4));
+})();
+
+(() => {
+  const BH = require('../tools/benchmark_habitat.js');
+  const x = (d, lo, hi) => ({ delta: d, ci95: [lo, hi], ci99: [lo, hi], verdict: 'x' });
+  const fake = { especes: {} };
+  for (const n of ['Cèpe de Bordeaux', 'Girolle', 'Morille']) fake.especes[n] = { ecarts: { H_vs_oui_non: x(0.10, 0.06, 0.14) } };
+  for (const n of ['Polypore soufré', 'Oreille de Judas', 'Sparassis crépu', 'Cèpe bronzé', 'Bolet rude', 'Hygrophore des prés', 'Coprin chevelu']) fake.especes[n] = { ecarts: { H_vs_oui_non: x(0.02, -0.02, 0.06) }, validation_croisee: { ecart_vs_oui_non: x(0.04, 0.0, 0.08) } };
+  const g = BH.calcGroupes(fake);
+  ok('agrégation : moyennes d\'écarts finies, 3 anciennes à 0,10, 7 nouvelles à 0,02 (en échantillon) et 0,04 (hors région), 10 espèces à 0,046', Math.abs(g.H_vs_oui_non_anciennes.delta - 0.10) < 1e-9 && Math.abs(g.H_vs_oui_non_nouvelles.delta - 0.02) < 1e-9 && Math.abs(g.croisee_vs_oui_non_nouvelles.delta - 0.04) < 1e-9 && Math.abs(g.H_vs_oui_non_dix.delta - 0.044) < 1e-9 && Object.values(g).every(v => v.ci95.every(Number.isFinite)), JSON.stringify(g));
+})();

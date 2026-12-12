@@ -7,6 +7,23 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
+// Zone d'habitat d'un point d'observation, reconstruite comme l'appli (app.js : décodage de forets.json et urbain.json, bloc de sol) à partir
+// des attributs calculés par tools/habitat_attributs.py. f/F feuillus, r/R résineux, autre mixte ; minuscule = bois épars ; # agglomération ; p prairie.
+function zoneDepuis(a) {
+  const ch = a.forest;
+  let c = (ch == null || ch === '.') ? 0 : (ch === 'f' || ch === 'F') ? 1 : (ch === 'r' || ch === 'R') ? 2 : 3;
+  if (c && ch === ch.toLowerCase()) c += 3;
+  const urb = a.urb === '#';
+  if (urb) c = 0; else if (a.urb === 'p' && c === 0) c = 7;
+  const t = c > 3 ? c - 3 : c;
+  const z = { i: -1, lat: 46, lon: 2, alt: a.alt, mi: 0, urb: false, nf: (c === 0 || c === 7), sparse: c > 3 && c < 7, open: c === 7 ? 'prairie' : 'autre',
+    sol: { ph: a.ph, sand: a.sand, clay: a.clay, soc: a.soc }, so: a.ph == null ? 'n' : (a.ph < 5.5 ? 'a' : a.ph > 6.8 ? 'c' : 'n'),
+    L: { p: Array(46).fill(0), t: Array(46).fill(12), tn: Array(46).fill(6), off: 45 } };
+  if (c && c < 7) z.fo = t === 1 ? 'f' : t === 2 ? 'r' : 'm';
+  if (urb) z.anth = 'ville';
+  return z;
+}
+
 async function loadModel() {
   const html = read('index.html')
     .replace(/<script src="https:\/\/unpkg.com\/leaflet[^>]*><\/script>/, '')
@@ -45,9 +62,14 @@ async function loadModel() {
       const spN = Object.assign({}, sp, { so: { n: 1 }, fo: { n: 1 }, al: [0, 0, 9999, 9999] });
       return w.__score(spN, { i: -1, lat: 46, lon: 2, alt: 0, so: 'n', fo: 'n', mi: 0, nf: false, L: Object.assign({ off: 45 }, flat) }, d).sf;
     },
-    espece(spName) { const sp = SP.find(s => s.n === spName); return { gb: sp.gb.slice(), winter: !!sp.winter }; },
+    // Habitat d'un point avec le vrai score() : Ha (sol x altitude) x forêt^0,7, nul en agglomération. `over` remplace des paramètres de l'espèce (validation croisée).
+    habitat(spName, attrs, over) {
+      const sp0 = SP.find(s => s.n === spName), sp = over ? Object.assign({}, sp0, over) : sp0, z = zoneDepuis(attrs), r = w.__score(sp, z, 0);
+      return { H: z.anth ? 0 : r.Ha * Math.pow(r.fo, 0.7), Ha: r.Ha, fo: r.fo, al: r.al, so: r.sfx ? r.sfx.f : r.so };
+    },
+    espece(spName) { const sp = SP.find(s => s.n === spName); return { gb: sp.gb.slice(), winter: !!sp.winter, fo: Object.assign({}, sp.fo) }; },
     close() { w.close() },
   };
 }
 
-module.exports = { loadModel };
+module.exports = { loadModel, zoneDepuis };
