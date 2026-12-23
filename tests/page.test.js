@@ -604,6 +604,13 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   await hostPick('Coulemelle');
   check('espèce saprophyte (coulemelle) : milieu « Prairie, pelouse » avec le texte « Aucun (saprophyte) »', /Prairie, pelouse/.test(doc.querySelector('#spdl .trees').textContent) && /saprophyte/.test(doc.querySelector('#spdl .hnote').textContent));
   await hostPick(catNames[0]);
+  check('sureau et bouleau : icônes de feuille (composée pour le sureau), classe feuillus', !!TI.sureau && !!TI.bouleau && TI.sureau.c === 'f' && TI.bouleau.c === 'f' && TI.sureau.t === 'Sureau' && TI.bouleau.t === 'Bouleau' && ((TI.sureau || { s: '' }).s.match(/M/g) || []).length >= 6 && /<path d="M/.test((TI.bouleau || { s: '' }).s) && !/class="nd"/.test(((TI.sureau || {}).s || '') + ((TI.bouleau || {}).s || '')));
+  check('oreille de Judas : le sureau parmi ses arbres hôtes ; bolet rude : le bouleau seul', HT['Oreille de Judas'].includes('sureau') && HT['Bolet rude'].includes('bouleau') && HT['Bolet rude'].length === 1, JSON.stringify([HT['Oreille de Judas'], HT['Bolet rude']]));
+  await hostPick('Oreille de Judas');
+  check('fiche de l\'oreille de Judas : icône et nom « Sureau » affichés, libellé pour lecteurs d\'écran', [...doc.querySelectorAll('#spdl .trees .tree')].some(c => c.querySelector('svg') && /Sureau/.test(c.textContent)) && /Sureau/.test(doc.querySelector('#spdl .trees').getAttribute('aria-label')));
+  await hostPick('Bolet rude');
+  check('fiche du bolet rude : icône et nom « Bouleau » affichés', [...doc.querySelectorAll('#spdl .trees .tree')].some(c => c.querySelector('svg') && /Bouleau/.test(c.textContent)));
+  await hostPick(catNames[0]);
 
   console.log('Pluie des 14 derniers jours');
   w.setPoint(47.0, 4.0, false); await sleep(900);
