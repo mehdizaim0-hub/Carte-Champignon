@@ -131,10 +131,10 @@ const HOTES={
   "Vesse de loup perlée":["feuillus","coniferes"],
   "Vesse de loup géante":["herbe"],
   "Polypore soufré":["feuillus","souche"],
-  "Oreille de Judas":["feuillus","souche"],
+  "Oreille de Judas":["sureau","feuillus","souche"],
   "Sparassis crépu":["pin","coniferes"],
   "Cèpe bronzé":["chene","chataignier"],
-  "Bolet rude":["feuillus"],
+  "Bolet rude":["bouleau"],
   "Hygrophore des prés":["herbe"],
   "Coprin chevelu":["herbe"]
 };
