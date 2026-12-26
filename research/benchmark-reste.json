@@ -1,0 +1,1054 @@
+{
+ "genere": "2026-12-26",
+ "n_temoin": 12787,
+ "especes": {
+  "Trompette de la mort": {
+   "n_obs": 157,
+   "auc": {
+    "auc": 0.717,
+    "ci95": [
+     0.677,
+     0.756
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.638,
+    "ci95": [
+     0.61,
+     0.665
+    ]
+   },
+   "ecart": {
+    "delta": 0.0789,
+    "ci95": [
+     0.0522,
+     0.1041
+    ],
+    "ci99": [
+     0.0383,
+     0.1098
+    ],
+    "verdict": "supérieur"
+   },
+   "part_agglo": 0.032,
+   "ecart_sans_agglo": {
+    "delta": -0.0074,
+    "ci95": [
+     -0.0197,
+     0.0045
+    ],
+    "ci99": [
+     -0.0233,
+     0.0103
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 86,
+    "actuelle": {
+     "auc": 0.725,
+     "ci95": [
+      0.689,
+      0.758
+     ]
+    },
+    "centree": {
+     "auc": 0.802,
+     "ci95": [
+      0.764,
+      0.835
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0771,
+     "ci95": [
+      0.0555,
+      0.0982
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Pied-de-mouton": {
+   "n_obs": 185,
+   "auc": {
+    "auc": 0.659,
+    "ci95": [
+     0.607,
+     0.702
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.632,
+    "ci95": [
+     0.602,
+     0.662
+    ]
+   },
+   "ecart": {
+    "delta": 0.027,
+    "ci95": [
+     -0.0111,
+     0.065
+    ],
+    "ci99": [
+     -0.0215,
+     0.0777
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.054,
+   "ecart_sans_agglo": {
+    "delta": 0.0056,
+    "ci95": [
+     -0.0064,
+     0.0201
+    ],
+    "ci99": [
+     -0.009,
+     0.0252
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 58,
+    "actuelle": {
+     "auc": 0.62,
+     "ci95": [
+      0.556,
+      0.675
+     ]
+    },
+    "centree": {
+     "auc": 0.711,
+     "ci95": [
+      0.641,
+      0.769
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0906,
+     "ci95": [
+      0.0655,
+      0.1134
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Lactaire délicieux": {
+   "n_obs": 114,
+   "auc": {
+    "auc": 0.596,
+    "ci95": [
+     0.531,
+     0.649
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.546,
+    "ci95": [
+     0.502,
+     0.585
+    ]
+   },
+   "ecart": {
+    "delta": 0.05,
+    "ci95": [
+     0.0107,
+     0.0855
+    ],
+    "ci99": [
+     -0.0011,
+     0.0996
+    ],
+    "verdict": "supérieur"
+   },
+   "part_agglo": 0.158,
+   "ecart_sans_agglo": {
+    "delta": 0.0052,
+    "ci95": [
+     -0.0199,
+     0.0335
+    ],
+    "ci99": [
+     -0.0267,
+     0.0393
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 31,
+    "actuelle": {
+     "auc": 0.736,
+     "ci95": [
+      0.667,
+      0.795
+     ]
+    },
+    "centree": {
+     "auc": 0.797,
+     "ci95": [
+      0.738,
+      0.847
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0613,
+     "ci95": [
+      0.019,
+      0.1045
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Bolet bai": {
+   "n_obs": 318,
+   "auc": {
+    "auc": 0.631,
+    "ci95": [
+     0.591,
+     0.67
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.601,
+    "ci95": [
+     0.573,
+     0.631
+    ]
+   },
+   "ecart": {
+    "delta": 0.0296,
+    "ci95": [
+     -0.0009,
+     0.0597
+    ],
+    "ci99": [
+     -0.014,
+     0.0664
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.069,
+   "ecart_sans_agglo": {
+    "delta": -0.003,
+    "ci95": [
+     -0.012,
+     0.0073
+    ],
+    "ci99": [
+     -0.0157,
+     0.0112
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 134,
+    "actuelle": {
+     "auc": 0.75,
+     "ci95": [
+      0.711,
+      0.786
+     ]
+    },
+    "centree": {
+     "auc": 0.79,
+     "ci95": [
+      0.754,
+      0.818
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0399,
+     "ci95": [
+      0.0154,
+      0.0632
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Chanterelle en tube": {
+   "n_obs": 187,
+   "auc": {
+    "auc": 0.675,
+    "ci95": [
+     0.634,
+     0.718
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.639,
+    "ci95": [
+     0.61,
+     0.666
+    ]
+   },
+   "ecart": {
+    "delta": 0.036,
+    "ci95": [
+     -0.0026,
+     0.071
+    ],
+    "ci99": [
+     -0.0135,
+     0.0819
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.059,
+   "ecart_sans_agglo": {
+    "delta": -0.001,
+    "ci95": [
+     -0.0143,
+     0.0163
+    ],
+    "ci99": [
+     -0.0179,
+     0.0211
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 97,
+    "actuelle": {
+     "auc": 0.696,
+     "ci95": [
+      0.654,
+      0.738
+     ]
+    },
+    "centree": {
+     "auc": 0.773,
+     "ci95": [
+      0.732,
+      0.812
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0775,
+     "ci95": [
+      0.0544,
+      0.0973
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Coulemelle": {
+   "n_obs": 749,
+   "auc": {
+    "auc": 0.567,
+    "ci95": [
+     0.543,
+     0.59
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.549,
+    "ci95": [
+     0.529,
+     0.571
+    ]
+   },
+   "ecart": {
+    "delta": 0.0183,
+    "ci95": [
+     -0.0007,
+     0.0371
+    ],
+    "ci99": [
+     -0.006,
+     0.0453
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.085,
+   "ecart_sans_agglo": {
+    "delta": -0.0166,
+    "ci95": [
+     -0.0312,
+     -0.0019
+    ],
+    "ci99": [
+     -0.0368,
+     0.0028
+    ],
+    "verdict": "inférieur"
+   },
+   "saison": {
+    "n_obs": 160,
+    "actuelle": {
+     "auc": 0.75,
+     "ci95": [
+      0.715,
+      0.783
+     ]
+    },
+    "centree": {
+     "auc": 0.712,
+     "ci95": [
+      0.678,
+      0.744
+     ]
+    },
+    "ecart_centree": {
+     "delta": -0.0382,
+     "ci95": [
+      -0.0593,
+      -0.0157
+     ],
+     "verdict": "inférieur"
+    }
+   }
+  },
+  "Cèpe d'été": {
+   "n_obs": 161,
+   "auc": {
+    "auc": 0.597,
+    "ci95": [
+     0.537,
+     0.65
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.544,
+    "ci95": [
+     0.501,
+     0.585
+    ]
+   },
+   "ecart": {
+    "delta": 0.0533,
+    "ci95": [
+     0.0267,
+     0.0818
+    ],
+    "ci99": [
+     0.0204,
+     0.0941
+    ],
+    "verdict": "supérieur"
+   },
+   "part_agglo": 0.106,
+   "ecart_sans_agglo": {
+    "delta": -0.0029,
+    "ci95": [
+     -0.0222,
+     0.021
+    ],
+    "ci99": [
+     -0.0277,
+     0.0309
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 62,
+    "actuelle": {
+     "auc": 0.767,
+     "ci95": [
+      0.716,
+      0.815
+     ]
+    },
+    "centree": {
+     "auc": 0.777,
+     "ci95": [
+      0.726,
+      0.826
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0091,
+     "ci95": [
+      -0.021,
+      0.0394
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Russule charbonnière": {
+   "n_obs": 143,
+   "auc": {
+    "auc": 0.587,
+    "ci95": [
+     0.533,
+     0.632
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.576,
+    "ci95": [
+     0.533,
+     0.609
+    ]
+   },
+   "ecart": {
+    "delta": 0.0113,
+    "ci95": [
+     -0.0222,
+     0.045
+    ],
+    "ci99": [
+     -0.0303,
+     0.0539
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.077,
+   "ecart_sans_agglo": {
+    "delta": -0.0013,
+    "ci95": [
+     -0.0211,
+     0.0261
+    ],
+    "ci99": [
+     -0.0255,
+     0.0348
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 28,
+    "actuelle": {
+     "auc": 0.787,
+     "ci95": [
+      0.738,
+      0.836
+     ]
+    },
+    "centree": {
+     "auc": 0.748,
+     "ci95": [
+      0.697,
+      0.817
+     ]
+    },
+    "ecart_centree": {
+     "delta": -0.0394,
+     "ci95": [
+      -0.1036,
+      0.0404
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Bolet jaune": {
+   "n_obs": 70,
+   "auc": {
+    "auc": 0.578,
+    "ci95": [
+     0.472,
+     0.67
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.576,
+    "ci95": [
+     0.502,
+     0.638
+    ]
+   },
+   "ecart": {
+    "delta": 0.002,
+    "ci95": [
+     -0.0653,
+     0.0653
+    ],
+    "ci99": [
+     -0.0829,
+     0.0883
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.086,
+   "ecart_sans_agglo": {
+    "delta": -0.0246,
+    "ci95": [
+     -0.0413,
+     -0.0105
+    ],
+    "ci99": [
+     -0.0471,
+     -0.0061
+    ],
+    "verdict": "inférieur"
+   },
+   "saison": {
+    "n_obs": 27,
+    "actuelle": {
+     "auc": 0.839,
+     "ci95": [
+      0.778,
+      0.893
+     ]
+    },
+    "centree": {
+     "auc": 0.819,
+     "ci95": [
+      0.766,
+      0.864
+     ]
+    },
+    "ecart_centree": {
+     "delta": -0.02,
+     "ci95": [
+      -0.0657,
+      0.0345
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Pleurote en huître": {
+   "n_obs": 180,
+   "auc": {
+    "auc": 0.508,
+    "ci95": [
+     0.444,
+     0.564
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.496,
+    "ci95": [
+     0.444,
+     0.545
+    ]
+   },
+   "ecart": {
+    "delta": 0.0117,
+    "ci95": [
+     -0.0192,
+     0.0419
+    ],
+    "ci99": [
+     -0.0304,
+     0.0499
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.222,
+   "ecart_sans_agglo": {
+    "delta": 0.0159,
+    "ci95": [
+     -0.0137,
+     0.0505
+    ],
+    "ci99": [
+     -0.0235,
+     0.0612
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 46,
+    "actuelle": {
+     "auc": 0.642,
+     "ci95": [
+      0.587,
+      0.699
+     ]
+    },
+    "centree": {
+     "auc": 0.698,
+     "ci95": [
+      0.644,
+      0.745
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0557,
+     "ci95": [
+      0.0201,
+      0.0866
+     ],
+     "verdict": "supérieur"
+    }
+   }
+  },
+  "Rosé des prés": {
+   "n_obs": 113,
+   "auc": {
+    "auc": 0.525,
+    "ci95": [
+     0.459,
+     0.586
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.375,
+    "ci95": [
+     0.333,
+     0.418
+    ]
+   },
+   "ecart": {
+    "delta": 0.1503,
+    "ci95": [
+     0.0833,
+     0.2251
+    ],
+    "ci99": [
+     0.0638,
+     0.2493
+    ],
+    "verdict": "supérieur"
+   },
+   "part_agglo": 0.23,
+   "ecart_sans_agglo": {
+    "delta": 0.0577,
+    "ci95": [
+     0.0009,
+     0.1149
+    ],
+    "ci99": [
+     -0.017,
+     0.1302
+    ],
+    "verdict": "supérieur"
+   },
+   "saison": {
+    "n_obs": 12,
+    "note": "échantillon trop petit"
+   }
+  },
+  "Mousseron de la Saint-Georges": {
+   "n_obs": 47,
+   "auc": {
+    "auc": 0.521,
+    "ci95": [
+     0.434,
+     0.609
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.454,
+    "ci95": [
+     0.388,
+     0.53
+    ]
+   },
+   "ecart": {
+    "delta": 0.0664,
+    "ci95": [
+     -0.0308,
+     0.1513
+    ],
+    "ci99": [
+     -0.0679,
+     0.1821
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.149,
+   "ecart_sans_agglo": {
+    "delta": -0.0222,
+    "ci95": [
+     -0.0749,
+     0.0362
+    ],
+    "ci99": [
+     -0.0865,
+     0.0593
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 20,
+    "actuelle": {
+     "auc": 0.928,
+     "ci95": [
+      0.909,
+      0.945
+     ]
+    },
+    "centree": {
+     "auc": 0.927,
+     "ci95": [
+      0.906,
+      0.946
+     ]
+    },
+    "ecart_centree": {
+     "delta": -0.0012,
+     "ci95": [
+      -0.0254,
+      0.0247
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Marasme des oréades": {
+   "n_obs": 232,
+   "auc": {
+    "auc": 0.525,
+    "ci95": [
+     0.478,
+     0.567
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.402,
+    "ci95": [
+     0.362,
+     0.45
+    ]
+   },
+   "ecart": {
+    "delta": 0.1234,
+    "ci95": [
+     0.0668,
+     0.1774
+    ],
+    "ci99": [
+     0.052,
+     0.194
+    ],
+    "verdict": "supérieur"
+   },
+   "part_agglo": 0.241,
+   "ecart_sans_agglo": {
+    "delta": 0.086,
+    "ci95": [
+     0.0308,
+     0.1386
+    ],
+    "ci99": [
+     0.0181,
+     0.1503
+    ],
+    "verdict": "supérieur"
+   },
+   "saison": {
+    "n_obs": 69,
+    "actuelle": {
+     "auc": 0.606,
+     "ci95": [
+      0.549,
+      0.66
+     ]
+    },
+    "centree": {
+     "auc": 0.616,
+     "ci95": [
+      0.565,
+      0.667
+     ]
+    },
+    "ecart_centree": {
+     "delta": 0.0093,
+     "ci95": [
+      -0.0253,
+      0.0434
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Langue de bœuf": {
+   "n_obs": 771,
+   "auc": {
+    "auc": 0.59,
+    "ci95": [
+     0.54,
+     0.638
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.498,
+    "ci95": [
+     0.461,
+     0.536
+    ]
+   },
+   "ecart": {
+    "delta": 0.0918,
+    "ci95": [
+     0.0692,
+     0.1186
+    ],
+    "ci99": [
+     0.0653,
+     0.1252
+    ],
+    "verdict": "supérieur"
+   },
+   "part_agglo": 0.2,
+   "ecart_sans_agglo": {
+    "delta": 0.0716,
+    "ci95": [
+     0.0316,
+     0.1169
+    ],
+    "ci99": [
+     0.0211,
+     0.1317
+    ],
+    "verdict": "supérieur"
+   },
+   "saison": {
+    "n_obs": 320,
+    "actuelle": {
+     "auc": 0.838,
+     "ci95": [
+      0.825,
+      0.852
+     ]
+    },
+    "centree": {
+     "auc": 0.83,
+     "ci95": [
+      0.814,
+      0.845
+     ]
+    },
+    "ecart_centree": {
+     "delta": -0.0078,
+     "ci95": [
+      -0.0212,
+      0.0053
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Vesse de loup perlée": {
+   "n_obs": 716,
+   "auc": {
+    "auc": 0.565,
+    "ci95": [
+     0.535,
+     0.594
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.563,
+    "ci95": [
+     0.537,
+     0.584
+    ]
+   },
+   "ecart": {
+    "delta": 0.0017,
+    "ci95": [
+     -0.0119,
+     0.0154
+    ],
+    "ci99": [
+     -0.0156,
+     0.0195
+    ],
+    "verdict": "pas de preuve"
+   },
+   "part_agglo": 0.112,
+   "ecart_sans_agglo": {
+    "delta": -0.0044,
+    "ci95": [
+     -0.0162,
+     0.0105
+    ],
+    "ci99": [
+     -0.0193,
+     0.0158
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 204,
+    "actuelle": {
+     "auc": 0.793,
+     "ci95": [
+      0.768,
+      0.822
+     ]
+    },
+    "centree": {
+     "auc": 0.77,
+     "ci95": [
+      0.743,
+      0.797
+     ]
+    },
+    "ecart_centree": {
+     "delta": -0.0233,
+     "ci95": [
+      -0.0485,
+      0.0002
+     ],
+     "verdict": "pas de preuve"
+    }
+   }
+  },
+  "Vesse de loup géante": {
+   "n_obs": 64,
+   "auc": {
+    "auc": 0.507,
+    "ci95": [
+     0.425,
+     0.588
+    ]
+   },
+   "auc_oui_non": {
+    "auc": 0.398,
+    "ci95": [
+     0.33,
+     0.466
+    ]
+   },
+   "ecart": {
+    "delta": 0.1092,
+    "ci95": [
+     0.0184,
+     0.2015
+    ],
+    "ci99": [
+     -0.009,
+     0.2381
+    ],
+    "verdict": "supérieur"
+   },
+   "part_agglo": 0.219,
+   "ecart_sans_agglo": {
+    "delta": 0.0478,
+    "ci95": [
+     -0.0297,
+     0.1353
+    ],
+    "ci99": [
+     -0.048,
+     0.1628
+    ],
+    "verdict": "pas de preuve"
+   },
+   "saison": {
+    "n_obs": 15,
+    "note": "échantillon trop petit"
+   }
+  }
+ },
+ "moyennes": {
+  "habitat_vs_oui_non": {
+   "n_especes": 16,
+   "delta": 0.0538,
+   "ci95": [
+    0.0415,
+    0.0661
+   ]
+  },
+  "saison_centree": {
+   "n_especes": 14,
+   "delta": 0.0208,
+   "ci95": [
+    0.0115,
+    0.03
+   ]
+  }
+ }
+}

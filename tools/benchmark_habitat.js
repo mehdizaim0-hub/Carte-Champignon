@@ -51,8 +51,8 @@ function diff(sp, bg, A, Bs) {
   return { delta: +z.delta.toFixed(4), ci95: z.ci['0.95'], ci99: z.ci['0.99'], verdict: S.verdict(z.ci['0.95']) };
 }
 
-function lire(cellOf) {
-  const d = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'research/habitat-obs.json.gz'))));
+function lire(cellOf, fichier = 'research/habitat-obs.json.gz') {
+  const d = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, fichier))));
   const cols = d.colonnes, mk = l => Object.fromEntries(cols.map((c, i) => [c, l[i]]));
   const prep = liste => { const seen = new Set(), out = []; for (const l of liste) { const r = mk(l); if (r.alt == null || r.forest == null) continue; r.ck = cellOf(r.lat, r.lon); if (!r.ck) continue; const k = r.ck + '|' + r.y + '|' + r.m + '|' + r.d; if (seen.has(k)) continue; seen.add(k); out.push(r) } return out };
   const res = { especes: {}, temoin: { anciennes: prep(d.temoin.anciennes), nouvelles: prep(d.temoin.nouvelles) } };
@@ -161,5 +161,5 @@ async function main() {
   console.log('écrit : research/benchmark-habitat.json et .md');
 }
 
-module.exports = { pct, deriveHabitat, foldOf, lire, foretOuiNon, runHabitat, rapport, groupe, calcGroupes };
+module.exports = { auc, diff, pct, deriveHabitat, foldOf, lire, foretOuiNon, runHabitat, rapport, groupe, calcGroupes };
 if (require.main === module) main().catch(e => { console.error(e.message || e); process.exit(1) });

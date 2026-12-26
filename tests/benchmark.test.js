@@ -154,3 +154,13 @@ ok('verdicts', S.verdict([0.01, 0.05]) === 'supérieur' && S.verdict([-0.05, -0.
   const g = BH.calcGroupes(fake);
   ok('agrégation : moyennes d\'écarts finies, 3 anciennes à 0,10, 7 nouvelles à 0,02 (en échantillon) et 0,04 (hors région), 10 espèces à 0,046', Math.abs(g.H_vs_oui_non_anciennes.delta - 0.10) < 1e-9 && Math.abs(g.H_vs_oui_non_nouvelles.delta - 0.02) < 1e-9 && Math.abs(g.croisee_vs_oui_non_nouvelles.delta - 0.04) < 1e-9 && Math.abs(g.H_vs_oui_non_dix.delta - 0.044) < 1e-9 && Object.values(g).every(v => v.ci95.every(Number.isFinite)), JSON.stringify(g));
 })();
+
+(() => {
+  const BR = require('../tools/benchmark_reste.js');
+  const g = [0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 0.5, 0];                      // saison d'automne
+  const mk = (mois) => Array.from({ length: 240 }, (_, i) => ({ ck: 'm' + (i % 60), y: i % 2 ? 2024 : 2025, m: mois(i), d: 1 + (i % 27) }));
+  const sp = mk(() => 10), bg = mk(i => 1 + (i % 12)), cible = Array(12).fill(1);
+  const s = BR.saisonSeule(sp, bg, g, cible);
+  ok('saison seule : une espèce d\'octobre est bien classée par un poids d\'octobre', s.n_obs === 240 && s.actuelle.auc > 0.8, JSON.stringify(s));
+  ok('saison seule : échantillon trop petit signalé, sans AUC', BR.saisonSeule(sp.slice(0, 10), bg, g, cible).note !== undefined);
+})();
