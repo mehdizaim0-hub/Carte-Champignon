@@ -1,0 +1,33 @@
+name: Observations des espèces non testées
+on:
+  workflow_dispatch:
+  push:
+    branches: [obs-reste-run]
+    paths: [research/lancer-obs-reste.txt]
+permissions:
+  contents: write
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Collecte GBIF
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -u tools/collecte_obs_reste.py 2>&1 | tee research/obs-reste.txt
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          for f in research/obs-reste.json.gz research/obs-reste.txt; do
+            if [ -e "$f" ]; then git add -f "$f"; fi
+          done
+          git commit -m "observations GBIF des espèces non testées" || echo "rien"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
