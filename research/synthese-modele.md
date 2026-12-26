@@ -163,3 +163,11 @@ Pour les 7 nouvelles espèces, dont les paramètres viennent de ces mêmes obser
 
 Limites : le témoin n'est pas une absence ; l'effort d'observation n'est pas corrigé ; position GBIF à moins de 1 km ; la classe « clairière ou lisière » de l'appli n'est pas reconstruite ; seules 10 espèces sur 26 ont des observations enregistrées. **Aucune modification de `species.js` ni de `score()`.**
 
+
+### Habitat et saison des 16 autres espèces (26 décembre 2026)
+
+Observations collectées par `tools/collecte_obs_reste.py` (workflow `collecte-obs-reste.yml`), analyse `node tools/benchmark_reste.js` (rapport : `research/benchmark-reste.md`), même témoin que les tests précédents. **Test non indépendant** : poids de saison tirés de GBIF, habitat en partie ajusté dessus.
+
+- **Habitat** : +0,054 d'AUC [0,042 ; 0,066] contre « forêt oui / non » ; écart positif et net pour 7 espèces sur 16, pas de preuve pour les 9 autres.
+- **Saison seule, sans météo** (14 espèces, 2024-2025) : la forme actuelle classe au-dessus du hasard les 14. La centrer sur le milieu du mois gagne 0,021 [0,012 ; 0,030] en moyenne (mieux pour 6 espèces, moins bien pour la coulemelle). Non comparable au test avec météo sur les 10 premières espèces (+0,011, mitigé) ; des poids mensuels évalués sur leurs propres données favorisent sans doute la forme centrée. **Aucun changement.**
+- **Agglomération** : supprimer la règle gagnerait pour le marasme (+0,086), la langue de bœuf (+0,072) et le rosé des prés (+0,058), et perdrait un peu pour la coulemelle et le bolet jaune. Décision toujours ouverte.

@@ -1,0 +1,32 @@
+[    3 s] Craterellus cornucopioides : 191 observations utilisables
+Trompette de la mort : 191 observations 
+[    6 s] Hydnum repandum : 216 observations utilisables
+Pied-de-mouton : 216 observations 
+[    8 s] Lactarius deliciosus : 141 observations utilisables
+Lactaire délicieux : 141 observations 
+[   12 s] Imleria badia : 368 observations utilisables
+Bolet bai : 368 observations 
+[   16 s] Craterellus tubaeformis : 225 observations utilisables
+Chanterelle en tube : 225 observations 
+[   25 s] Macrolepiota procera : 963 observations utilisables
+Coulemelle : 963 observations 
+[   28 s] Boletus reticulatus : 199 observations utilisables
+Cèpe d'été : 199 observations 
+[   32 s] Russula cyanoxantha : 189 observations utilisables
+Russule charbonnière : 189 observations 
+[   33 s] Suillus luteus : 78 observations utilisables
+Bolet jaune : 78 observations 
+[   35 s] Pleurotus ostreatus : 200 observations utilisables
+Pleurote en huître : 200 observations 
+[   37 s] Agaricus campestris : 128 observations utilisables
+Rosé des prés : 128 observations 
+[   39 s] Calocybe gambosa : 53 observations utilisables
+Mousseron de la Saint-Georges : 53 observations 
+[   43 s] Marasmius oreades : 272 observations utilisables
+Marasme des oréades : 272 observations 
+[   51 s] Fistulina hepatica : 951 observations utilisables
+Langue de bœuf : 951 observations 
+[   58 s] Lycoperdon perlatum : 836 observations utilisables
+Vesse de loup perlée : 836 observations 
+[   60 s] Calvatia gigantea : 70 observations utilisables
+Vesse de loup géante : 70 observations 

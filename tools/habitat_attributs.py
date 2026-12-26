@@ -57,6 +57,11 @@ if __name__ == "__main__":
     if "--selftest" in sys.argv:
         selftest(); sys.exit(0)
     gz = lambda p: json.loads(gzip.decompress(open(os.path.join(ROOT, p), "rb").read()))
+    if "--reste" in sys.argv:                  # les espèces de research/obs-reste.json.gz (le témoin reste celui de habitat-obs.json.gz)
+        r = {"colonnes": COLS, "especes": {n: [l for l in (ligne(o) for o in v) if l] for n, v in gz("research/obs-reste.json.gz")["especes"].items()},
+             "temoin": {"anciennes": [], "nouvelles": []}}
+        with gzip.open(os.path.join(ROOT, "research/habitat-obs-reste.json.gz"), "wt", encoding="utf-8") as fh: json.dump(r, fh, ensure_ascii=False, separators=(",", ":"))
+        print("écrit : research/habitat-obs-reste.json.gz"); sys.exit(0)
     out = {"colonnes": COLS, "especes": {}, "temoin": {}}
     for tag, f in (("anciennes", "research/meteo-obs.json.gz"), ("nouvelles", "research/meteo-obs-nouvelles.json.gz")):
         d = gz(f)
