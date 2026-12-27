@@ -51,3 +51,8 @@ Entrées : `research/gbif-calibration.json` (coprin) et `research/gbif-calibrati
 - Les observations GBIF des champignons « bois » et des prairies sont très sensibles à l'effort d'observation (parcs, villes) ; la carte reste un **indice de conditions réunies**, pas une probabilité de trouver.
 - Pour le polypore soufré, l'écologie et l'identification sont confirmées par une source française, mais les mises en garde sanitaires restent appuyées par des sources nord-américaines (Missouri, Floride) ; une source française sur la comestibilité est toujours à chercher.
 - L'hygrophore des prés pousse dans des prairies en forte régression : le cueillir n'est pas neutre pour ces milieux.
+
+## Complément du 27 décembre 2026 : sosies et comestibilité
+
+- **Polypore soufré** : liste DGCCRF établie à partir de l'avis ANSES du 4 avril 2017 (« à consommer jeune », confusion avec le polypore rutilant, *Hapalopilus nidulans*) https://www.economie.gouv.fr/files/files/directions_services/dgccrf/securite/produits_alimentaires/Liste-champignons-comestibles-ANSES.pdf ; description du rutilant : https://franco.wiki/fr/Hapalopilus_rutilans.html (miroir de Wikipédia). La source française sur la comestibilité, jusqu'ici manquante, est trouvée ; la remarque « cru ou mal cuit » reste appuyée sur l'Université de Floride.
+- **Mousseron de la Saint-Georges** : même liste (confusion avec l'inocybe de Patouillard) ; syndrome à muscarine : annexe 1 du bilan ANSES 2025-VIG-0015. L'entolome livide, cité dans la fiche, n'a pas encore d'entrée dans SOSIES.
