@@ -640,6 +640,11 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('Girolle : clitocybe de l\'olivier, badge toxique, sources cliquables sécurisées', /Clitocybe de l'olivier/.test($('spsos').textContent) && !!doc.querySelector('#spsos .grav.g-toxique') && [...doc.querySelectorAll('#spsos .sosl a')].every(a => a.rel === 'noopener' && a.target === '_blank' && /^https:/.test(a.href)) && doc.querySelectorAll('#spsos .sosl a').length >= 1);
   await pick('Coulemelle');
   check('Coulemelle : amanite phalloïde signalée comme mortelle, avec le critère de la volve', !!doc.querySelector('#spsos .grav.g-mortel') && /Amanite phalloïde/.test($('spsos').textContent) && /volve/.test($('spsos').textContent));
+  await pick('Polypore soufré');
+  check('Polypore soufré : polypore rutilant signalé, avec la liste officielle en source', /Polypore rutilant/.test($('spsos').textContent) && !!doc.querySelector('#spsos .grav.g-toxique') && [...doc.querySelectorAll('#spsos .sosl a')].some(a => /economie\.gouv\.fr/.test(a.href)));
+  check('Polypore soufré : la fiche ne dit plus qu\'aucun sosie toxique n\'est décrit', !/ne décrivent pas de sosie/.test(w.__sp.find(s => s.n === 'Polypore soufré').id));
+  await pick('Mousseron de la Saint-Georges');
+  check('Mousseron de la Saint-Georges : inocybe de Patouillard signalé comme mortel', /Inocybe de Patouillard/.test($('spsos').textContent) && !!doc.querySelector('#spsos .grav.g-mortel'));
   await pick('Langue de bœuf');
   check('espèce non documentée : aucun faux « pas de sosie », message de prudence', /Aucun sosie renseigné/.test($('spsos').textContent) && /ne veut pas dire qu'il n'en existe pas/.test($('spsos').textContent) && !doc.querySelector('#spsos .sosl'));
   check('avertissement permanent dans chaque fiche : contrôle de la récolte, applications, 15', /pharmacien|association mycologique/.test($('spsos').textContent) && /applications de reconnaissance/.test($('spsos').textContent) && /15/.test($('spsos').textContent));

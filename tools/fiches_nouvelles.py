@@ -39,7 +39,7 @@ T = {
  "Polypore soufré": dict(det="le polypore soufré", du="du polypore soufré", lat="Laetiporus sulphureus", wiki="Laetiporus_sulphureus",
    hote="Feuillus vivants ou morts (chêne, saule, aulne, merisier…), plus rarement conifères ; consoles superposées sur troncs et souches",
    saison="Mai à octobre, pic en août-septembre",
-   id="Consoles imbriquées en éventail, orange vif à jaune, face inférieure jaune soufre à pores fins, sans pied, sur feuillus. À consommer jeune et bien cuit : cru ou mal cuit, il a provoqué des troubles digestifs, et certaines personnes y sont allergiques (commencer par une petite quantité). Le chapeau peut être pâle, voire blanchâtre ; en Amérique du Nord, une espèce voisine à pores blancs est décrite. Les sources consultées ne décrivent pas de sosie toxique précis, ce qui ne prouve pas qu'il n'en existe pas.",
+   id="Consoles imbriquées en éventail, orange vif à jaune, face inférieure jaune soufre à pores fins, sans pied, sur feuillus. À consommer jeune et bien cuit : cru ou mal cuit, il a provoqué des troubles digestifs, et certaines personnes y sont allergiques (commencer par une petite quantité). Le chapeau peut être pâle, voire blanchâtre ; en Amérique du Nord, une espèce voisine à pores blancs est décrite. Confusion signalée par la liste officielle française : le polypore rutilant, toxique.",
    txt="Feuillus affaiblis ou morts. Sort de mai à octobre, sans lien net avec la pluie récente (aucun signal dans les observations GBIF)."),
  "Oreille de Judas": dict(det="l'oreille de Judas", du="de l'oreille de Judas", lat="Auricularia auricula-judae", wiki="Auricularia_auricula-judae",
    hote="Surtout le sureau, aussi d'autres feuillus, sur bois mort ou mourant",
