@@ -650,6 +650,13 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
     const t = $('spsos').textContent;
     check(`${espece} : ${sosie} signalé (${g})`, t.includes(sosie) && !!doc.querySelector('#spsos .grav.g-' + g));
   }
+  for (const espece of ['Girolle', 'Coulemelle', 'Morille']) {
+    await pick(espece);
+    const t = $('spdl').textContent;
+    check(`${espece} : consigne de cuisson de l'Anses affichée, avec sa source`, /jamais crus/i.test(t) && /20 à 30 minutes/.test(t) && /15 minutes à l’eau bouillante/.test(t) && [...doc.querySelectorAll('#spdl a')].some(x => /Toxicovigilance-2025-VIG-0015/.test(x.href)));
+  }
+  await pick('Coulemelle');
+  check('Coulemelle : la fiche avertit que la taille et l\'anneau ne suffisent pas', /ne suffisent pas à écarter la lépiote des jardins/.test($('spdl').textContent));
   await pick('Langue de bœuf');
   check('espèce non documentée : aucun faux « pas de sosie », message de prudence', /Aucun sosie renseigné/.test($('spsos').textContent) && /ne veut pas dire qu'il n'en existe pas/.test($('spsos').textContent) && !doc.querySelector('#spsos .sosl'));
   check('avertissement permanent dans chaque fiche : contrôle de la récolte, applications, 15', /pharmacien|association mycologique/.test($('spsos').textContent) && /applications de reconnaissance/.test($('spsos').textContent) && /15/.test($('spsos').textContent));
