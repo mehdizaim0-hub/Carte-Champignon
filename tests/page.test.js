@@ -645,6 +645,11 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('Polypore soufré : la fiche ne dit plus qu\'aucun sosie toxique n\'est décrit', !/ne décrivent pas de sosie/.test(w.__sp.find(s => s.n === 'Polypore soufré').id));
   await pick('Mousseron de la Saint-Georges');
   check('Mousseron de la Saint-Georges : inocybe de Patouillard signalé comme mortel', /Inocybe de Patouillard/.test($('spsos').textContent) && !!doc.querySelector('#spsos .grav.g-mortel'));
+  for (const [espece, sosie, g] of [["Coulemelle", "Lépiote des jardins", "toxique"], ["Marasme des oréades", "Lépiote de Josserand", "mortel"], ["Marasme des oréades", "Galère marginée", "mortel"], ["Mousseron de la Saint-Georges", "Entolome livide", "toxique"], ["Girolle", "Faux clitocybe lumineux", "toxique"], ["Chanterelle en tube", "Faux clitocybe lumineux", "toxique"], ["Vesse de loup perlée", "Sclérodermes", "toxique"], ["Rosé des prés", "Amanite phalloïde", "mortel"]]) {
+    await pick(espece);
+    const t = $('spsos').textContent;
+    check(`${espece} : ${sosie} signalé (${g})`, t.includes(sosie) && !!doc.querySelector('#spsos .grav.g-' + g));
+  }
   await pick('Langue de bœuf');
   check('espèce non documentée : aucun faux « pas de sosie », message de prudence', /Aucun sosie renseigné/.test($('spsos').textContent) && /ne veut pas dire qu'il n'en existe pas/.test($('spsos').textContent) && !doc.querySelector('#spsos .sosl'));
   check('avertissement permanent dans chaque fiche : contrôle de la récolte, applications, 15', /pharmacien|association mycologique/.test($('spsos').textContent) && /applications de reconnaissance/.test($('spsos').textContent) && /15/.test($('spsos').textContent));

@@ -55,10 +55,14 @@ const SOURCES={
   comest:{t:"DGCCRF : liste des champignons comestibles établie à partir de l'avis ANSES du 4 avril 2017",u:"https://www.economie.gouv.fr/files/files/directions_services/dgccrf/securite/produits_alimentaires/Liste-champignons-comestibles-ANSES.pdf"},
   tox2024:{t:"ANSES : intoxications par des champignons, bilan juillet-décembre 2024",u:"https://www.anses.fr/system/files/Toxicovigilance-2025-VIG-0015-RA.pdf"},
   rutilans:{t:"Wikipédia : polypore rutilant (Hapalopilus rutilans)",u:"https://franco.wiki/fr/Hapalopilus_rutilans.html"},
+  jmcoul:{t:"Jardiner Malin (site de jardinage) : la coulemelle et ses confusions",u:"https://www.jardiner-malin.fr/fiche/coulemelle-lepiote-elevee.html"},
+  jmgeorges:{t:"Jardiner Malin (site de jardinage) : le tricholome de la Saint-Georges et ses confusions",u:"https://www.jardiner-malin.fr/fiche/tricholome-de-la-saint-georges.html"},
   smartchampi:{t:"Smart Champi (Université de Rouen) : fiche Boletus aereus (2021)",u:"https://smartchampi.univ-rouen.fr/sites/smartchampi.univ-rouen.fr/files/atoms/files/boletus_aereus_juin2021.pdf"}
 };
 const OEUF={n:"Jeunes amanites (stade « œuf »)",g:"mortel",c:"Cueillies avant l'ouverture du voile, elles peuvent être prises pour d'autres champignons.",s:["phallo"]};
 const CLITO={n:"Clitocybe de l'olivier",g:"toxique",c:"Confusion la plus fréquente en 2024 : troubles digestifs parfois sévères, déshydratation. Les chanterelles ont des plis sous le chapeau, pas de vraies lames.",s:["ordre","canada","vapko"]};
+const ILLUDENS={n:"Faux clitocybe lumineux",g:"toxique",c:"Relevé par les centres antipoison parmi les champignons cueillis à la place de girolles ou de chanterelles. Aucun critère visuel n'est sourcé ici : faire vérifier en cas de doute.",s:["tox2024"]};
+
 // Confusions listées par VAPKO comme « valables pour tout le groupe » des bolets (cèpes, bolet du bouleau, bolet jaune, bolet bai...).
 const GROUPE_BOLETS=[
   {n:"Bolet de Satan",g:"toxique",c:"Pores et tubes qui virent au rouge, réseau rouge sur le pied, chair qui bleuit ; provoque des troubles digestifs (syndrome résinoïdien).",s:["vapko","praticien"]},
@@ -68,20 +72,22 @@ const GROUPE_BOLETS=[
   {n:"Amanite tue-mouches (jeune, encore fermée)",g:"toxique",c:"Souvent confondue avec un jeune bolet tant qu'elle est fermée ; sa cuticule est orange à la coupe.",s:["vapko"]}
 ];
 const SOSIES={
-  "Girolle":[CLITO],
-  "Chanterelle en tube":[CLITO],
+  "Girolle":[CLITO,ILLUDENS],
+  "Chanterelle en tube":[CLITO,ILLUDENS],
   "Coulemelle":[
+    {n:"Lépiote des jardins",g:"toxique",c:"Chlorophyllum brunneum, relevée par les centres antipoison à la place de coulemelles. Taille proche de la coulemelle, chapeau plus clair et moins écailleux, anneau simple : la taille ne suffit pas à l'écarter.",s:["tox2024","jmcoul"]},
     {n:"Amanite phalloïde",g:"mortel",c:"Atteinte du foie, parfois mortelle. Toxines non détruites par la cuisson, symptômes tardifs (plus de 6 h après le repas). Déterrer le pied entier : une volve (sac blanc) à la base signale une amanite.",s:["anses","phallo","sone"]},
     {n:"Certaines petites lépiotes",g:"mortel",c:"Contiennent les mêmes toxines que l'amanite phalloïde.",s:["phallo"]}
   ],
   "Rosé des prés":[
+    {n:"Amanite phalloïde",g:"mortel",c:"La liste officielle la signale comme confusion possible du rosé des prés. Atteinte du foie, symptômes retardés (6 à 24 h).",s:["comest","tox2024"]},
     {n:"Agaric jaunissant",g:"toxique",c:"Troubles gastro-intestinaux ; souvent confondu avec le rosé des prés.",s:["sone"]},
     {n:"Amanites blanches (vireuse, printanière)",g:"mortel",c:"Blanches, elles peuvent être prises pour un rosé des prés.",s:["futura","phallo"]}
   ],
   "Russule charbonnière":[
     {n:"Amanite phalloïde (formes vertes)",g:"mortel",c:"Elle est souvent prise pour une coulemelle, une russule charbonnière ou un rosé des prés, et ne ressemble pas toujours à l'image qu'on s'en fait.",s:["futura","sone"]}
   ],
-  "Vesse de loup perlée":[Object.assign({},OEUF,{c:"Récoltées à l'état d'œuf, elles peuvent être prises pour des vesses-de-loup. Couper chaque vesse en deux : l'intérieur d'une vraie vesse est blanc, ferme et homogène.",s:["phallo","laval"]})],
+  "Vesse de loup perlée":[{n:"Sclérodermes",g:"toxique",c:"Un cas grave relevé par les centres antipoison chez une personne qui cherchait des vesses de loup. Couper chaque exemplaire en deux et écarter toute chair qui n'est pas entièrement blanche.",s:["tox2024"]},Object.assign({},OEUF,{c:"Récoltées à l'état d'œuf, elles peuvent être prises pour des vesses-de-loup. Couper chaque vesse en deux : l'intérieur d'une vraie vesse est blanc, ferme et homogène.",s:["phallo","laval"]})],
   "Vesse de loup géante":[Object.assign({},OEUF,{c:"Récoltées à l'état d'œuf, elles peuvent être prises pour des vesses-de-loup. Couper chaque vesse en deux : l'intérieur d'une vraie vesse est blanc, ferme et homogène.",s:["phallo","laval"]})],
   "Morille":[
     {n:"Gyromitre",g:"toxique",c:"Chapeau contourné et plissé, sans alvéoles ; pied et chapeau non entièrement creux. Couper la morille en deux : tout doit être creux.",s:["vapko","canada"]}
@@ -97,6 +103,8 @@ const SOSIES={
     OEUF
   ],
   "Marasme des oréades":[
+    {n:"Lépiote de Josserand",g:"mortel",c:"Relevée dans le groupe « mousserons et faux-mousserons » des centres antipoison. Atteinte du foie, symptômes retardés (6 à 24 h). Aucun critère visuel n'est sourcé ici.",s:["tox2024"]},
+    {n:"Galère marginée",g:"mortel",c:"Relevée dans le groupe « mousserons et faux-mousserons » des centres antipoison. Atteinte du foie, symptômes retardés (6 à 24 h). Aucun critère visuel n'est sourcé ici.",s:["tox2024"]},
     {n:"Clitocybes blancs (ex. clitocybe blanchi)",g:"toxique",c:"Poussent aussi dans l'herbe ; provoquent le syndrome muscarinien.",s:["sone"]},
     {n:"Inocybes (ex. inocybe fastigié)",g:"toxique",c:"Confusion possible dans les pelouses.",s:["sone"]}
   ]
@@ -107,6 +115,7 @@ const SOSIES={
     {n:"Polypore rutilant",g:"toxique",c:"Petite console molle brun cannelle, qui devient violette au contact de la potasse. Atteinte du système nerveux, symptômes retardés (environ 12 h), urines violettes.",s:["comest","rutilans"]}
   ],
   "Mousseron de la Saint-Georges":[
+    {n:"Entolome livide",g:"toxique",c:"Troubles digestifs (30 min à 3 h). Chapeau plus gris, lames jaunes puis roses, odeur désagréable, surtout en été et en automne : la saison ne suffit pas à l'écarter.",s:["tox2024","jmgeorges"]},
     {n:"Inocybe de Patouillard",g:"mortel",c:"Classé par la liste officielle parmi les confusions aux effets graves voire mortels. Syndrome à muscarine : sueurs, troubles digestifs, cœur ralenti, 15 min à 2 h après le repas.",s:["comest","tox2024"]}
   ],
   "Coprin chevelu":[
