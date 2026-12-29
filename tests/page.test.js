@@ -84,6 +84,18 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   const risky = SPs.filter(sp => /Confusion|Écarter|Toxique|toxique|mortel/.test(sp.id)).length;
   check('mises en garde dans les fiches des espèces à sosies dangereux', risky >= 10, String(risky));
 
+  {
+    const carte = $('map'), touche = (el, key) => el.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+    w.__map().setView([47.5, 3.0], 8, { animate: false });
+    st.pt = null; touche(carte.querySelector('button, a'), 'Enter');
+    check('clavier : Entrée sur un bouton de la carte ne choisit pas de point', st.pt === null);
+    touche(carte, 'Enter'); await sleep(300);
+    const c = w.__map().getCenter();
+    check('clavier : Entrée sur la carte ouvre le point au centre', !!st.pt && Math.abs(st.pt.lat - c.lat) < 1e-6 && Math.abs(st.pt.lon - c.lng) < 1e-6);
+    st.pt = null; touche(carte, ' '); await sleep(300);
+    check('clavier : Espace aussi', !!st.pt);
+    check('clavier : la carte est focalisable et son libellé donne le mode d\'emploi', carte.tabIndex === 0 && /Entrée/.test(carte.getAttribute('aria-label')));
+  }
   // espèce toxique : signalée partout, jamais recommandée
   const tox = SPs.filter(sp => sp.toxic), ti = SPs.findIndex(sp => sp.toxic);
   if (tox.length) {
