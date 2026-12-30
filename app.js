@@ -766,6 +766,9 @@ function render(){
 }
 // ---------- Fiche espèce : photo Wikipédia/Wikimedia Commons (licence libre, auteur crédité) ----------
 const PHOTOS={};
+// Les photos attendent le premier affichage de la météo, pour ne pas le ralentir sur une connexion lente.
+// Si la météo ne vient pas, elles partent quand même (fin de loadLive, ou 15 s).
+let photosOk;const APRES_METEO=new Promise(r=>{photosOk=r;setTimeout(r,15000)});
 function renderSpecies(){
   const sp=SP[st.sp];
   renderSosies(sp);
@@ -784,6 +787,7 @@ function renderSpecies(){
 }
 async function loadPhoto(sp){
   const J=async(u)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+  await APRES_METEO;
   try{
     let j=await J("https://fr.wikipedia.org/api/rest_v1/page/summary/"+sp.wiki);
     if(!(j.thumbnail&&j.thumbnail.source))j=await J("https://en.wikipedia.org/api/rest_v1/page/summary/"+sp.wiki);   // repli : page anglaise
@@ -1698,6 +1702,7 @@ async function loadLive(){
     st.pt=null;st.ptZ=null;
     buildHeat();indexCells();
     render();
+    setTimeout(photosOk,0);   // après ce rendu : la météo est à l'écran
     await Promise.all([loadForets(),loadMasks(),loadSol(),loadRelief(),loadGbif()]);
     applySol();
     applyRelief();
@@ -1756,5 +1761,5 @@ if(typeof L=="undefined"){
   $("map").innerHTML='<p style="padding:20px;color:var(--mute)">La bibliothèque de carte (Leaflet) n\'a pas pu être chargée. Vérifiez la connexion internet puis rechargez la page.</p>';
   build();render=()=>{};
 }else{
-  initMap();build();loadPrefs();buildHeat();render();loadLive();
+  initMap();build();loadPrefs();buildHeat();render();loadLive().finally(photosOk);
 }

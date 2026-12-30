@@ -36,6 +36,7 @@ const files = { 'data.json': 'data.json', 'terrain.json': 'terrain.json', 'foret
 const fresh = j => { const past = Math.max(1, j.cells[0][3].length - 8), d = new Date(); d.setDate(d.getDate() - past); j.start = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); j.generated = new Date().toISOString(); return j; };
 w.fetch = async u => {
   u = String(u);
+  if (/wikipedia\.org|wikimedia\.org/.test(u)) (w.__photos = w.__photos || []).push(/Météo réelle/.test((w.document.getElementById('status') || {}).textContent || ''));
   for (const k in files) if (u.endsWith(k)) return { ok: true, status: 200, json: async () => (k === 'data.json' ? fresh(JSON.parse(read(files[k]))) : JSON.parse(read(files[k]))) };
   if (u.includes('wikipedia.org/api/rest_v1')) return { ok: true, json: async () => ({ thumbnail: { source: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Boletus_edulis_0.jpg/330px-Boletus_edulis_0.jpg?x=1' } }) };
   if (u.includes('commons.wikimedia.org/w/api.php')) return { ok: true, json: async () => ({ query: { pages: { 1: { imageinfo: [{ extmetadata: { Artist: { value: '<a>Auteur Test</a>' }, LicenseShortName: { value: 'CC BY 4.0' } } }] } } } }) };
@@ -55,6 +56,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   await sleep(3000);
   const st = w.__st;
   console.log('Chargement');
+  check('photos demandées seulement après l\'affichage de la météo', (w.__photos || []).length > 0 && w.__photos.every(Boolean), JSON.stringify((w.__photos || []).slice(0, 6)));
   check('données quotidiennes chargées (2400+ mailles)', st.live && st.live.length > 2400, String(st.live && st.live.length));
   check('forêt fine chargée', !!w.__fine());
   check('bandeau de fraîcheur affiché', /Météo réelle|anciennes/.test(txt('status')), txt('status'));
