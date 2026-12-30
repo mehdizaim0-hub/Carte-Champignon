@@ -66,7 +66,7 @@ def main():
         for nom, net in PROFILS:
             lines.append("\n=== %s ===" % nom)
             try:
-                ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="fr-FR", is_mobile=True, has_touch=True)
+                ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="fr-FR", is_mobile=True, has_touch=True, service_workers="block")
                 page = ctx.new_page(); cdp = ctx.new_cdp_session(page)
                 events = {}
                 cdp.send("Network.enable")

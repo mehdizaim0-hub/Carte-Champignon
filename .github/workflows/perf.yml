@@ -15,7 +15,7 @@ jobs:
       - run: python3 -m pip install --break-system-packages playwright && python3 -m playwright install --with-deps chromium
       - name: Mesure
         shell: bash
-        run: python3 -u tests/perf.py "https://mehdizaim0-hub.github.io/Carte-Champignon/" 2>&1 | tee research/perf-loading.txt
+        run: for i in 1 2 3; do python3 -u tests/perf.py "https://mehdizaim0-hub.github.io/Carte-Champignon/"; done 2>&1 | tee research/perf-loading.txt
       - name: Enregistrer
         if: always()
         run: |
