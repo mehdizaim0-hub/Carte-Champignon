@@ -279,3 +279,6 @@ html[data-sheet="full"] #maplegend{display:none}
 .calopt::before{content:"";position:absolute;left:12px;top:13px;width:13px;height:13px;border-radius:50%;border:2px solid var(--mute);box-sizing:border-box}
 .calopt[aria-checked="true"]{background:rgba(76,29,149,.12)}
 .calopt[aria-checked="true"]::before{background:#4c1d95;border-color:#4c1d95}
+/* Carte au clavier : contour et viseur au centre, seulement quand le focus vient du clavier */
+#map:focus-visible{outline:3px solid #4c1d95;outline-offset:-3px}
+#map:focus-visible::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-14px 0 0 -14px;border:3px solid #4c1d95;border-radius:50%;box-shadow:0 0 0 2px #fff;z-index:800;pointer-events:none}

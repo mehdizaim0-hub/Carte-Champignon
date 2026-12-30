@@ -278,6 +278,9 @@ function initMap(){
   addCalqueCtl();
   initDots();
   map.on("click",e=>setPoint(e.latlng.lat,e.latlng.lng,false));
+  map.getContainer().addEventListener("keydown",e=>{   // au clavier : flèches et +/- viennent de Leaflet, Entrée ou Espace choisit le point sous le viseur
+    if(e.target!==e.currentTarget||e.repeat||(e.key!=="Enter"&&e.key!==" "))return;
+    e.preventDefault();const c=map.getCenter();setPoint(c.lat,c.lng,false)});
   map.on("zoomend",drawOutline);
   map.on("zoomend",applyBounds);
   map.on("moveend",scheduleNow);
