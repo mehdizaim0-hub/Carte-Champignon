@@ -291,3 +291,5 @@ html[data-sheet="full"] #maplegend{display:none}
 .spalerte b{color:#8c0f15;font-size:16px}
 .spalerte button{min-height:44px;border:0;border-radius:10px;background:#8c0f15;color:#fff;font:600 14px system-ui,sans-serif}
 #spimg{max-height:220px;object-fit:cover}
+#favlab{position:absolute;z-index:1000;top:60px;left:56px;padding:3px 8px;border-radius:8px;background:#fbf9f1;color:#222a1c;font:600 13px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
+#favlab[hidden]{display:none}

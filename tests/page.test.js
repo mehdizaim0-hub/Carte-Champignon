@@ -678,6 +678,17 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('vignette : nom de l\'espèce affiché', /class="nm">[^<]+</.test(w.iconFor(0, 65).options.html));
   await pick('Langue de bœuf');
   check('alerte sans sosie documenté : ne rassure pas', /Aucun sosie documenté/.test($('spalerte').textContent) && /ne prouve pas/.test($('spalerte').textContent));
+  {
+    await pick('Coulemelle');
+    const moi = w.__sp.findIndex(s => s.n === 'Coulemelle'), autre = (moi + 1) % w.__sp.length, vu = () => !!$('favlab') && !$('favlab').hidden;
+    w.placeIcons([{ lat: 47, lng: 3, i: autre, sc: 60 }]);
+    check('étiquette : affichée quand les vignettes montrent d\'autres espèces', vu() && /Autres espèces favorables/.test($('favlab').textContent));
+    w.placeIcons([{ lat: 47, lng: 3, i: moi, sc: 60 }]);
+    check('étiquette : masquée quand l\'espèce choisie a une vignette', !vu());
+    w.placeIcons([]);
+    check('étiquette : masquée sans vignette', !vu());
+    w.renderIcons();
+  }
   await pick('Langue de bœuf');
   check('espèce non documentée : aucun faux « pas de sosie », message de prudence', /Aucun sosie renseigné/.test($('spsos').textContent) && /ne veut pas dire qu'il n'en existe pas/.test($('spsos').textContent) && !doc.querySelector('#spsos .sosl'));
   check('avertissement permanent dans chaque fiche : contrôle de la récolte, applications, 15', /pharmacien|association mycologique/.test($('spsos').textContent) && /applications de reconnaissance/.test($('spsos').textContent) && /15/.test($('spsos').textContent));
