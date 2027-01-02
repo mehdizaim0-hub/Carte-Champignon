@@ -341,6 +341,14 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('option « Icônes… » recochée : choix mémorisé', JSON.parse(w.localStorage.getItem('cm:v1') || '{}').icons === true);
   w.placeIcons([]); check('aucune icône quand aucune zone ne se démarque', ics().length === 0);
   w.scheduleIcons = origSched;
+  w.__st.choisi = false;
+  check('vignettes par défaut : aucune n\'est en mode « indice seul »', w.computeIcons().every(c => !c.seul));
+  doc.querySelector('#chips button[data-i="' + spBefore + '"]').click(); await sleep(300);
+  check('espèce choisie : seuls ses indices, sans photo', w.__st.choisi === true && w.computeIcons().every(c => c.seul && c.i === spBefore && c.sc >= 55));
+  const seul = w.iconFor(spBefore, 72, true).options.html;
+  check('indice seul : le nombre, sans photo, ni nom, ni « /100 »', /class="ix">72</.test(seul) && /spicon seul/.test(seul) && !/<img|class="nm"|class="ini"/.test(seul));
+  $('sphaut').value = ''; $('sphaut').dispatchEvent(new w.Event('change')); await sleep(300);
+  check('retour aux vignettes depuis le sélecteur', w.__st.choisi === false && $('sphaut').value === String(spBefore));
   w.renderIcons(); await sleep(300);
   check('calcul réel : au plus 14 icônes, chacune avec un indice >= 55 (« bon » au moins)', ics().length <= 14 && ics().every(e => +e.querySelector('.ix').textContent >= 55), String(ics().length) + ' icône(s) : ' + ics().map(e => e.querySelector('.ix').textContent).join(','));
   check('icônes : jamais bloquées quand le navigateur ne sait pas mesurer le recouvrement (jsdom)', w.iconBlocked(100, 100) === false);
@@ -674,7 +682,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   await pick('Coulemelle');
   check('alerte en tête de fiche : sosie mortel nommé, avant la photo', /Sosies? mortels? : .*Amanite phalloïde/.test($('spalerte').textContent) && !!($('spalerte').compareDocumentPosition($('spimg')) & 4));
   check('alerte : les autres confusions restent possibles', /D’autres confusions restent possibles/.test($('spalerte').textContent));
-  check('sélecteur sur la carte : suit l\'espèce choisie, toutes les espèces proposées', $('sphaut').value !== '' && $('sphaut').selectedOptions[0].textContent === 'Coulemelle' && $('sphaut').options.length === w.__sp.length);
+  check('sélecteur sur la carte : suit l\'espèce choisie, toutes les espèces proposées', $('sphaut').value !== '' && $('sphaut').selectedOptions[0].textContent === 'Coulemelle' && $('sphaut').options.length === w.__sp.length + 1);
   check('vignette : nom de l\'espèce affiché', /class="nm">[^<]+</.test(w.iconFor(0, 65).options.html));
   await pick('Langue de bœuf');
   check('alerte sans sosie documenté : ne rassure pas', /Aucun sosie documenté/.test($('spalerte').textContent) && /ne prouve pas/.test($('spalerte').textContent));

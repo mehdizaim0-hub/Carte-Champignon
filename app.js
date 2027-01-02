@@ -279,8 +279,8 @@ function initMap(){
   initDots();
   map.on("click",e=>setPoint(e.latlng.lat,e.latlng.lng,false));
   {const sel=document.createElement("select");sel.id="sphaut";sel.setAttribute("aria-label","Espèce affichée");   // choix de l'espèce directement sur la carte
-   SP.forEach((s,i)=>sel.add(new Option(s.n,i)));sel.value=st.sp;
-   sel.onchange=()=>{const b=document.querySelector('#chips button[data-i="'+sel.value+'"]');if(b)b.click()};
+   SP.forEach((s,i)=>sel.add(new Option(s.n,i)));sel.add(new Option("↩ Revenir aux vignettes",""));sel.value=st.sp;
+   sel.onchange=()=>{if(sel.value===""){st.choisi=false;sel.value=st.sp;renderIcons();return}const b=document.querySelector('#chips button[data-i="'+sel.value+'"]');if(b)b.click()};
    L.DomEvent.disableClickPropagation(sel);L.DomEvent.disableScrollPropagation(sel);map.getContainer().appendChild(sel)}
   {const d=document.createElement("div");d.id="favlab";d.textContent="Autres espèces favorables";d.hidden=true;map.getContainer().appendChild(d)}
   map.getContainer().addEventListener("keydown",e=>{   // au clavier : flèches et +/- viennent de Leaflet, Entrée ou Espace choisit le point sous le viseur
@@ -688,7 +688,7 @@ function build(){
   Z.forEach((z,i)=>z.i=i);
   const GR=[["foret","En forêt"],["prairie","Prairies et lisières"],["bois","Sur bois"]];
   $("chips").innerHTML=GR.map(([k,l])=>`<span class="glab">${l}</span>`+SP.map((s,i)=>s.grp==k?`<button aria-pressed="${i==st.sp}" data-i="${i}"${s.toxic?' class="tox" title="Espèce toxique"':""}>${s.n}${s.toxic?' <span aria-hidden="true">⚠</span><span class="sr"> (toxique)</span>':""}</button>`:"").join("")).join("");
-  $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.sp=+b.dataset.i;render()};
+  $("chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.sp=+b.dataset.i;st.choisi=true;render();scheduleIcons()};
   $("mode").onchange=e=>{st.mode=e.target.value;render()};
   $("optIcons").onchange=e=>{st.icons=e.target.checked;savePrefs();renderIcons()};
   $("gray").onchange=e=>{$("map").classList.toggle("gray",e.target.checked);savePrefs()};
@@ -1232,6 +1232,10 @@ function zoneRows(lat,lng,d){   // indice du jour d pour chaque espèce non toxi
   SP.forEach((s,i)=>{if(s.toxic)return;try{rows.push({i,sc:score(s,z,d).sc})}catch(e){}});
   rows.sort((x,y)=>y.sc-x.sc);return rows;
 }
+function indiceChoisi(lat,lng,d){   // espèce choisie : son seul indice, s'il atteint le même seuil que les vignettes
+  const z=makeZone(lat,lng);if(z.anth)return null;
+  try{const sc=score(SP[st.sp],z,d).sc;return sc>=STAND_MIN?{i:st.sp,sc}:null}catch(e){return null}
+}
 function iconBlocked(x,y){   // une icône ne doit pas passer sous un contrôle de la carte, la légende ou le bandeau (le tiroir mobile est déjà exclu par `vis`)
   if(!map)return false;
   const r=map.getContainer().getBoundingClientRect(),cx=r.left+x,cy=r.top+y,h=27;
@@ -1249,17 +1253,18 @@ function computeIcons(sub){
       const x=x0+(sx+.5)*tile/SUB,y=y0+(sy+.5)*tile/SUB;if(y>vis-ICON_MARGIN||x>sz.x-ICON_MARGIN||x<ICON_MARGIN||y<ICON_MARGIN)continue;   // jamais coupée par un bord
       const p=map.containerPointToLatLng([x,y]);
       if(!(p.lat>=41&&p.lat<=51.5&&p.lng>=-5.5&&p.lng<=10))continue;
-      const t=standout(zoneRows(p.lat,p.lng,st.day));
-      if(t)here.push({lat:p.lat,lng:p.lng,i:t.i,sc:t.sc,x,y});
+      const seul=st.choisi&&st.view!=="all",t=seul?indiceChoisi(p.lat,p.lng,st.day):standout(zoneRows(p.lat,p.lng,st.day));
+      if(t)here.push({lat:p.lat,lng:p.lng,i:t.i,sc:t.sc,seul,x,y});
     }
     here.sort((a,b)=>b.sc-a.sc);
     const ok=here.find(c=>!iconBlocked(c.x,c.y));if(ok)cand.push(ok);
   }
   cand.sort((a,b)=>b.sc-a.sc);const out=[];                      // pas de chevauchement : on garde les meilleurs, à ICON_MIN_DIST pixels au moins les uns des autres
   for(const c of cand){if(out.length>=ICON_MAX)break;if(out.every(o=>Math.hypot(o.x-c.x,o.y-c.y)>=ICON_MIN_DIST))out.push(c)}
-  return out.map(o=>({lat:o.lat,lng:o.lng,i:o.i,sc:o.sc}));
+  return out.map(o=>({lat:o.lat,lng:o.lng,i:o.i,sc:o.sc,seul:o.seul}));
 }
-function iconFor(i,sc){
+function iconFor(i,sc,seul){
+  if(seul)return L.divIcon({className:"",iconSize:[48,48],iconAnchor:[24,24],html:`<div class="spicon seul"><span class="ix">${sc}</span></div>`});
   const s=SP[i],P=PHOTOS[i],ini=s.n.split(/[\s'’-]+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join("").toUpperCase()||s.n[0];
   const face=P&&P.thumb?`<img src="${P.thumb}" alt="" draggable="false">`:`<span class="ini" aria-hidden="true">${ini}</span>`;
   return L.divIcon({className:"",iconSize:[48,48],iconAnchor:[24,24],html:`<div class="spicon l${spLevel(sc)}">${face}<span class="ix">${sc}</span><span class="nm">${s.n}</span></div>`});
@@ -1269,12 +1274,12 @@ function placeIcons(cands){
   const lab=$("favlab");if(lab)lab.hidden=!map||!cands||!cands.length||cands.some(c=>c.i===st.sp);   // les vignettes montrent d'autres espèces : le dire
   if(!map||!cands||!cands.length)return;
   iconLayer=L.layerGroup(cands.map(c=>{
-    const s=SP[c.i],lab=s.n+" : indice de conditions favorables "+c.sc+" sur 100",m=L.marker([c.lat,c.lng],{icon:iconFor(c.i,c.sc),title:lab,keyboard:true,riseOnHover:true,zIndexOffset:500});
+    const s=SP[c.i],lab=s.n+" : indice de conditions favorables "+c.sc+" sur 100",m=L.marker([c.lat,c.lng],{icon:iconFor(c.i,c.sc,c.seul),title:lab,keyboard:true,riseOnHover:true,zIndexOffset:500});
     m.on("add",()=>{const e=m.getElement();if(e){e.setAttribute("aria-label",lab);e.setAttribute("role","button")}});
-    m.on("click",()=>{const t=document.querySelector('#chips button[data-i="'+c.i+'"]');if(t)t.click()});
+    m.on("click",()=>{if(c.seul){setPoint(c.lat,c.lng,false);return}const t=document.querySelector('#chips button[data-i="'+c.i+'"]');if(t)t.click()});
     return m;
   })).addTo(map);
-  cands.forEach(c=>{if(PHOTOS[c.i]===undefined&&!PHOTO_REQ[c.i]){PHOTO_REQ[c.i]=1;loadPhoto(SP[c.i]).then(p=>{PHOTOS[c.i]=p;scheduleIcons()})}});
+  cands.forEach(c=>{if(!c.seul&&PHOTOS[c.i]===undefined&&!PHOTO_REQ[c.i]){PHOTO_REQ[c.i]=1;loadPhoto(SP[c.i]).then(p=>{PHOTOS[c.i]=p;scheduleIcons()})}});
 }
 function renderIcons(){placeIcons(computeIcons())}
 function scheduleIcons(){clearTimeout(st.icT);st.icT=setTimeout(renderIcons,350)}

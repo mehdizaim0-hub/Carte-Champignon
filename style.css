@@ -293,3 +293,7 @@ html[data-sheet="full"] #maplegend{display:none}
 #spimg{max-height:220px;object-fit:cover}
 #favlab{position:absolute;z-index:1000;top:60px;left:56px;padding:3px 8px;border-radius:8px;background:#fbf9f1;color:#222a1c;font:600 13px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
 #favlab[hidden]{display:none}
+/* Espèce choisie : l'indice seul, en gras, lisible sur tous les fonds */
+.spicon.seul{display:flex;align-items:center;justify-content:center}
+.spicon.seul .ix{position:static;background:none;box-shadow:none;border:0;color:#1f1b16;font:800 22px/1 system-ui,sans-serif;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff}
+.spicon.seul .ix::after{content:none}
