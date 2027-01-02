@@ -282,3 +282,12 @@ html[data-sheet="full"] #maplegend{display:none}
 /* Carte au clavier : contour et viseur au centre, seulement quand le focus vient du clavier */
 #map:focus-visible{outline:3px solid #4c1d95;outline-offset:-3px}
 #map:focus-visible::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-14px 0 0 -14px;border:3px solid #4c1d95;border-radius:50%;box-shadow:0 0 0 2px #fff;z-index:800;pointer-events:none}
+/* Espèce sur la carte, nom sous les vignettes, alerte sosies en tête de fiche */
+#sphaut{position:absolute;z-index:1000;top:10px;left:56px;width:min(260px,calc(100% - 120px));min-height:44px;padding:0 12px;border:1px solid #b9b49c;border-radius:12px;background:#fbf9f1;color:#222a1c;font:700 16px system-ui,sans-serif;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.spicon .ix::after{content:"/100";font-weight:400}
+.spicon .nm{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:6px;background:#fff;color:#1f1b16;font:600 11px/16px system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.spalerte{display:flex;flex-direction:column;gap:6px;margin:10px;padding:12px;border:1px solid #b9b49c;border-radius:12px;font-size:14px}
+.spalerte.danger{border:2px solid #a8161d;background:#fbe9e7;color:#222a1c}
+.spalerte b{color:#8c0f15;font-size:16px}
+.spalerte button{min-height:44px;border:0;border-radius:10px;background:#8c0f15;color:#fff;font:600 14px system-ui,sans-serif}
+#spimg{max-height:220px;object-fit:cover}
