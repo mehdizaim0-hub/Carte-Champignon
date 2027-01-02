@@ -347,6 +347,7 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   check('espèce choisie : seuls ses indices, sans photo', w.__st.choisi === true && w.computeIcons().every(c => c.seul && c.i === spBefore && c.sc >= 55));
   const seul = w.iconFor(spBefore, 72, true).options.html;
   check('indice seul : le nombre, sans photo, ni nom, ni « /100 »', /class="ix">72</.test(seul) && /spicon seul/.test(seul) && !/<img|class="nm"|class="ini"/.test(seul));
+  check('indice seul : même valeur que la vue affichée (et non celle du jour)', w.eval(`['day','dur','best','hab'].every(v=>{const av=st.view;st.view=v;let ok=true;for(let la=43;la<=50;la+=.7)for(let ln=-1;ln<=7;ln+=.8){const z=makeZone(la,ln),r=indiceChoisi(la,ln),sc=z.anth?0:viewScore(SP[st.sp],z).sc;if(sc>=STAND_MIN?!r||r.sc!==sc:r!==null)ok=false}st.view=av;return ok})`));
   $('sphaut').value = ''; $('sphaut').dispatchEvent(new w.Event('change')); await sleep(300);
   check('retour aux vignettes depuis le sélecteur', w.__st.choisi === false && $('sphaut').value === String(spBefore));
   w.renderIcons(); await sleep(300);

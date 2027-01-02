@@ -1232,9 +1232,9 @@ function zoneRows(lat,lng,d){   // indice du jour d pour chaque espèce non toxi
   SP.forEach((s,i)=>{if(s.toxic)return;try{rows.push({i,sc:score(s,z,d).sc})}catch(e){}});
   rows.sort((x,y)=>y.sc-x.sc);return rows;
 }
-function indiceChoisi(lat,lng,d){   // espèce choisie : son seul indice, s'il atteint le même seuil que les vignettes
+function indiceChoisi(lat,lng){   // espèce choisie : son indice dans la vue affichée (comme les couleurs de la carte), à partir du même seuil que les vignettes
   const z=makeZone(lat,lng);if(z.anth)return null;
-  try{const sc=score(SP[st.sp],z,d).sc;return sc>=STAND_MIN?{i:st.sp,sc}:null}catch(e){return null}
+  try{const sc=viewScore(SP[st.sp],z).sc;return sc>=STAND_MIN?{i:st.sp,sc}:null}catch(e){return null}
 }
 function iconBlocked(x,y){   // une icône ne doit pas passer sous un contrôle de la carte, la légende ou le bandeau (le tiroir mobile est déjà exclu par `vis`)
   if(!map)return false;
@@ -1253,7 +1253,7 @@ function computeIcons(sub){
       const x=x0+(sx+.5)*tile/SUB,y=y0+(sy+.5)*tile/SUB;if(y>vis-ICON_MARGIN||x>sz.x-ICON_MARGIN||x<ICON_MARGIN||y<ICON_MARGIN)continue;   // jamais coupée par un bord
       const p=map.containerPointToLatLng([x,y]);
       if(!(p.lat>=41&&p.lat<=51.5&&p.lng>=-5.5&&p.lng<=10))continue;
-      const seul=st.choisi&&st.view!=="all",t=seul?indiceChoisi(p.lat,p.lng,st.day):standout(zoneRows(p.lat,p.lng,st.day));
+      const seul=st.choisi&&st.view!=="all",t=seul?indiceChoisi(p.lat,p.lng):standout(zoneRows(p.lat,p.lng,st.day));
       if(t)here.push({lat:p.lat,lng:p.lng,i:t.i,sc:t.sc,seul,x,y});
     }
     here.sort((a,b)=>b.sc-a.sc);
