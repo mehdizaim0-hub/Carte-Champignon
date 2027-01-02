@@ -282,6 +282,7 @@ function initMap(){
    SP.forEach((s,i)=>sel.add(new Option(s.n,i)));sel.value=st.sp;
    sel.onchange=()=>{const b=document.querySelector('#chips button[data-i="'+sel.value+'"]');if(b)b.click()};
    L.DomEvent.disableClickPropagation(sel);L.DomEvent.disableScrollPropagation(sel);map.getContainer().appendChild(sel)}
+  {const d=document.createElement("div");d.id="favlab";d.textContent="Autres espèces favorables";d.hidden=true;map.getContainer().appendChild(d)}
   map.getContainer().addEventListener("keydown",e=>{   // au clavier : flèches et +/- viennent de Leaflet, Entrée ou Espace choisit le point sous le viseur
     if(e.target!==e.currentTarget||e.repeat||(e.key!=="Enter"&&e.key!==" "))return;
     e.preventDefault();const c=map.getCenter();setPoint(c.lat,c.lng,false)});
@@ -1265,6 +1266,7 @@ function iconFor(i,sc){
 }
 function placeIcons(cands){
   if(iconLayer){iconLayer.remove();iconLayer=null}
+  const lab=$("favlab");if(lab)lab.hidden=!map||!cands||!cands.length||cands.some(c=>c.i===st.sp);   // les vignettes montrent d'autres espèces : le dire
   if(!map||!cands||!cands.length)return;
   iconLayer=L.layerGroup(cands.map(c=>{
     const s=SP[c.i],lab=s.n+" : indice de conditions favorables "+c.sc+" sur 100",m=L.marker([c.lat,c.lng],{icon:iconFor(c.i,c.sc),title:lab,keyboard:true,riseOnHover:true,zIndexOffset:500});
