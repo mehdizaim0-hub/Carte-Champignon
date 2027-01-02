@@ -344,10 +344,21 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   w.__st.choisi = false;
   check('vignettes par défaut : aucune n\'est en mode « indice seul »', w.computeIcons().every(c => !c.seul));
   doc.querySelector('#chips button[data-i="' + spBefore + '"]').click(); await sleep(300);
-  check('espèce choisie : seuls ses indices, sans photo', w.__st.choisi === true && w.computeIcons().every(c => c.seul && c.i === spBefore && c.sc >= 55));
+  check('espèce choisie : seuls ses indices, sans photo', w.__st.choisi === true && w.computeIcons().every(c => c.seul && c.i === spBefore && c.sc >= 22));
   const seul = w.iconFor(spBefore, 72, true).options.html;
   check('indice seul : le nombre, sans photo, ni nom, ni « /100 »', /class="ix">72</.test(seul) && /spicon seul/.test(seul) && !/<img|class="nm"|class="ini"/.test(seul));
-  check('indice seul : même valeur que la vue affichée (et non celle du jour)', w.eval(`['day','dur','best','hab'].every(v=>{const av=st.view;st.view=v;let ok=true;for(let la=43;la<=50;la+=.7)for(let ln=-1;ln<=7;ln+=.8){const z=makeZone(la,ln),r=indiceChoisi(la,ln),sc=z.anth?0:viewScore(SP[st.sp],z).sc;if(sc>=STAND_MIN?!r||r.sc!==sc:r!==null)ok=false}st.view=av;return ok})`));
+  {
+    const av = w.__st.view, faux = [];
+    for (const v of ['day', 'dur', 'best', 'hab']) {
+      w.__st.view = v;
+      for (let la = 43; la <= 50; la += .7) for (let ln = -1; ln <= 7; ln += .8) {
+        const z = w.makeZone(la, ln), r = w.indiceChoisi(la, ln), sc = z.anth ? 0 : w.viewScore(w.__sp[w.__st.sp], z).sc;
+        if (sc >= 22 ? !r || r.sc !== sc : r !== null) faux.push([v, la, ln, sc]);
+      }
+    }
+    w.__st.view = av;
+    check('indice seul : même valeur que la vue affichée, dès 22', faux.length === 0, JSON.stringify(faux.slice(0, 3)));
+  }
   $('sphaut').value = ''; $('sphaut').dispatchEvent(new w.Event('change')); await sleep(300);
   check('retour aux vignettes depuis le sélecteur', w.__st.choisi === false && $('sphaut').value === String(spBefore));
   w.renderIcons(); await sleep(300);

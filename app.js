@@ -1218,7 +1218,7 @@ const starsHtml=n=>`<span class="stars" role="img" aria-label="${n} sur 5">${sta
 // Indice 0-100 = conditions réunies (météo, saison, sol, forêt, relief) selon le modèle : ce n'est PAS une probabilité de trouver
 // (le calibrage sur observations réelles donne un pouvoir de discrimination d'environ 0,6 d'AUC seulement).
 // Une espèce « se démarque » dans une zone si son indice est au moins « bon » (STAND_MIN) et dépasse nettement la suivante (STAND_GAP).
-const STAND_MIN=55,STAND_GAP=8,ICON_MAX=14,ICON_TILE_DESK=190,ICON_TILE_MOB=140,ICON_SUB=3,ICON_MIN_DIST=64,ICON_MARGIN=32;
+const FAV_MIN=22,STAND_MIN=55,STAND_GAP=8,ICON_MAX=14,ICON_TILE_DESK=190,ICON_TILE_MOB=140,ICON_SUB=3,ICON_MIN_DIST=64,ICON_MARGIN=32;
 let iconLayer=null;
 const PHOTO_REQ={};
 function standout(rows){   // rows : [{i,sc}] triées par indice décroissant ; renvoie la ligne qui se démarque, ou null
@@ -1232,9 +1232,9 @@ function zoneRows(lat,lng,d){   // indice du jour d pour chaque espèce non toxi
   SP.forEach((s,i)=>{if(s.toxic)return;try{rows.push({i,sc:score(s,z,d).sc})}catch(e){}});
   rows.sort((x,y)=>y.sc-x.sc);return rows;
 }
-function indiceChoisi(lat,lng){   // espèce choisie : son indice dans la vue affichée (comme les couleurs de la carte), à partir du même seuil que les vignettes
+function indiceChoisi(lat,lng){   // espèce choisie : son indice dans la vue affichée (comme les couleurs de la carte), dès le seuil « zone favorable »
   const z=makeZone(lat,lng);if(z.anth)return null;
-  try{const sc=viewScore(SP[st.sp],z).sc;return sc>=STAND_MIN?{i:st.sp,sc}:null}catch(e){return null}
+  try{const sc=viewScore(SP[st.sp],z).sc;return sc>=FAV_MIN?{i:st.sp,sc}:null}catch(e){return null}
 }
 function iconBlocked(x,y){   // une icône ne doit pas passer sous un contrôle de la carte, la légende ou le bandeau (le tiroir mobile est déjà exclu par `vis`)
   if(!map)return false;
