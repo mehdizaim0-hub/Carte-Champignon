@@ -278,6 +278,10 @@ function initMap(){
   addCalqueCtl();
   initDots();
   map.on("click",e=>setPoint(e.latlng.lat,e.latlng.lng,false));
+  {const sel=document.createElement("select");sel.id="sphaut";sel.setAttribute("aria-label","Espèce affichée");   // choix de l'espèce directement sur la carte
+   SP.forEach((s,i)=>sel.add(new Option(s.n,i)));sel.value=st.sp;
+   sel.onchange=()=>{const b=document.querySelector('#chips button[data-i="'+sel.value+'"]');if(b)b.click()};
+   L.DomEvent.disableClickPropagation(sel);L.DomEvent.disableScrollPropagation(sel);map.getContainer().appendChild(sel)}
   map.getContainer().addEventListener("keydown",e=>{   // au clavier : flèches et +/- viennent de Leaflet, Entrée ou Espace choisit le point sous le viseur
     if(e.target!==e.currentTarget||e.repeat||(e.key!=="Enter"&&e.key!==" "))return;
     e.preventDefault();const c=map.getCenter();setPoint(c.lat,c.lng,false)});
@@ -771,7 +775,8 @@ const PHOTOS={};
 let photosOk;const APRES_METEO=new Promise(r=>{photosOk=r;setTimeout(r,15000)});
 function renderSpecies(){
   const sp=SP[st.sp];
-  renderSosies(sp);
+  renderSosies(sp);renderAlerte(sp);
+  if($("sphaut"))$("sphaut").value=st.sp;
   renderCurves(sp,st.ptZ&&st.pt?st.ptZ:null,st.ptZ&&st.pt&&st.live?(()=>{try{return score(sp,st.ptZ,st.day).w.T}catch(e){return null}})():null,st.day);
   $("spname").textContent=sp.n;$("splat").textContent=sp.lat||"";$("spsumn").textContent=sp.n;$("spsuml").textContent=(sp.lat||"")+(sp.toxic?" · TOXIQUE":"");$("toxban").hidden=!sp.toxic;$("spwarn").hidden=!!sp.toxic;
   const spRows=[["Arbres hôtes",(sp.hote?hostChips(sp.n)+"<span class=\"hnote\">"+sp.hote+"</span>":"")],["Sol",sp.sol],["Sol (modèle)",sp.ph?soilModelText(sp):""],["Forêt (modèle)",sp.open?"Lisières, clairières et prairies favorables (clairière 90 %, prairie 70 %, culture 15 %) ; forêt dense moins favorable. Estimé d'après l'écologie générale de l'espèce (saprophyte), sans étude de rendement.":"Arbre hôte nécessaire : un bloc sans forêt vaut 3 %, un bloc à demi boisé 55 %."],["Relief (modèle)","Versant nord et dépression favorables quand l'humidité manque (jusqu'à +25 %), pente au-delà de 15° pénalisée (jusqu'à −30 %), température corrigée de l'altitude (−6,5 °C par km). Étayé en Espagne méditerranéenne ; effet inverse signalé en climat humide."],["Saison",sp.saison],["Altitude",sp.alt],["Elle sort quand",sp.txt],["Reconnaître",sp.id],["Cuisson","Jamais crus. Cuire chaque espèce séparément : 20 à 30 minutes à la poêle, ou 15 minutes à l’eau bouillante en jetant l’eau. <a href=\""+SOURCES.tox2024.u+"\" target=\"_blank\" rel=\"noopener\">Recommandation de l’Anses</a>"]].filter(r=>r[1]);
@@ -1104,6 +1109,20 @@ function srcLinks(keys){
   keys.forEach((k,i)=>{const S=SOURCES[k];if(!S)return;if(i)sp.append(" · ");const a=document.createElement("a");a.href=S.u;a.target="_blank";a.rel="noopener";a.textContent=S.t;sp.appendChild(a)});
   return sp;
 }
+// Le danger d'abord : résumé des sosies en tête de fiche (le détail et les sources restent plus bas).
+function renderAlerte(sp){
+  const box=$("spalerte");if(!box)return;box.textContent="";
+  const l=SOSIES[sp.n]||[],de=g=>l.filter(x=>x.g===g).map(x=>x.n).join(", ");
+  const add=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;box.appendChild(e);return e};
+  box.className="spalerte"+(l.length?" danger":"");
+  if(!l.length){add("span","Aucun sosie documenté sur ce site, ce qui ne prouve pas qu’il n’en existe pas.");return}
+  const mortels=l.filter(x=>x.g==="mortel").length;
+  if(mortels)add("b",(mortels>1?"Sosies mortels : ":"Sosie mortel : ")+de("mortel"));
+  const autres=l.filter(x=>x.g!=="mortel").map(x=>x.n).join(", ");
+  if(autres)add(mortels?"span":"b",(mortels?"Aussi à écarter : ":"Sosie dangereux : ")+autres);
+  const b=add("button","Comparer les sosies");b.type="button";b.onclick=()=>$("spsos").scrollIntoView({block:"start"});
+  add("small","D’autres confusions restent possibles : faites contrôler la récolte.");
+}
 function renderSosies(sp){
   const box=$("spsos");if(!box)return;box.textContent="";
   const h=document.createElement("h4");h.textContent="Sosies dangereux";box.appendChild(h);
@@ -1242,7 +1261,7 @@ function computeIcons(sub){
 function iconFor(i,sc){
   const s=SP[i],P=PHOTOS[i],ini=s.n.split(/[\s'’-]+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join("").toUpperCase()||s.n[0];
   const face=P&&P.thumb?`<img src="${P.thumb}" alt="" draggable="false">`:`<span class="ini" aria-hidden="true">${ini}</span>`;
-  return L.divIcon({className:"",iconSize:[48,48],iconAnchor:[24,24],html:`<div class="spicon l${spLevel(sc)}">${face}<span class="ix">${sc}</span></div>`});
+  return L.divIcon({className:"",iconSize:[48,48],iconAnchor:[24,24],html:`<div class="spicon l${spLevel(sc)}">${face}<span class="ix">${sc}</span><span class="nm">${s.n}</span></div>`});
 }
 function placeIcons(cands){
   if(iconLayer){iconLayer.remove();iconLayer=null}

@@ -671,6 +671,13 @@ try { w.eval(appSrc + '\n;window.__st=st;window.__cnv=()=>cnvLayer;window.__star
   }
   await pick('Coulemelle');
   check('Coulemelle : la fiche avertit que la taille et l\'anneau ne suffisent pas', /ne suffisent pas à écarter la lépiote des jardins/.test($('spdl').textContent));
+  await pick('Coulemelle');
+  check('alerte en tête de fiche : sosie mortel nommé, avant la photo', /Sosies? mortels? : .*Amanite phalloïde/.test($('spalerte').textContent) && !!($('spalerte').compareDocumentPosition($('spimg')) & 4));
+  check('alerte : les autres confusions restent possibles', /D’autres confusions restent possibles/.test($('spalerte').textContent));
+  check('sélecteur sur la carte : suit l\'espèce choisie, toutes les espèces proposées', $('sphaut').value !== '' && $('sphaut').selectedOptions[0].textContent === 'Coulemelle' && $('sphaut').options.length === w.__sp.length);
+  check('vignette : nom de l\'espèce affiché', /class="nm">[^<]+</.test(w.iconFor(0, 65).options.html));
+  await pick('Langue de bœuf');
+  check('alerte sans sosie documenté : ne rassure pas', /Aucun sosie documenté/.test($('spalerte').textContent) && /ne prouve pas/.test($('spalerte').textContent));
   await pick('Langue de bœuf');
   check('espèce non documentée : aucun faux « pas de sosie », message de prudence', /Aucun sosie renseigné/.test($('spsos').textContent) && /ne veut pas dire qu'il n'en existe pas/.test($('spsos').textContent) && !doc.querySelector('#spsos .sosl'));
   check('avertissement permanent dans chaque fiche : contrôle de la récolte, applications, 15', /pharmacien|association mycologique/.test($('spsos').textContent) && /applications de reconnaissance/.test($('spsos').textContent) && /15/.test($('spsos').textContent));
